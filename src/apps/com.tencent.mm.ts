@@ -2073,20 +2073,6 @@ export default defineGkdApp({
         },
       ],
     },
-
-    {
-      key: 1,
-      name: '[ChangeMe]规则名称-2026-11-29 10:10:05',
-      desc: '[ChangeMe]本规则由GKD网页端审查工具生成',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds: '.plugin.webwx.ui.ExtDeviceWXLoginUI',
-          matches:
-            'RelativeLayout > TextView[text="登录 Windows 微信" || text="登录 Windows 电脑"] + CheckBox[desc="同步最近的消息"] + CheckBox[desc="自动登录该设备"] + LinearLayout > Button[text="登录"][clickable=true][visibleToUser=true]',
-        },
-      ],
-    },
     {
       key: 83,
       name: '自动登录该设备',
