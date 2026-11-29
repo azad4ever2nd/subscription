@@ -216,6 +216,7 @@ export default defineGkdApp({
           resetMatch: 'app',
           actionMaximum: 1,
           action: 'clickCenter',
+          //matchDelay:3000,
           actionDelay: 3000,
           preKeys: [7],
           activityIds: 'com.cmvideo.capability.remote_web.WebProcessActivity',
@@ -237,7 +238,7 @@ export default defineGkdApp({
           resetMatch: 'app',
           actionMaximum: 1,
           action: 'clickCenter',
-          actionDelay: 3000,
+          actionDelay: 5000,
           preKeys: [10],
           activityIds: 'com.cmvideo.capability.remote_web.WebProcessActivity',
           excludeMatches: [
@@ -258,7 +259,8 @@ export default defineGkdApp({
           resetMatch: 'app',
           actionMaximum: 1,
           action: 'clickCenter',
-          actionDelay: 2000,
+          //matchDelay:6000,
+          actionDelay: 6500,
           preKeys: [11],
           activityIds: 'com.cmvideo.capability.remote_web.WebProcessActivity',
           matches:
