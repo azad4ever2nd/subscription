@@ -264,9 +264,31 @@ export default defineGkdApp({
         {
           resetMatch: 'match',
           fastQuery: true,
+          actionCd: 500,
+          forcedTime: 3000,
+          actionMaximum: 5,
           activityIds: '.module.live.TCLiveRoomActivity',
           matches:
             'TextView[text="立即领取"][vid="receive_btn"] <<n RecyclerView + ImageView[vid="dialog_close"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 18,
+      name: '直播补贴，非门票7.1折券，返回',
+      desc: '261129,10点前测试',
+      rules: [
+        {
+          actionCd: 500,
+          forcedTime: 3000,
+          resetMatch: 'match',
+          action: 'back',
+          actionMaximum: 5,
+          anyMatches: [
+            'ViewGroup[vid="root"][clickable=true][visibleToUser=true] > TextView[vid="tv_name"][text!="17旅行节｜门票7.1折券"] + TextView[vid="tv_rule"] + TextView[vid="tv_action"][text*="去领取"][clickable=true][visibleToUser=true]', //261117，弹窗，直播补贴，门票7.1折券，去领取
+            'ViewGroup[vid="root"] > TextView[vid="tv_name"][text!*="17旅行节" && text!*="门票7.1折"] + TextView[vid="tv_rule"] + TextView[vid="tv_action"][text*="去领取"][clickable=true]',
+          ],
+          activityIds: ['.module.live.TCLiveRoomActivity'],
         },
       ],
     },
