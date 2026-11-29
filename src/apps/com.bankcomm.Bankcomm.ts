@@ -756,7 +756,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 46,
+      key: 47,
       name: '领券中心，1分购，外面等',
       desc: '2600508，可以指定抢什么券，朴朴，移动，联通，美团，闪购，',
       rules: [
