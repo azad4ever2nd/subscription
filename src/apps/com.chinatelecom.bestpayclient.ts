@@ -17,10 +17,11 @@ export default defineGkdApp({
           action: 'clickCenter',
           activityIds: 'com.chinatelecom.bestpayclient.ui.MainActivity',
           anyMatches: [
+            'ViewGroup > TextView[text="开启消息通知"][vid="msg_notification_open_title"] + TextView + @TextView[vid="msg_notification_skip_btn"][text="跳过"][visibleToUser=true] + TextView[text="立即开启"][vid="msg_notification_open_btn"][clickable=true]]', //261129，弹窗，开启消息通知，跳过
             'LinearLayout > RelativeLayout + ImageView[vid="iv_dialog_close_one"][clickable=true][visibleToUser=true]',
             'ImageView[vid="iv_dialog_bg_one"] < RelativeLayout + ImageView[vid="iv_dialog_close_one"][clickable=true][visibleToUser=true]',
             '[vid="iv_dialog_bg"] +n [vid="iv_dialog_close"][visibleToUser=true]',
-            '[vid="msg_notification_open_title"] +n [vid="msg_notification_skip_btn"][text="跳过"][visibleToUser=true]',
+            //'[vid="msg_notification_open_title"] +n [vid="msg_notification_skip_btn"][text="跳过"][visibleToUser=true]',
             'RelativeLayout > LinearLayout > ImageView[vid="iv_sky_close"][clickable=true][visibleToUser=true]',
             'RelativeLayout + ImageView[vid="iv_dialog_close_one"][clickable=true][visibleToUser=true]',
           ],

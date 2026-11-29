@@ -309,7 +309,7 @@ export default defineGkdApp({
     {
       key: 17,
       name: '弹窗，恭喜获得微信红包，先复制',
-      desc: '261127，添加ids',
+      desc: '261129，添加ids',
       rules: [
         {
           resetMatch: 'match',
@@ -320,6 +320,7 @@ export default defineGkdApp({
             '.ui.activity.HomeActivity',
           ],
           anyMatches: [
+            'View > View > TextView[text=""][clickable=true][visibleToUser=true] - TextView[text^="可在首页"] - TextView[text=""] - TextView[text^="兑换路径" && text*="光彩礼遇社"] - View > TextView[text^="兑奖码"] + TextView[text.length>0] + TextView[text=""][clickable=true][visibleToUser=true]', //261129，弹窗，年终有礼，复制券码，新布局，TextView[text="可在首页-[我的奖品]查看"]，TextView[text^="兑换路径：搜索并关注微信公众号【光彩礼遇社】>点击菜单‘领奖入口-年终有礼’>输入兑奖码领取红包。"]
             'View > View[childCount=5] > TextView[text^="恭喜获得" && text*="微信红包"] + TextView + View > TextView[text^="兑奖码"] + TextView[text.length=0][clickable=true][visibleToUser=true]', //用金币兑换后的弹窗
             'View > View > TextView[text.length>=1] + TextView[text="元"] + TextView[text^="兑奖码"] + @TextView[text.length=0][clickable=true][visibleToUser=true] + TextView[text*="光彩礼遇社"] +  TextView[text.length=0][clickable=true][visibleToUser=true]', //抽奖，26年10月活动布局，
             'View > View > TextView[text$="元微信红包"] + TextView[text^="兑奖码"] + TextView[text^="中奖时间"] + @TextView[text=""][clickable=true][visibleToUser=true] + TextView[text*="光彩礼遇社"]', //261127，弹窗，兑换记录，复制
@@ -330,7 +331,7 @@ export default defineGkdApp({
     {
       key: 18,
       name: '弹窗，恭喜获得微信红包，复制完成后，开心收下 ',
-      desc: '261127',
+      desc: '261129',
       rules: [
         {
           resetMatch: 'match',
@@ -340,6 +341,7 @@ export default defineGkdApp({
             '.ui.activity.HomeActivity',
           ],
           anyMatches: [
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] - TextView[text^="可在首页"] - TextView[text=""] - TextView[text^="兑换路径" && text*="光彩礼遇社"] - View > TextView[text^="兑奖码"] + TextView[text.length>0] + TextView[text=""][clickable=true][visibleToUser=true]', //261129，弹窗，年终有礼，X掉，新布局，TextView[text="可在首页-[我的奖品]查看"]，TextView[text^="兑换路径：搜索并关注微信公众号【光彩礼遇社】>点击菜单‘领奖入口-年终有礼’>输入兑奖码领取红包。"]
             'View > View[childCount=5] > TextView[text^="恭喜获得" && text*="微信红包"] + TextView +n View > TextView[text^="兑奖码"] + TextView[text.length=0][clickable=true][visibleToUser=true] <<2 View + TextView[text*="光彩礼遇社"] + TextView[text.length=0][clickable=true][visibleToUser=true]', //用金币兑换后的弹窗
             'View > View > TextView[text.length>=1] + TextView[text="元"] + TextView[text^="兑奖码"] + TextView[text.length=0][clickable=true][visibleToUser=true] + TextView[text*="光彩礼遇社"] +  TextView[text.length=0][clickable=true][visibleToUser=true]', //抽奖，26年10月活动布局，
           ],

@@ -263,13 +263,14 @@ export default defineGkdApp({
     {
       key: 14,
       name: '弹窗，华夏银行立减金领取',
-      desc: '261110，clickable=true，添加 闲鱼链接，右上角三点菜单',
+      desc: '261129，clickable=true，添加 闲鱼链接，右上角三点菜单',
       rules: [
         {
           resetMatch: 'match',
           actionMaximum: 1,
           activityIds: 'com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI',
           anyMatches: [
+            'WebView[text="财富相伴，年终有礼"] > View > View + TextView[clickable=true][visibleToUser=true]', //261129，弹窗，光大，年终有礼，X掉
             'View > TextView[clickable=true][visibleToUser=true] + View > Button[text="我知道了"][clickable=true][visibleToUser=true]',
             'WebView[text="中国光大银行"] <<n FrameLayout + FrameLayout >n  ImageView[desc="更多信息"][clickable=true][visibleToUser=true]', //261110，光大银行，右上角三角菜单
             'WebView[text="闲鱼"] <<n * + * [desc="更多信息"]',
@@ -821,7 +822,7 @@ export default defineGkdApp({
     {
       key: 40,
       name: '弹窗，工行相关，X掉2，',
-      desc: '261114，添加 活动未开始，我知道了，红色打卡，宁波，朴朴，动卡空间，内蒙工行，贵阳工行，工行余姚，湘约工行，贵州工行，已参加过',
+      desc: '261129，添加 活动未开始，我知道了，红色打卡，宁波，朴朴，动卡空间，内蒙工行，贵阳工行，工行余姚，湘约工行，贵州工行，已参加过',
       rules: [
         {
           resetMatch: 'match',
@@ -884,6 +885,7 @@ export default defineGkdApp({
             'TextView[text^="已参与"] < View +2 @TextView[clickable=true][visibleToUser=true] - View > TextView[text="确认"]',
             '@TextView[clickable=true][visibleToUser=true] - TextView[clickable=true][visibleToUser=true] - View >n  TextView[text^="已参与"]',
             'View > View > TextView[text="很遗憾，此次未中奖，感谢您的参与"] + TextView[text="确定"][clickable=true][visibleToUser=true]',
+            'View > View[childCount=4] > @TextView[text=""][clickable=true][visibleToUser=true] - TextView - TextView - View > TextView', //261129，弹窗，未中奖，X掉
             'View > TextView[text="很遗憾未中奖" || text="感谢您的参与"] +n View > TextView[text="我知道了"][clickable=false][visibleToUser=true]',
             'View > View > TextView[text="谢谢参与～"] +2 @TextView[clickable=true][visibleToUser=true] -  View > Image[text="60e3f3550c78485a6857ba23"][clickable=true][visibleToUser=true]',
             'Dialog > TextView[text="领取成功"] +n Button[text="确定"][clickable=true][visibleToUser=true]',

@@ -485,7 +485,7 @@ export default defineGkdApp({
     {
       key: 21,
       name: '弹窗，各种弹窗，X掉2',
-      desc: '261107，fastQuery=false，clickable=true，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
+      desc: '261129，fastQuery=false，clickable=true，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
       rules: [
         {
           resetMatch: 'match',
@@ -515,6 +515,7 @@ export default defineGkdApp({
             'Dialog > View > View > @Button[text="关闭"][clickable=true][visibleToUser=true] - View > TextView[text$="到桌面"]', //261114，弹窗，神券，签到，添加到桌面，X掉
             'WebView[text="网商银行"] > View > View > View > @Image[text=""][clickable=true][visibleToUser=true] + View > TextView[text=""][clickable=true][visibleToUser=true]', //261121，弹窗，福利金领取改版啦，X掉
             'View > View > @Image[text=""][clickable=true][visibleToUser=true] + Button[text="开通享收益升级"][clickable=true][visibleToUser=true]', //261121，弹窗，闲钱收益升级机会，X掉
+            'View > View > @TextView[clickable=true][visibleToUser=true] + View + View > View > TextView[text="已发放至「我的奖励」"] + TextView', //261129，弹窗，攒钱节福利，X掉
           ],
         },
       ],

@@ -19,11 +19,12 @@ export default defineGkdApp({
     {
       key: 2,
       name: '弹窗广告',
-      desc: '251211,添加物流通知弹窗',
+      desc: '261129,添加弹窗，物流通知弹窗',
       rules: [
         {
-          resetMatch: 'app',
+          resetMatch: 'match',
           anyMatches: [
+            'FrameLayout > FrameLayout[vid="poplayer_native_state_id"] + ImageView[desc="关闭按钮"][clickable=true][visibleToUser=true]', //261129，弹窗，消费券待使用，X掉
             '@[text="O1CN01eVP9R729P4urD3Wq4_!!6000000008059-2-tps-112-112"] +n [text="去开启"]',
             '[vid="poplayer_native_state_id"] + [desc="关闭按钮"]',
             '[desc="关闭浮条"] - * > * +2 *',

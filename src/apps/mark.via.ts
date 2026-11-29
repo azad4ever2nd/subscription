@@ -7,15 +7,19 @@ export default defineGkdApp({
     {
       key: 1,
       name: '允许网站打开 * 吗？，确定',
-      desc: '261010',
+      desc: '261129',
       rules: [
         {
+          fastQuery: true,
+          resetMatch: 'match',
+          excludeMatches: [
+            'WebView[text*="知乎"]', //261129，排除 跳转知乎
+            //'WebView[text*="知乎"] >n View > Button[text="App 内打开"]'
+          ],
           anyMatches: [
             'LinearLayout > TextView[text^="允许网站打开"] + TextView[text="确定"][clickable=true][visibleToUser=true]',
             '[text^="打开" || text^="允许网站打开"] + [text="确定"]',
           ],
-          fastQuery: true,
-          resetMatch: 'match',
           activityIds: ['mark.via.Shell'],
         },
       ],
