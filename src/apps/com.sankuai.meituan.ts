@@ -333,6 +333,22 @@ export default defineGkdApp({
     },
     {
       key: 22,
+      name: '占位，弹窗，支付完成，完成',
+      desc: '暂时不打开，261129',
+      rules: [
+        {
+          resetMatch: 'match',
+          actionCd: 5000,
+          actionMaximum: 1,
+          activityIds:
+            'com.meituan.android.hybridcashier.HybridCashierActivity',
+          matches:
+            'WebView[text="支付成功"] >6 View > Button[text="完成"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 23,
       name: '上方提现悬浮窗',
       desc: '',
       rules: [
@@ -344,7 +360,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 23,
+      key: 24,
       name: '上方横幅',
       desc: '251123',
       rules: [
@@ -357,7 +373,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 24,
+      key: 25,
       name: '右下角开启通知提示',
       desc: '260310，0元购：([text="确定兑换该商品？"] +n * [text="确认0元兑换"]) || ',
       rules: [
@@ -371,7 +387,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 25,
+      key: 26,
       name: '0元购提交订单',
       desc: 'D,251118，暂时先不添加，避免下单地址没有选好。',
       rules: [
@@ -387,7 +403,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 26,
+      key: 27,
       name: '钱包笔笔返，领取骑行返利，美团支付',
       desc: '260528',
       rules: [
@@ -401,7 +417,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 27,
+      key: 28,
       name: '美妙三八',
       desc: 'D,260305',
       rules: [
@@ -415,7 +431,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 28,
+      key: 29,
       name: '弹窗，请打开GPS服务，暂不开启',
       desc: '261012',
       rules: [
@@ -430,7 +446,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 29,
+      key: 30,
       name: '发现新版本，暂不升级',
       desc: '261029',
       rules: [

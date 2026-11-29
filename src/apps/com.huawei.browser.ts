@@ -113,13 +113,16 @@ export default defineGkdApp({
     {
       key: 8,
       name: '省图登录，短信，登录',
-      desc: '261127',
+      desc: '261129',
       rules: [
         {
           actionCd: 4000,
           resetMatch: 'match',
-          actionMaximum: 2,
-          activityIds: '.BrowserMainActivity',
+          actionMaximum: 5,
+          activityIds: [
+            '.BrowserMainActivity',
+            '.customtab.BrowserCustomTabActivity', //261129，添加ids
+          ],
           matches:
             'WebView[text="认证页面"] > View > View > View > View > View > View > Button[text="登录"][clickable=true][visibleToUser=true]',
         },

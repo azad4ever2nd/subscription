@@ -17,5 +17,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 2,
+      name: '弹窗，获取地理位置权限，拒绝 或 同意',
+      desc: '261129',
+      rules: [
+        {
+          resetMatch: 'match',
+          fastQuery: true,
+          activityIds: 'com.lucky.luckincoffee.MainActivity',
+          matches:
+            'LinearLayout > TextView[text*="地理位置权限"] + LinearLayout > TextView[text="拒绝"][vid="btn_permission_refuse"][clickable=true] + View + TextView[text="同意"][vid="btn_permission_agree"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });
