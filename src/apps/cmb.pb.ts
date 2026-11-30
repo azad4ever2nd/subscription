@@ -384,13 +384,15 @@ export default defineGkdApp({
     {
       key: 17,
       name: '加自选，我知道了',
-      desc: '',
+      desc: '261130，添加  删除自选',
       rules: [
         {
-          anyMatches:
-            '[vid="ll_dialgo_app_gray_bg"] [vid="btn_positive"][text="我知道了"]',
           fastQuery: true,
           resetMatch: 'match',
+          anyMatches: [
+            'LinearLayout > @FrameLayout[vid="rightButtonArea"] > TextView[text="完成"][vid="tvMain"]', //261130，删除自选后
+            '[vid="ll_dialgo_app_gray_bg"] [vid="btn_positive"][text="我知道了"]',
+          ],
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
         },
@@ -832,16 +834,20 @@ export default defineGkdApp({
     {
       key: 41,
       name: '我的自选 ，全选',
-      desc: '260831',
+      desc: '261130',
       rules: [
         {
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
           actionMaximum: 1,
           resetMatch: 'match',
+          excludeMatches: [
+            'Dialog > View > TextView[text="同步解除您的自选自建分组"][clickable=true][visibleToUser=true]', //261130，排除，弹窗
+          ],
           anyMatches: [
-            '@*[clickable=true][checked=false] + [text="全选"]',
-            '@*[clickable=false][checked=false] + [text="全选"]',
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] + TextView[text="全选"] + View > Button[text="删除 "]', //261130，全选
+            //'@*[clickable=true][checked=false] + [text="全选"]',
+            //'@*[clickable=false][checked=false] + [text="全选"]',
           ],
         },
       ],
@@ -849,7 +855,7 @@ export default defineGkdApp({
     {
       key: 42,
       name: '我的自选，全选 删除',
-      desc: '260424',
+      desc: '261130',
       rules: [
         {
           resetMatch: 'match',
@@ -857,7 +863,13 @@ export default defineGkdApp({
           actionMaximum: 1,
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
-          anyMatches: '[text="全选"] + * > [text^="删除(" && text$=") "]',
+          excludeMatches: [
+            'Dialog > View > TextView[text="同步解除您的自选自建分组"][clickable=true][visibleToUser=true]', //261130，排除，弹窗
+          ],
+          anyMatches: [
+            'View > View > TextView[text=""][clickable=true][visibleToUser=true] + TextView[text="全选"] + View > Button[text^="删除(" && text$=") "][clickable=true][visibleToUser=true]', //261130，全选后删除
+            //'[text="全选"] + * > [text^="删除(" && text$=") "]',
+          ],
         },
       ],
     },
@@ -872,14 +884,17 @@ export default defineGkdApp({
           preKeys: [42],
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
-          anyMatches: '[text="同步解除您的自选自建分组"]',
+          anyMatches: [
+            'Dialog > View > TextView[text="同步解除您的自选自建分组"][clickable=true][visibleToUser=true]', //261130，勾选 同步解除您的自选自建分组
+            //'[text="同步解除您的自选自建分组"]',
+          ],
         },
       ],
     },
     {
       key: 44,
       name: '我的自选，全选 删除，勾选同步解除分组，确认',
-      desc: '260424',
+      desc: '261130',
       rules: [
         {
           resetMatch: 'match',
@@ -887,8 +902,10 @@ export default defineGkdApp({
           preKeys: [43],
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
-          anyMatches:
-            '[text="同步解除您的自选自建分组"] <n * + * > [text="确定"]',
+          anyMatches: [
+            'Dialog > View > Button[text="取消"] + Button[text="确定"][clickable=true][visibleToUser=true]', //261130，勾选后，确定
+            //'[text="同步解除您的自选自建分组"] <n * + * > [text="确定"]',
+          ],
         },
       ],
     },

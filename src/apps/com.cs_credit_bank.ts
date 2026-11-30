@@ -154,17 +154,18 @@ export default defineGkdApp({
     {
       key: 11,
       name: '弹窗，分期账单，暂不办理',
-      desc: '261003,添加小额免密',
+      desc: '261130,添加小额免密',
       rules: [
         {
           resetMatch: 'match',
           actionMaximum: 1,
-          actionCd: 0,
+          actionCd: 700,
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
           anyMatches: [
             'View > View[text="分期还账单"] + View[text="暂不办理"][clickable=true][visibleToUser=true]',
-            '[text="分期还账单"] + [text="暂不办理"]',
-            '[text="开通小额免密支付"] + [text="暂不开通"]',
+            'View > View > View[text="开通小额免密支付"] + View[text="暂不开通"][clickable=true][visibleToUser=true]', //261130，弹窗，小额免密，X掉
+            //'[text="分期还账单"] + [text="暂不办理"]',
+            //'[text="开通小额免密支付"] + [text="暂不开通"]',
           ],
         },
       ],

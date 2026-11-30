@@ -396,8 +396,10 @@ export default defineGkdApp({
           fastQuery: true,
           activityIds:
             '.plugin.brandservice.ui.timeline.preload.ui.TmplWebViewMMUI',
-          matches:
+          anyMatches: [
             '@LinearLayout[clickable=false][visibleToUser=true] > TextView[text="前往图中包含的小程序"] + FrameLayout > LinearLayout[childCount=3] > ImageView + TextView[text="工行服务"]', //261109，公众号中微信二维码长按，工行服务
+            '@LinearLayout[clickable=false][visibleToUser=true] > TextView[text="前往图中包含的小程序"] + FrameLayout > LinearLayout[childCount=3] > ImageView + TextView[text="微信支付月月刷"]', //261130，公众号中微信二维码长按，月月刷
+          ],
         },
       ],
     },

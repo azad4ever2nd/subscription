@@ -129,7 +129,7 @@ export default defineGkdApp({
     {
       key: 8,
       name: '弹窗，MspContainerActivity，放弃付款，推荐开通花呗',
-      desc: '261121，fastQuery=true,clickable=true,',
+      desc: '261130，fastQuery=true,clickable=true,',
       rules: [
         {
           resetMatch: 'match',
@@ -152,6 +152,7 @@ export default defineGkdApp({
             'FrameLayout > TextView[text*="免密快捷支付"] + FrameLayout > CheckBox[clickable=true][checkable=true]',
             //'FrameLayout > FrameLayout > TextView[text="完成"][clickable=false][visibleToUser=true]', //261107，支付完成，完成，不开，避免一些活动跳过
             //'TextView[text="转入成功"] <<n ScrollView + FrameLayout >n @FrameLayout[clickable=true][visibleToUser=true] > TextView[text="完成"]',//261121，余额宝转入完成，完成，不开，避免一些活动跳过
+            //'TextView[text="支付成功"] <<n ScrollView + FrameLayout >n @FrameLayout[clickable=true][visibleToUser=true] > TextView[text="完成"]',//261130，生活缴费 完成
           ],
         },
       ],
@@ -197,10 +198,12 @@ export default defineGkdApp({
     {
       key: 11,
       name: '会员签到',
-      desc: '261123',
+      desc: '261130',
       rules: [
         {
           anyMatches: [
+            'View > @View[childCount=3][clickable=false][visibleToUser=true] > TextView[text="签到领积分"] + TextView[text^="今日签到+"] + TextView[text=""]', //261130，nova7签到
+            'View > @View[clickable=false][visibleToUser=true] > TextView[text="每日签到"] + TextView[text=""] + View >n TextView[text^="今日签到+"]', //261130，nova7新布局
             'View > @View[clickable=true][visibleToUser=true] > TextView[text="签到领积分"] + TextView[text^="今日签到+"]', //261122，nova7，会员签到，布局有变
             'View > @View[clickable=true][visibleToUser=true] > TextView[text="每日签到"] +2 View >n TextView[text^="今日签到+"]', //261122，nova7，会员签到
             '@View[clickable=true][visibleToUser=true] > TextView[text="每日签到"] + TextView + View >(4,6) TextView[text^="今日签到+"]', //261121，会员签到
@@ -218,12 +221,13 @@ export default defineGkdApp({
     {
       key: 12,
       name: '领取积分',
-      desc: '261123',
+      desc: '261130',
       rules: [
         {
           resetMatch: 'match',
           preKeys: [11],
           anyMatches: [
+            'TextView[text="我的订单"] <<n View  + View >n TextView[text^="领取" && text$="积分"][clickable=false][visibleToUser=true]', //261130，nova7布局
             '[text="赚更多积分"] <<n * -2 [text="每日签到"] <<n * [text^="领取"][text*="积分"]',
             'TextView[text="我的订单"] <<n View + View > View > View > View[index=parent.childCount.minus(1)] > TextView[text^="领取" && text$="积分"][clickable=true][visibleToUser=true]', //261122，nova7，领取积分
             'View > View > View > View[index=parent.childCount.minus(1)] > TextView[text^="领取" && text$="积分"][clickable=true][visibleToUser=true]', //261123，nova7，领取积分，布局有变
@@ -441,7 +445,7 @@ export default defineGkdApp({
     {
       key: 20,
       name: '弹窗，各种弹窗，X掉1',
-      desc: '261118，fastQuery=false，clickable=false，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
+      desc: '261130，fastQuery=false，clickable=false，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
       rules: [
         {
           resetMatch: 'match',
@@ -457,6 +461,8 @@ export default defineGkdApp({
             'View > View > @TextView[text=""][clickable=false][visibleToUser=true] + View > TextView[text="立即翻倍"]', //261107，弹窗，立刻翻倍，
             'View > View > @TextView[text.length=1][clickable=false][visibleToUser=true] + * + Button[text="好的"]',
             'View > View > @TextView[clickable=false][visibleToUser=true] + TextView[text="请选择你的收货地址"] + TextView[text*="未获取定位" || text*="无法查看附近店铺及服务"]',
+            'View > View > @TextView[text=""][clickable=false][visibleToUser=true] - View > View > TextView[text="已发放至「我的奖励」"]', //261130，弹窗，余额定攒钱节，X掉
+            'View > View > @TextView[text=""][clickable=false][visibleToUser=true] + View > View > TextView[text="体验一笔金选定期+"]', //261130，弹窗，体验一笔金选定期
             'View > View > @Image[clickable=false][visibleToUser=true] + TextView[text="邀你开通商家经营码"] +n TextView[text="去开通"]',
             'View > View > TextView[text="开启系统通知权限"] + TextView + Image[text=""][clickable=false][visibleToUser=true]', //261109，弹窗，开启系统通知权限，不错过水电燃缴费等重要通知，X掉
             'View > View  > @TextView[text.length=1][clickable=false][visibleToUser=true][index=0] +n View > View > TextView[text="立即购买¥9.9"]', //9.9购收钱音箱
@@ -478,6 +484,7 @@ export default defineGkdApp({
             '@Image[clickable=false][visibleToUser=true] < View + View > TextView[text="去开启"]',
             '@Image[clickable=false][visibleToUser=true] < View + View > Button[text="去看看"]',
             '@Image < View + View > TextView[text="开通信用卡借款享一站式服务"]',
+            '@Image[clickable=false][visibleToUser=true] < View + View > View >  TextView[text="转入余额宝(元)"]', //261130，弹窗，转入余额宝
           ],
         },
       ],
@@ -737,7 +744,7 @@ export default defineGkdApp({
     {
       key: 34,
       name: '小程序，任务完成，返回领奖',
-      desc: '261018，fastQuery=false,clickable=true，添加 0.1，返回，',
+      desc: '261130，fastQuery=false,clickable=true，添加 0.1，返回，',
       rules: [
         {
           action: 'clickCenter',
@@ -749,6 +756,7 @@ export default defineGkdApp({
             'View > View > @Image[text="关闭弹窗"][clickable=true][visibleToUser=true] + View TextView[text="去买入"]',
             'TextView[text="刷新"][clickable=true][visibleToUser=true]',
             '@View[clickable=true][visibleToUser=true] >n TextView[text="任务完成"] + TextView[text="返回领奖>"]',
+            'View > View > Button[text="立即重试"][clickable=true][visibleToUser=true]', //261130，立即重试
           ],
           resetMatch: 'match',
           activityIds: [
@@ -763,7 +771,7 @@ export default defineGkdApp({
     {
       key: 35,
       name: '小程序，各种弹窗，有名字的按钮',
-      desc: '261022，fastquery=false,clickable=false,添加 排除误点去使用，明天不断签提醒，签到提醒，做任务领幸运星，领取奖励，排除红包卡券误点，闪购，超级吃货卡体验版，闪购签到，闪购小程序，添加到首页，添加 生活缴费',
+      desc: '261130，fastquery=false,clickable=false,添加 排除误点去使用，明天不断签提醒，签到提醒，做任务领幸运星，领取奖励，排除红包卡券误点，闪购，超级吃货卡体验版，闪购签到，闪购小程序，添加到首页，添加 生活缴费',
       rules: [
         {
           resetMatch: 'match',
@@ -787,6 +795,7 @@ export default defineGkdApp({
             '@TextView[text="签到领幸运星"][clickable=false][visibleToUser=true] < View + View > Image + TextView[text^="+"][text.length>=3]', //nova7 布局有变
             '@TextView[text="领今日份领幸运星"][clickable=false][visibleToUser=true] < View + View > Image + TextView[text^="+"][text.length>=3]', //K40，布局有变
             'View > TextView[text="领幸运星兑免单"] + @TextView[clickable=false][visibleToUser=true] +  View >n Button[text="重新获取定位"][clickable=true][visibleToUser=true]',
+            'WebView > View > TextView[text="重新加载"][clickable=false][visibleToUser=true]', //261130，重新加载
           ],
         },
       ],

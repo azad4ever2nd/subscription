@@ -186,5 +186,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 13,
+      name: '星巴克WIFI，连接上网',
+      desc: '261130',
+      rules: [
+        {
+          resetMatch: 'match',
+          action: 'clickCenter',
+          activityIds: '.Shell',
+          matches:
+            'View > View > Button[text="连接上网！"][clickable=true][visibleToUser=true][index=parent.childCount.minus(1)]',
+        },
+      ],
+    },
   ],
 });
