@@ -223,13 +223,14 @@ export default defineGkdApp({
     {
       key: 15,
       name: '每月17旅行节，直播补贴，领取',
-      desc: '261116',
+      desc: '261130',
       rules: [
         {
           forcedTime: 3000,
           actionCd: 700,
           resetMatch: 'match',
           anyMatches: [
+            'ViewGroup[vid="coupon_entry_container"] > ImageView[vid="tv_coupon_title"][desc="直播补贴"] + RecyclerView[vid="rv_coupon"] > @FrameLayout[vid="coupon_chip_root"][clickable=true][visibleToUser=true] > LinearLayout  > TextView[vid="tv_coupon_name"][text="17旅行节｜门票7.1折券"]', //261130，直播节入口
             'ViewGroup[vid="coupon_entry_container"] > ImageView[vid="tv_coupon_title"] + RecyclerView[vid="rv_coupon"] > @FrameLayout[vid="coupon_chip_root"][clickable=true][visibleToUser=true] > LinearLayout  > TextView[vid="tv_coupon_name"][text="17旅行节｜门票7.1折券"]', //261117，直播节入口
             'ViewGroup[vid="coupon_entry_container"] > ImageView[vid="tv_coupon_title"] + RecyclerView[vid="rv_coupon"] > @FrameLayout[vid="coupon_chip_root"][clickable=true] > LinearLayout  > TextView[vid="tv_coupon_name"][text="17旅行节｜门票7.1折券"]', //261117，直播节入口
             //'ViewGroup[vid="coupon_entry_container"] > @LinearLayout[vid="tv_coupon_receive"][clickable=true][visibleToUser=true] > TextView[text="领取"]',
@@ -276,17 +277,18 @@ export default defineGkdApp({
     {
       key: 18,
       name: '直播补贴，非门票7.1折券，返回',
-      desc: '261129,10点前测试',
+      desc: '261130,10点前测试',
       rules: [
         {
-          actionCd: 500,
+          actionCd: 750,
           forcedTime: 3000,
           resetMatch: 'match',
           action: 'back',
-          actionMaximum: 5,
+          excludeMatches: [
+            'ViewGroup[vid="coupon_entry_container"] > ImageView[vid="tv_coupon_title"][desc="直播补贴"] + RecyclerView[vid="rv_coupon"] > @FrameLayout[vid="coupon_chip_root"][clickable=true][visibleToUser=true] > LinearLayout  > TextView[vid="tv_coupon_name"][text="17旅行节｜门票7.1折券"]', // 排除 有71折券 的情况
+          ],
           anyMatches: [
-            'ViewGroup[vid="root"][clickable=true][visibleToUser=true] > TextView[vid="tv_name"][text!="17旅行节｜门票7.1折券"] + TextView[vid="tv_rule"] + TextView[vid="tv_action"][text*="去领取"][clickable=true][visibleToUser=true]', //261117，弹窗，直播补贴，门票7.1折券，去领取
-            'ViewGroup[vid="root"] > TextView[vid="tv_name"][text!*="17旅行节" && text!*="门票7.1折"] + TextView[vid="tv_rule"] + TextView[vid="tv_action"][text*="去领取"][clickable=true]',
+            'ViewGroup[vid="coupon_entry_container"] > ImageView[vid="tv_coupon_title"][desc="直播补贴"] + RecyclerView[vid="rv_coupon"] > @FrameLayout[vid="coupon_chip_root"][clickable=true][visibleToUser=true] > LinearLayout  > TextView[vid="tv_coupon_name"][text!="17旅行节｜门票7.1折券"]', //非 71折 券
           ],
           activityIds: ['.module.live.TCLiveRoomActivity'],
         },

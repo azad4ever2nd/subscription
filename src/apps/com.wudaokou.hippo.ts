@@ -32,5 +32,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 3,
+      name: '弹窗，开启消息通知，暂不开启',
+      desc: '261130',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: '.hybrid.webview.HMWebViewActivity',
+          matches:
+            'FrameLayout > LinearLayout > TextView[text="开启通知 消息不错过"][vid="tv_title"] + ImageView + TextView[text="开启消息通知"] + TextView[text="暂不开启"][vid="btn_cancel"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

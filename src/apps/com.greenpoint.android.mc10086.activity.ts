@@ -161,7 +161,7 @@ export default defineGkdApp({
     {
       key: 11,
       name: '立即签到',
-      desc: '261026，增加 排除场景',
+      desc: '261130，增加 排除场景',
       rules: [
         {
           actionMaximum: 1,
@@ -171,6 +171,7 @@ export default defineGkdApp({
             'View > TextView[text="立即抢"][clickable=true][visibleToUser=true]',
           ],
           anyMatches: [
+            'TextView[text^="第" && text$="次"] <<n View + View > @TextView[text=""][clickable=true][visibleToUser=true] + TextView', //261130，新布局
             'TextView[text^="累签" && text$="次"] <<n View + View > TextView[index=0][clickable=true][visibleToUser=true]',
           ],
           activityIds: ['com.cmccit.webview.ac.CommonHtml5Activity'],

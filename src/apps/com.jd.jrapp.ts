@@ -137,7 +137,7 @@ export default defineGkdApp({
     {
       key: 10,
       name: '弹窗，联名卡，X掉',
-      desc: '261026',
+      desc: '261130',
       rules: [
         {
           resetMatch: 'match',
@@ -145,6 +145,7 @@ export default defineGkdApp({
           anyMatches: [
             'WebView > Image[text="close"][clickable=true][index=parent.childCount.minus(1)][visibleToUser=true]',
             'WebView[text="京东联名卡"] > Image[text="close"][clickable=true][visibleToUser=true]',
+            'Dialog > View[childCount=3] > Image + Image + TextView[text=""][clickable=true][visibleToUser=true]', //261130，弹窗，官方福利，X掉
           ],
         },
       ],

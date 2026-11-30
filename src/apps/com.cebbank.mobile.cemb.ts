@@ -147,7 +147,7 @@ export default defineGkdApp({
     {
       key: 9,
       name: '弹窗，指数竞猜抽奖，X掉',
-      desc: '261123',
+      desc: '261130',
       rules: [
         {
           action: 'clickCenter',
@@ -156,6 +156,7 @@ export default defineGkdApp({
           resetMatch: 'match',
           anyMatches: [
             'WebView[text*="每周竞猜抽好礼"] > View > View[index=parent.childCount.minus(1)] > View[childCount=3] > View + TextView[text=""][clickable=true][visibleToUser=true] + TextView[text=""][clickable=true][visibleToUser=true]', //261123，弹窗，恭喜，上期猜对了，X掉
+            'TextView[text="微信立减金将在5个工作日内发放，可在【光大银行app-我的-权益-我的活动】查看"] < View +n TextView[index=parent.childCount.minus(1)][text=""][clickable=true][visibleToUser=true]', //261130，竞猜抽奖，立减金，X掉，布局有变
             'View > TextView[id="lightBoxAniV2"] + View[childCount=7] > View[childCount=10] + TextView[index=parent.childCount.minus(1)][text=""][clickable=true][visibleToUser=true]', //261123，弹窗，竞猜抽奖，X掉
             'TextView[text="微信立减金将在5个工作日内发放，可在【光大银行app-我的-权益-我的活动】查看"] < View +3 TextView[index=parent.childCount.minus(1)][text=""][clickable=true][visibleToUser=true]', //261123，弹窗，竞猜抽奖，X掉
             //原来的规则9，name:基金财富月历，任务完成开心收下,desc: 先禁用，分类整理光大弹窗，260928 添加 葫芦抽奖，兑换确认

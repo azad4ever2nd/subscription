@@ -1250,7 +1250,7 @@ export default defineGkdApp({
     {
       key: 53,
       name: '弹窗，X掉1',
-      desc: '261128',
+      desc: '261130',
       rules: [
         {
           resetMatch: 'match',
@@ -1284,6 +1284,7 @@ export default defineGkdApp({
             'View > View > TextView[text="参与活动须知"] + TextView + TextView[text="我已阅读并同意"][visibleToUser=true]', //261124，弹窗，深工活动
             'View > View > TextView[text="抱歉，该团购已被删除或下架"] + View > TextView[text="返回"][visibleToUser=true]', //261124，弹窗，返回
             '@TextView[text.length=1][clickable=false][visibleToUser=true] < View[clickable=true]  < View  - View > View > TextView[text="差一点就中奖啦" ] + TextView[text="继续抽奖"]', //261124，弹窗，金知了社区抽奖，差一点就中奖啦，X掉
+            'View > View > TextView[text="恭喜您"] + TextView[text^="恭喜您成功领取"] + View + View > Image[clickable=true][visibleToUser=true]', //261130，弹窗，建行建融领奖，X掉
           ],
         },
       ],

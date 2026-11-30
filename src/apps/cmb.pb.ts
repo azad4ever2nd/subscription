@@ -1279,15 +1279,17 @@ export default defineGkdApp({
     {
       key: 68,
       name: '弹窗，荆楚葵花园，领取成功，X掉',
-      desc: '261031',
+      desc: '261130',
       rules: [
         {
           resetMatch: 'match',
           forcedTime: 3000,
           action: 'click',
           activityIds: 'com.pb.tpstore.PBAppletWebViewActivity',
-          matches:
+          anyMatches: [
+            'TextView[text="去使用"] <<n View + View > View > TextView[text=""][clickable=false][visibleToUser=true]', //261130，弹窗，兑换完成，去使用，X掉
             'TextView[text^="+" && text$="葵花籽"] <<n View + View + @View[clickable=false][visibleToUser=true] > View > TextView[text.length=0][clickable=false][visibleToUser=true]',
+          ],
         },
       ],
     },
@@ -1311,8 +1313,8 @@ export default defineGkdApp({
     },
     {
       key: 70,
-      name: '占位，朝朝宝活动，',
-      desc: '261128',
+      name: '朝朝宝活动，去签到',
+      desc: '261130',
       rules: [
         {
           resetMatch: 'match',
@@ -1322,7 +1324,8 @@ export default defineGkdApp({
           excludeMatches: ['Dialog[text^="朝朝宝送您"]'],
           activityIds: 'com.pb.tpstore.PBAppletWebViewActivity',
           matches:
-            'View > View > Image[text="浏览活钱专区"] + View + Button[text="去领好礼"][clickable=true][visibleToUser=true]',
+            'View[text="签到与任务"] > View > Button[text="去签到"][clickable=true][visibleToUser=true]', //261130，朝朝宝活动，去签到
+          //'View > View > Image[text="浏览活钱专区"] + View + Button[text="去领好礼"][clickable=true][visibleToUser=true]',
         },
       ],
     },

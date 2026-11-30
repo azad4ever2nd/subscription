@@ -525,14 +525,16 @@ export default defineGkdApp({
     {
       key: 32,
       name: '删除优惠券，确认',
-      desc: '260815',
+      desc: '261130',
       rules: [
         {
           resetMatch: 'match',
           action: 'clickCenter',
           activityIds: 'com.bankcomm.module.biz.webcontainer.BCMHtml5Activity',
-          matches:
+          anyMatches: [
+            'TextView[text="删除优惠券"] < View < View + View > @View[clickable=true][visibleToUser=true] >  Button[text="确认"][clickable=true][visibleToUser=true]', //261130，弹窗，删除优惠券，确认，布局有变
             'TextView[text="删除优惠券"] < View + View > Button[text="确认"][clickable=true][visibleToUser=true]',
+          ],
         },
       ],
     },

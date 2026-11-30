@@ -698,6 +698,23 @@ export default defineGkdApp({
     },
     {
       key: 32,
+      name: '体验金，立即领取，去使用',
+      desc: '261130',
+      rules: [
+        {
+          resetMatch: 'match',
+          actionCd: 2000,
+          activityIds:
+            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+          matches: [
+            'WebView > View > TextView[text="申请提交成功"] +n TextView + TextView[text*="余额宝体验金"] + Button[text="立即领取"][clickable=true][visibleToUser=true]', //261130，余额宝转入成功后，送的体验金，立即领取
+            'WebView > View > TextView[text="申请提交成功"] +n TextView + TextView[text*="余额宝体验金"] + Button[text="去使用"][clickable=true][visibleToUser=true]', //261130，余额宝转入成功后，送的体验金，立即领取后，去使用
+          ],
+        },
+      ],
+    },
+    {
+      key: 33,
       name: '小程序弹窗，获取你的位置信息，拒绝',
       desc: '260905,fastQuery=true,clickable=true',
       rules: [
@@ -718,7 +735,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 33,
+      key: 34,
       name: '小程序，任务完成，返回领奖',
       desc: '261018，fastQuery=false,clickable=true，添加 0.1，返回，',
       rules: [
@@ -739,33 +756,6 @@ export default defineGkdApp({
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$App02',
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$App03',
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$App04',
-          ],
-        },
-      ],
-    },
-    {
-      key: 34,
-      name: '占位34，后续有排除的单独加，小程序，有排除规则，关闭',
-      desc: 'D,261016，fastquery=false,clickable=false,添加 排除误点去使用',
-      rules: [
-        {
-          resetMatch: 'match',
-          matchDelay: 1000,
-          actionCd: 800,
-          forcedTime: 3000,
-          activityIds: [
-            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$App01',
-            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$App02',
-            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$App03',
-            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$App04',
-          ],
-          excludeMatches: [
-            'RelativeLayout > FrameLayout[id="com.alipay.multiplatform.phone.xriver_integration:id/frameLayout_backButton"][desc="返回"] + RelativeLayout >n TextView[id="com.alipay.multiplatform.phone.xriver_integration:id/textView_title"][text="红包卡券"]',
-            'TextView[text="去使用"] - View >n TextView[text*="仅剩"]',
-          ],
-          anyMatches: [
-            'RelativeLayout > FrameLayout[id="com.alipay.multiplatform.phone.xriver_integration:id/frameLayout_backButton"][desc="返回"] + RelativeLayout >n TextView[id="com.alipay.multiplatform.phone.xriver_integration:id/textView_title"][text="红包卡券"]',
-            'TextView[text="去使用"] - View >n TextView[text*="仅剩"]',
           ],
         },
       ],

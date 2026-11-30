@@ -281,7 +281,7 @@ export default defineGkdApp({
     {
       key: 19,
       name: '弹窗，低碳挑战，领取成功，X掉',
-      desc: '261104',
+      desc: '261130',
       rules: [
         {
           resetMatch: 'match',
@@ -294,6 +294,7 @@ export default defineGkdApp({
             'View > Button[text="查看积分"] + Image[text="close.c2f29ee4"][clickable=true][visibleToUser=true]',
             'View > Button[text="查看积分"] + Image[text="close.c2f29ee4"][clickable=false][visibleToUser=true]',
             'Dialog > TextView[text="任务领取成功"] + View > Button[text="确认"]', //261104，领取任务
+            'View > View > TextView[text*="通知"] +n TextView[index=parent.childCount.minus(1)][text=""][clickable=true][visibleToUser=true]', //261130，弹窗，活动通知，X掉
           ],
         },
       ],

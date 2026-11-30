@@ -26,11 +26,11 @@ export default defineGkdApp({
           anyMatches: [
             'FrameLayout > FrameLayout[vid="poplayer_native_state_id"] + ImageView[desc="关闭按钮"][clickable=true][visibleToUser=true]', //261129，弹窗，消费券待使用，X掉
             '@[text="O1CN01eVP9R729P4urD3Wq4_!!6000000008059-2-tps-112-112"] +n [text="去开启"]',
-            '[vid="poplayer_native_state_id"] + [desc="关闭按钮"]',
+            //'[vid="poplayer_native_state_id"] + [desc="关闭按钮"]',
             '[desc="关闭浮条"] - * > * +2 *',
           ],
           activityIds: [
-            'com.taobao.tao.welcome.Welcome',
+            //'com.taobao.tao.welcome.Welcome',//261130，测试关闭
             'com.alibaba.android.ultron.vfw.weex2.highPerformance.widget.UltronTradeHybridActivity',
           ],
         },
@@ -38,6 +38,20 @@ export default defineGkdApp({
     },
     {
       key: 3,
+      name: '弹窗，还有消费券没使用，X掉',
+      desc: '261130，fastQuery: true',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.taobao.tao.welcome.Welcome',
+          matches:
+            'FrameLayout > @ImageView[desc="关闭按钮"][clickable=true][visibleToUser=true] - FrameLayout[vid="poplayer_native_state_id"]', //261130，弹窗，还有消费券没使用，X掉',
+        },
+      ],
+    },
+    {
+      key: 4,
       name: '领淘金币',
       desc: '251205,D,添加弹窗',
       rules: [
@@ -53,7 +67,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 4,
+      key: 5,
       name: '签到红包',
       desc: '261007，添加 立即使用，删除聊天，消息通知，弹窗，领奖',
       rules: [
@@ -85,7 +99,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 5,
+      key: 6,
       name: '节日版金币',
       desc: '261018',
       rules: [
@@ -102,7 +116,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 6,
+      key: 7,
       name: '传统版淘金币签到',
       desc: '260319',
       rules: [
@@ -116,7 +130,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 7,
+      key: 8,
       name: '弹窗',
       desc: '251123,添加升级提示',
       rules: [
@@ -132,7 +146,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 8,
+      key: 9,
       name: '金币任务完成',
       desc: '返回',
       rules: [
@@ -146,7 +160,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 9,
+      key: 10,
       name: '弹窗，开启直播悬浮窗，暂不1',
       desc: '',
       rules: [
@@ -161,7 +175,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 10,
+      key: 11,
       name: '弹窗，开启直播悬浮窗，暂不2',
       desc: '261023',
       rules: [
@@ -177,7 +191,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 11,
+      key: 12,
       name: '闪购支付后的弹窗',
       desc: '260929，添加放弃付款,支付后推荐弹窗',
       rules: [
@@ -196,7 +210,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 12,
+      key: 13,
       name: '弹窗，天降消费券',
       desc: '260905',
       rules: [
@@ -210,7 +224,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 13,
+      key: 14,
       name: '弹窗，开心收下，X掉',
       desc: '261007',
       rules: [
@@ -223,7 +237,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 14,
+      key: 15,
       name: '弹窗，双11开门红，X掉',
       desc: '261022',
       rules: [
@@ -236,7 +250,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 15,
+      key: 16,
       name: '弹窗，平台加补券，X掉',
       desc: '261119',
       rules: [
