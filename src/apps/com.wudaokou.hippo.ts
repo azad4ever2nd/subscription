@@ -46,5 +46,20 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 4,
+      name: '弹窗，是否放弃本次付款？，放弃',
+      desc: '261201，fastQuery=true',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          actionCd: 2000,
+          activityIds: 'com.alipay.android.msp.ui.views.MspContainerActivity',
+          matches:
+            'TextView[text="是否放弃本次付款？"] < FrameLayout + FrameLayout @FrameLayout[clickable=true][visibleToUser=true] > TextView[text="放弃"]', //261201，弹窗，是否放弃本次付款？，放弃
+        },
+      ],
+    },
   ],
 });

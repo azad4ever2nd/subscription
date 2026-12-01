@@ -313,13 +313,16 @@ export default defineGkdApp({
     {
       key: 22,
       name: '反馈，close_btn',
-      desc: '260510',
+      desc: '261201',
       rules: [
         {
           resetMatch: 'match',
           activityIds:
             'com.sigmob.sdk.base.common.PortraitTransparentAdActivity',
-          anyMatches: '[text="反馈"] + [id="close_btn"]',
+          anyMatches: [
+            'View > View[id="ad_area"] > TextView[text="反馈"] + TextView[text=""][clickable=true][visibleToUser=true]', //261201，弹窗，反馈，X掉
+            '[text="反馈"] + [id="close_btn"]',
+          ],
         },
       ],
     },

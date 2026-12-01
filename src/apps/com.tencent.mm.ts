@@ -420,13 +420,14 @@ export default defineGkdApp({
     {
       key: 24,
       name: '图片，再次保存2',
-      desc: '261106，添加 跳工行服务',
+      desc: '261201，添加 跳工行服务',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
           activityIds: 'com.tencent.mm.ui.LauncherUI',
           anyMatches: [
+            'TextView[text="保存图片"] <n LinearLayout < RecyclerView +n LinearLayout @LinearLayout[clickable=true][visibleToUser=true] TextView[text="微信支付月月刷"] + TextView[text="小程序码"]', //261201，，长按，跳月月刷
             'TextView[text="保存图片"] <n LinearLayout < RecyclerView +n LinearLayout @LinearLayout[clickable=true][visibleToUser=true] TextView[text="工行服务"] + TextView[text="小程序码"]', //261106，长按，跳工行服务
             'RecyclerView > @LinearLayout[clickable=true][visibleToUser=true] > RelativeLayout > LinearLayout > TextView[text="再次保存"]',
           ],
@@ -961,7 +962,7 @@ export default defineGkdApp({
     {
       key: 43,
       name: '工行浇水',
-      desc: '261101，延时要考虑弹窗',
+      desc: '261201，延时要考虑弹窗',
       rules: [
         {
           activityIds: [
@@ -981,7 +982,7 @@ export default defineGkdApp({
           resetMatch: 'match',
           forcedTime: 3000,
           anyMatches: [
-            'View > View > View > Image[text="2c91065213dc4bde8e6f2d41f0c5a5814281953607"][clickable=true][visibleToUser=true]',
+            'View > View > View > Image[text="37ee4dd940574825aa1a2dd143d660230904750490"][clickable=true][visibleToUser=true]',
             'TextView[text="奖励派送中，稍后送达～"] <n View + View > Image[clickable=true][visibleToUser=true]',
             'TextView[text^="前往手机银行APP再浇一次"] <n  View + View > Image[clickable=true][visibleToUser=true]',
             'TextView[text^="解锁奖励" && text$="豆"] <n  View + View > Image[clickable=true][visibleToUser=true]',
@@ -1252,7 +1253,7 @@ export default defineGkdApp({
     {
       key: 53,
       name: '弹窗，X掉1',
-      desc: '261130',
+      desc: '261201',
       rules: [
         {
           resetMatch: 'match',
@@ -1274,6 +1275,7 @@ export default defineGkdApp({
             'View > View > View > TextView[text="抢购攻略"][visibleToUser=true]', //排除 深工抢券时外面误点
           ],
           anyMatches: [
+            'Button[text="查看详情"][clickable=true][visibleToUser=true] <<n View  + View > Button[text="关闭"][clickable=true][visibleToUser=true]', //261201，弹窗，工行浇水成功，X掉
             'View > View > View >  Image + TextView[text="今日不再提醒"] + TextView[text="前往领取"] + Image', //光大小程序弹窗
             'View > TextView[text*="恭喜你完成每日登录，获得" && text*="积分。"] - Image - @View[childCount=1][clickable=false][visibleToUser=true] > Image', //深工登陆弹窗，X掉
             '@Image[clickable=false][visibleToUser=true] < View + Image + TextView[text^="恭喜你完成"] + TextView[text="取消"] + TextView[text="查看积分"]', //完成每日登录，获得20积分，取消，查看积分
@@ -1762,7 +1764,7 @@ export default defineGkdApp({
     {
       key: 70,
       name: '金币抽提现券1',
-      desc: '261123，添加第一步兑换',
+      desc: '261201，添加第一步兑换',
       rules: [
         {
           resetMatch: 'match',
@@ -1781,6 +1783,7 @@ export default defineGkdApp({
             'com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI',
           ],
           anyMatches: [
+            'TextView[text="微信提现免费券"] <<n View + View > @View[clickable=false][visibleToUser=true] > Image + TextView + TextView[text="1金币兑换"]', //261201，
             'TextView[text="微信提现免费券"] <<n View + View > View > Image + TextView + TextView[text="1金币兑换"][clickable=false][visibleToUser=true]', //261123，微信提现券，金币兑换
             //'[text="微信提现免费券"] <<n * + * [text="1金币兑换"]',
             '[text="祝你每天好运气"] +3 * >2 [text="1金币抽提现券"]',
@@ -2120,6 +2123,20 @@ export default defineGkdApp({
           activityIds: 'com.tencent.mm.ui.transmit.SendAppMessageWrapperUI',
           matches:
             '[vid="mm_alert_ok_btn"][text="留在微信"] -2 [text^="返回"][vid="mm_alert_cancel_btn"]',
+        },
+      ],
+    },
+    {
+      key: 86,
+      name: '弹窗，删除收藏内容，删除',
+      desc: '慎开，261201',
+      rules: [
+        {
+          resetMatch: 'match',
+          fastQuery: true,
+          activityIds: '.plugin.fav.ui.FavoriteIndexUI',
+          matches:
+            'TextView[text="删除后，该收藏的内容将无法恢复。"] <<n LinearLayout + LinearLayout > LinearLayout > Button[clickable=true][visibleToUser=true] + ImageView + Button[text="删除"][vid="mm_alert_ok_btn"][clickable=true][visibleToUser=true]', //261201，弹窗，删除收藏内容，删除
         },
       ],
     },

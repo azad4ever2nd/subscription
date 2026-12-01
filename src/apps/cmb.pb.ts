@@ -573,7 +573,7 @@ export default defineGkdApp({
     {
       key: 27,
       name: '基金体验金，立即使用',
-      desc: '261022，添加朝朝宝确认转入',
+      desc: '261201，添加朝朝宝确认转入',
       rules: [
         {
           resetMatch: 'match',
@@ -583,6 +583,7 @@ export default defineGkdApp({
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
           excludeMatches: [
+            'WebView[text="券详情"] > View > View > View > View > TextView[text*="元支付返现券"][visibleToUser=true]', //261118，排除 支付返现券
             'WebView[text="券详情"] > View > View > View > View > TextView[text*="携程支付返现券"][visibleToUser=true]', //261118，排除 携程支付返现券
           ],
           anyMatches: [

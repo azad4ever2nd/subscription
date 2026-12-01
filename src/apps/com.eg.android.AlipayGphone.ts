@@ -198,10 +198,11 @@ export default defineGkdApp({
     {
       key: 11,
       name: '会员签到',
-      desc: '261130',
+      desc: '261201',
       rules: [
         {
           anyMatches: [
+            'View > @View[childCount=3][clickable=true][visibleToUser=true] > TextView[text="签到领积分"] + TextView[text^="今日签到+"] + TextView[text=""]', ////261201，k40签到
             'View > @View[childCount=3][clickable=false][visibleToUser=true] > TextView[text="签到领积分"] + TextView[text^="今日签到+"] + TextView[text=""]', //261130，nova7签到
             'View > @View[clickable=false][visibleToUser=true] > TextView[text="每日签到"] + TextView[text=""] + View >n TextView[text^="今日签到+"]', //261130，nova7新布局
             'View > @View[clickable=true][visibleToUser=true] > TextView[text="签到领积分"] + TextView[text^="今日签到+"]', //261122，nova7，会员签到，布局有变
@@ -492,7 +493,7 @@ export default defineGkdApp({
     {
       key: 21,
       name: '弹窗，各种弹窗，X掉2',
-      desc: '261129，fastQuery=false，clickable=true，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
+      desc: '261201，fastQuery=false，clickable=true，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
       rules: [
         {
           resetMatch: 'match',
@@ -512,6 +513,7 @@ export default defineGkdApp({
             'View > @TextView[clickable=true][visibleToUser=true] - View > View > TextView[text="已发放至「我的奖励」"]', //获得财运红包
             'View > @TextView[clickable=true][visibleToUser=true] - View > TextView[text*="次抽奖机会！"] + TextView[text="天天来天天抽，抽抽必中"]',
             'Image < @View[visibleToUser=true] + View Button[text="同意协议并分期"][clickable=true][visibleToUser=true]',
+            '@TextView[text=""][clickable=true][visibleToUser=true] < View +2 TextView[text="已学习，去使用"]', //261201，弹窗，已学用，去使用，X掉
             '@TextView[text=""][clickable=true][visibleToUser=true] < View + Button[text="一键升级"]',
             '@TextView[clickable=true][visibleToUser=true] - View > TextView[text="查看可升级产品"]',
             '@TextView[clickable=true][visibleToUser=true] - View > TextView[text="体验金领取成功"] +n TextView[text="立即攒下"]',
@@ -714,6 +716,8 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           matches: [
+            'WebView > View > TextView[text="申请提交成功"] +n TextView + TextView[text*="元财运红包"] + Button[text="立即领取"][clickable=true][visibleToUser=true]', //261201，余额宝转入成功后，送的财运红包，立即领取
+            'WebView > View > TextView[text="申请提交成功"] +n TextView + TextView[text*="元财运红包"] + Button[text="去使用"][clickable=true][visibleToUser=true]', //261201，余额宝转入成功后，送的财运红包，立即领取后，去使用
             'WebView > View > TextView[text="申请提交成功"] +n TextView + TextView[text*="余额宝体验金"] + Button[text="立即领取"][clickable=true][visibleToUser=true]', //261130，余额宝转入成功后，送的体验金，立即领取
             'WebView > View > TextView[text="申请提交成功"] +n TextView + TextView[text*="余额宝体验金"] + Button[text="去使用"][clickable=true][visibleToUser=true]', //261130，余额宝转入成功后，送的体验金，立即领取后，去使用
           ],

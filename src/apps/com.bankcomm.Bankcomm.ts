@@ -379,12 +379,15 @@ export default defineGkdApp({
     {
       key: 22,
       name: '感谢订阅，知道了',
-      desc: '260924，添加 安全盾',
+      desc: '261201，添加 安全盾',
       rules: [
         {
           resetMatch: 'match',
           activityIds: 'com.bankcomm.module.biz.webcontainer.BCMHtml5Activity',
           anyMatches: [
+            'TextView[text="系统正忙，请稍后再试。"] <n View[id="dialogOuterDiv"] < View  + View > Button[text="返回"][clickable=true][visibleToUser=true]', //261201，弹窗，系统正忙，请稍后再试。，返回
+            'TextView[text="您确定要取消订阅吗？"] <n View[id="dialogOuterDiv"] < View  + View > Button[text="再考虑下"][clickable=true][visibleToUser=true] + Button[text="确认取消"][clickable=true][visibleToUser=true]', ////261201，弹窗，取消订阅
+            'TextView - TextView < View[id="dialogOuterDiv"] < View  + View > @Button[text="再考虑下"][clickable=true][visibleToUser=true] + Button[text="立即成为交易明星"][clickable=true][visibleToUser=true]', //261201，弹窗，成为交易明星，再考虑下
             'View > View > @Button[text="稍后再说"][clickable=true][visibleToUser=true] + Button[text="前往安装"]',
             '[text="感谢您的订阅"] <<n * + * > [text="知道了"]',
             'TextView[text*="订阅"] <n View < View + View > @Button[clickable=true][visibleToUser=true][text="知道了"] + Button[text="去查看"]',

@@ -213,13 +213,14 @@ export default defineGkdApp({
     {
       key: 13,
       name: '弹窗，X掉',
-      desc: '261026，添加 勾选， 我知道了',
+      desc: '261201，添加 勾选， 我知道了',
       rules: [
         {
           resetMatch: 'match',
           action: 'clickCenter',
           activityIds: 'com.icbc.activity.web.ICBCWebView',
           anyMatches: [
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] - View > TextView[text="去许愿"]', //261201，弹窗，助力成功，去许愿
             'View > Image +n @TextView - View > TextView[text="去许愿"]',
             'View > CheckBox[text*="我知道了"] + Button[text="我知道了"][clickable=true][visibleToUser=true]',
             'View > @CheckBox[text*="我知道了"][clickable=true][visibleToUser=true][checked=false]', //勾选后checked不会改变状态，忽略
@@ -231,14 +232,14 @@ export default defineGkdApp({
     {
       key: 14,
       name: '浇水',
-      desc: '261101，每月要变更id',
+      desc: '261201，每月要变更id',
       rules: [
         {
           actionMaximum: 1,
           resetMatch: 'app',
           action: 'clickCenter',
           matches:
-            'View > Image[text="2c91065213dc4bde8e6f2d41f0c5a5814281953607"][clickable=true][visibleToUser=true]',
+            'View > Image[text="37ee4dd940574825aa1a2dd143d660230904750490"][clickable=true][visibleToUser=true]',
           activityIds: 'com.icbc.activity.web.ICBCWebView',
         },
       ],

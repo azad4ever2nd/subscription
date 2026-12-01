@@ -134,13 +134,14 @@ export default defineGkdApp({
     {
       key: 9,
       name: '弹窗，活动公告，我知道了',
-      desc: '261125，添加 返回，抽奖公告',
+      desc: '261201，添加 返回，抽奖公告',
       rules: [
         {
           resetMatch: 'match',
           activityIds:
             'com.ecitic.bank.mobile.ui.webview.CordovaExternalWebViewActivity',
           anyMatches: [
+            'View > View > TextView[text="可前往【我的奖品】查看"] + Button[text="确定"][clickable=true][visibleToUser=true]', //261201，弹窗，能量抽奖，确定
             'View > @Button[clickable=true][text="我知道了"] - View > TextView[text.length=1][clickable=false]',
             'View > View + Button[clickable=true][visibleToUser=true][text="我知道了"]',
             'View[id="activity-close-dialog"] > View > TextView[text="返回" || text="返 回"][clickable=true][visibleToUser=true]', //261125，弹窗，非受邀客户，返回，View > TextView[text="抱歉，您不是本次活动的受邀客户(MKSN500)"]
