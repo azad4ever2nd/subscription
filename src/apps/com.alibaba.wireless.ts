@@ -30,7 +30,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 1,
+      key: 2,
       name: '弹窗，有尝鲜版可以升级，X掉',
       desc: '261202',
       rules: [
