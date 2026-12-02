@@ -473,14 +473,16 @@ export default defineGkdApp({
     {
       key: 24,
       name: '弹窗，因通知关闭，无法接收功能消息，拒绝接收',
-      desc: '261109,fastQuery=true,clickable=true',
+      desc: '261202,fastQuery=true,clickable=true',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
           activityIds: '.ui.activity.MainFrameActivity',
-          matches:
+          anyMatches: [
+            'TextView[text="因通知关闭，无法接收物流消息"] < FrameLayout +(2,5) ViewGroup > @ViewGroup[clickable=true][visibleToUser=true] TextView[text="拒绝接收"]', //261202，弹窗，通知关闭，无法接收物流消息，拒绝接收
             'TextView[text="拒绝接收"] <<2 @ViewGroup[clickable=true][visibleToUser=true] +2 ViewGroup[clickable=true][visibleToUser=true] >2 TextView[text="允许通知"]', //261109，弹窗，因通知关闭，无法接收功能消息，拒绝接收
+          ],
         },
       ],
     },

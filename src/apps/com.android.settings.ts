@@ -139,5 +139,20 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 10,
+      name: '弹窗，点击确定将会停用，确定 ',
+      desc: '261202',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: '.CleanSubSettings',
+          anyMatches: [
+            'TextView[text^="点击“确定”将会停用"][id="android:id/message"] <<n FrameLayout + LinearLayout > LinearLayout > Button[text="取消"][id="android:id/button2"] + Button[text="确定"][id="android:id/button1"]', //261202，弹窗，点击确定将会停用，确定
+          ],
+        },
+      ],
+    },
   ],
 });

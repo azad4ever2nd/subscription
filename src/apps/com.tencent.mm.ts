@@ -1253,7 +1253,7 @@ export default defineGkdApp({
     {
       key: 53,
       name: '弹窗，X掉1',
-      desc: '261201',
+      desc: '261202',
       rules: [
         {
           resetMatch: 'match',
@@ -1280,6 +1280,7 @@ export default defineGkdApp({
             'View > TextView[text*="恭喜你完成每日登录，获得" && text*="积分。"] - Image - @View[childCount=1][clickable=false][visibleToUser=true] > Image', //深工登陆弹窗，X掉
             '@Image[clickable=false][visibleToUser=true] < View + Image + TextView[text^="恭喜你完成"] + TextView[text="取消"] + TextView[text="查看积分"]', //完成每日登录，获得20积分，取消，查看积分
             '@Image[clickable=false][visibleToUser=true] < View -n TextView[text$="积分"] +n TextView[text="去查看"]',
+            'View > View > TextView[text="恭喜你"] + TextView[text="抽中了"] + TextView + Image + TextView[text="去查看"] + View > Image[clickable=false][visibleToUser=true]', //261202，弹窗，恭喜你，抽中了，X掉
             'TextView[text="去领取"] < FrameLayout <n FrameLayout +2 FrameLayout > FrameLayout > TextView > ImageView[clickable=false][visibleToUser=true]', //恭喜你 抽中了 100积分，去领取，分享好友，一起抽大奖，X掉
             'View > View > TextView[text="恭喜你"] + TextView[text="抽中了"] +n View[index=parent.childCount.minus(1)] > Image[clickable=false][visibleToUser=true]', //261128，弹窗，恭喜你 抽中了 50积分，X掉
             'View > @Image[clickable=false][visibleToUser=true] - View > TextView[text="恭喜你"] + TextView[text="抽中了"]', //261125，弹窗，恭喜你 抽中了 50积分，X掉

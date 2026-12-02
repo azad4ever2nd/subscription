@@ -222,12 +222,13 @@ export default defineGkdApp({
     {
       key: 12,
       name: '领取积分',
-      desc: '261130',
+      desc: '261202',
       rules: [
         {
           resetMatch: 'match',
           preKeys: [11],
           anyMatches: [
+            'View > View[childCount=1] > TextView[text^="领取" && text$="积分"][clickable=false][visibleToUser=true]', //261202，nova7新布局
             'TextView[text="我的订单"] <<n View  + View >n TextView[text^="领取" && text$="积分"][clickable=false][visibleToUser=true]', //261130，nova7布局
             '[text="赚更多积分"] <<n * -2 [text="每日签到"] <<n * [text^="领取"][text*="积分"]',
             'TextView[text="我的订单"] <<n View + View > View > View > View[index=parent.childCount.minus(1)] > TextView[text^="领取" && text$="积分"][clickable=true][visibleToUser=true]', //261122，nova7，领取积分

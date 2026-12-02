@@ -187,13 +187,15 @@ export default defineGkdApp({
     {
       key: 13,
       name: '弹窗，立减金领取成功，确定',
-      desc: '261106',
+      desc: '261202',
       rules: [
         {
           resetMatch: 'match',
           activityIds: '.activity.web.stage.StageOutLinkDeprecatedActivity',
-          matches:
+          anyMatches: [
+            'View > View > TextView[text="恭喜您"] + TextView + TextView[text="确定"][clickable=true][visibleToUser=true]', //261202，弹窗，中奖立减金，X掉
             'WebView > View > TextView[text="领取成功"] + View > TextView[text="确定"][clickable=true][visibleToUser=true]',
+          ],
         },
       ],
     },

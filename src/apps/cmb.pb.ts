@@ -128,10 +128,9 @@ export default defineGkdApp({
           matchDelay: 500, //原来1000，缩小
           forcedTime: 3000,
           actionCd: 2000, //原来800，延长，考虑到任务时间
-          action: 'click',
+          action: 'clickCenter',
           anyMatches: [
             'View > View > TextView[text="登录后参与"][clickable=true][visibleToUser=true]',
-            'View > View > TextView[text="登录后参与"][clickable=false][visibleToUser=true]',
             'View > @View[clickable=true][visibleToUser=true] > TextView[text^="登录后" && text$="参与"][clickable=false][visibleToUser=true]',
             //'TextView[text="0／1"] <n View + View > Button[text="加自选"][clickable=true][visibleToUser=true]',
             //'TextView[text="完成0／1"] +n View > Button[text="加自选"][clickable=true][visibleToUser=true]',
@@ -526,6 +525,7 @@ export default defineGkdApp({
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
           anyMatches: [
+            'View > View > TextView[text="登录后参与"][clickable=false][visibleToUser=true]', //261202，
             'WebView > View > View > View > View > TextView[clickable=false][visibleToUser=true][text="我要抽奖"]',
             'View > View > TextView[text^="我要" && text$="抽奖"][clickable=false][visibleToUser=true]',
           ],
@@ -1094,7 +1094,7 @@ export default defineGkdApp({
     {
       key: 57,
       name: '指数信号红包，去领取',
-      desc: '261111',
+      desc: '261202',
       rules: [
         {
           resetMatch: 'match',
@@ -1103,8 +1103,11 @@ export default defineGkdApp({
           action: 'clickCenter',
           activityIds:
             '.app.h5container.webviewcontainer.PBWebContainerActivity',
-          matches:
+          anyMatches: [
+            'TextView[text^="可领红包"] - TextView[text^="盘中涨跌已超2%"] < View + View > TextView[text=""][clickable=true][visibleToUser=true]', //261202，下方弹窗，盘中涨跌已超2%，去看看，改通用
+            'TextView[text="可领红包"] - TextView[text="盘中涨跌已超2%"] < View + View > TextView[text=""][clickable=true][visibleToUser=true]', //261202，下方弹窗，盘中涨跌已超2%，去看看
             'TextView[text="可领红包 "] - TextView[text="盘中涨跌已超2%"] < View + View > TextView[text=""][clickable=true][visibleToUser=true]', //261111，指数信号红包，去领取',
+          ],
         },
       ],
     },

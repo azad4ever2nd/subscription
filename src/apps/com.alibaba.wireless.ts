@@ -29,5 +29,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 1,
+      name: '弹窗，有尝鲜版可以升级，X掉',
+      desc: '261202',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: '.container.windvane.AliWindvaneActivity',
+          matches:
+            'ViewGroup > LinearLayout[vid="update_pop_body_container"] + FrameLayout[vid="update_pop_cancel_btn"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

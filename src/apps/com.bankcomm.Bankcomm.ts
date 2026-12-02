@@ -5,8 +5,8 @@ export default defineGkdApp({
   groups: [
     {
       key: 1,
-      name: '首页弹窗',
-      desc: '261016，添加代理提醒',
+      name: '弹窗，广告，X掉',
+      desc: '261202，添加代理提醒',
       rules: [
         {
           fastQuery: true,
@@ -14,6 +14,7 @@ export default defineGkdApp({
           matchDelay: 1000,
           forcedTime: 3000,
           anyMatches: [
+            'LinearLayout > ImageView[vid="popup_transfer_ad_image"] + TextView + LinearLayout > @TextView[text="取消"][vid="dialog_bottom_transfer_cancel"][clickable=true][visibleToUser=true] + TextView[text="去转账"][vid="dialog_bottom_transfer_confirm"]', //261202，弹窗，转账提示，取消
             '[vid="bcm_alert_dialog_content"] + * > [vid="dialog_bottom_confirm_cancel"][text="继续使用"]',
             'ViewGroup > ImageView[vid="popup_ad_image"] + ImageView[vid="popup_close"][clickable=true][visibleToUser=true]',
           ],

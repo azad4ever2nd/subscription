@@ -296,13 +296,15 @@ export default defineGkdApp({
     {
       key: 20,
       name: '弹窗，签到成功，去使用，X掉',
-      desc: '261113',
+      desc: '261202',
       rules: [
         {
           resetMatch: 'match',
           activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
-          matches:
+          anyMatches: [
+            'Dialog > Button[text="开心收下"] + Button[text="关闭弹窗"][clickable=true][visibleToUser=true]', //261202，弹窗，7日打卡分百万，X掉
             'View > View > TextView[text="签到成功"] + TextView[text="恭喜您获得"] + TextView[text="去使用"] + TextView[text=""][clickable=true][visibleToUser=true]', //261113，弹窗，签到成功，流量券去使用，X掉
+          ],
         },
       ],
     },
