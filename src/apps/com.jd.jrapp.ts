@@ -109,15 +109,16 @@ export default defineGkdApp({
     },
     {
       key: 8,
-      name: '弹窗，开启重要消息提醒，X掉',
-      desc: '261009',
+      name: '占位8',
+      desc: '261108',
       rules: [
         {
           resetMatch: 'match',
-          fastQuery: true,
-          activityIds: '.bm.jrv8.JRCustomDyPageActivity',
-          matches:
-            'ViewGroup > @ImageView[vid="iv_close"][clickable=true][visibleToUser=true] +n TextView[text="开启重要消息提醒"][vid="tv_title1"]',
+          activityIds: 'com.jd.jrapp.bm.common.web.ui.WebActivity',
+          anyMatches: [
+            'View[childCount=2] > @Image[text="关闭"][clickable=false][visibleToUser=true] + View > Image', //261108，弹窗，话费充值立减50，
+            'View > @Image[text="关闭"][clickable=false][visibleToUser=true] + View > Image[text="045b26c3268cb28a.png!q70"]',
+          ],
         },
       ],
     },
@@ -189,8 +190,36 @@ export default defineGkdApp({
         },
       ],
     },
+
     {
       key: 14,
+      name: '弹窗，开启重要消息提醒，X掉',
+      desc: '261009',
+      rules: [
+        {
+          resetMatch: 'match',
+          fastQuery: true,
+          activityIds: '.bm.jrv8.JRCustomDyPageActivity',
+          matches:
+            'ViewGroup > @ImageView[vid="iv_close"][clickable=true][visibleToUser=true] +n TextView[text="开启重要消息提醒"][vid="tv_title1"]',
+        },
+      ],
+    },
+    {
+      key: 15,
+      name: '一键领京豆',
+      desc: '261203，fastQuery=true',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: '.bm.jrv8.JRCustomDyPageActivity',
+          matches:
+            '@ViewGroup[clickable=true][visibleToUser=true] > ViewGroup > TextView[text="一键领京豆"]',
+        },
+      ],
+    },
+    {
+      key: 16,
       name: '弹窗，金豆领取成功，X掉',
       desc: '261107',
       rules: [

@@ -39,7 +39,7 @@ export default defineGkdApp({
     {
       key: 2,
       name: '糖的报单',
-      desc: '261125，添加 工行服务，光大财富月历红包，华夏已领取已核销，排除中信活动规则，中信活动，中信抽奖，华夏红包领取，继续访问，知道了，是否继续上传',
+      desc: '261203，添加 工行服务，光大财富月历红包，华夏已领取已核销，排除中信活动规则，中信活动，中信抽奖，华夏红包领取，继续访问，知道了，是否继续上传',
       rules: [
         {
           resetMatch: 'match',
@@ -52,6 +52,7 @@ export default defineGkdApp({
             'View[text="我的足迹"] + View > TextView[text.length=0][clickable=true][visibleToUser=true] - View >n TextView[text="“小信之家”活动规则"]',
           ],
           anyMatches: [
+            'TextView[text$="申请"] <<n LinearLayout + TextView[text="你的昵称、头像"] + LinearLayout + LinearLayout > Button[text="取消"] + View + Button[text="允许"][clickable=true][visibleToUser=true]', //261203，弹窗，申请昵称和头像，允许
             'View > TextView[text="小提示"] + View + View > @View[desc="确定"][clickable=true][visibleToUser=true] > TextView[text="确定"]',
             'View > View > @View[desc="我已阅读并关闭窗口"][clickable=true][visibleToUser=true] > TextView[text="我已阅读并关闭窗口"]',
             'View > TextView[text^="微信红包" && text$="元"] +n View > Button[text="立即领取"][clickable=true][visibleToUser=true]',

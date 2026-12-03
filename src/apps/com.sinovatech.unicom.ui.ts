@@ -7,13 +7,15 @@ export default defineGkdApp({
     {
       key: 1,
       name: '首页弹窗',
-      desc: '261021',
+      desc: '261203',
       rules: [
         {
           resetMatch: 'match',
           forcedTime: 3000,
           anyMatches: [
+            'WebView[text="首页福利弹窗"] >n View[childCount=2] > Image[text=""][clickable=true][visibleToUser=true] + Image[text=""][clickable=true][visibleToUser=true]', //261203，弹窗，X掉
             'WebView[text="首页福利弹窗"] View > TextView[text="广告"] + Image[clickable=true][visibleToUser=true] + Image[clickable=true][visibleToUser=true]',
+
             '[text="广告"] + Image + Image',
           ],
           activityIds: 'com.sinovatech.unicom.basic.ui.activity.MainActivity',
@@ -142,6 +144,21 @@ export default defineGkdApp({
           resetMatch: 'match',
           activityIds:
             'com.sinovatech.unicom.basic.ui.activity.WebDetailActivity',
+        },
+      ],
+    },
+    {
+      key: 11,
+      name: '弹窗，话费自动充，X掉',
+      desc: '261203',
+      rules: [
+        {
+          resetMatch: 'match',
+          matchDelay: 1000,
+          activityIds:
+            'com.sinovatech.unicom.basic.ui.activity.WebDetailActivity',
+          matches:
+            'View > View > TextView[text="话费自动充 笔笔享立减"] + TextView[text="完成浏览+0.01元话费红包"] + TextView + Image[text="X8DC9OwtmT2bwAAAABJRU5ErkJggg=="][clickable=true][visibleToUser=true]',
         },
       ],
     },
