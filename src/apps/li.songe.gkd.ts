@@ -301,5 +301,20 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 21,
+      name: '弹窗，删除诊断记录，删除',
+      desc: '261203',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: 'li.gkd.app.MainActivity',
+          anyMatches: [
+            'View > View > TextView[text="删除记录"] + ScrollView[text="删除选中的 1 条诊断记录？"] + View[clickable=true][visibleToUser=true] + @View[clickable=true][visibleToUser=true] > TextView[text="删除"] + Button', //261203，弹窗，删除诊断记录，删除
+            'View > View > TextView[text="删除记录"] + ScrollView[text^="删除选中的" && text$="条诊断记录？"] + View[clickable=true][visibleToUser=true] + @View[clickable=true][visibleToUser=true] > TextView[text="删除"] + Button',
+          ],
+        },
+      ],
+    },
   ],
 });

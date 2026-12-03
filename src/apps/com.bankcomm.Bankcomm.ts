@@ -39,14 +39,17 @@ export default defineGkdApp({
     {
       key: 3,
       name: '弹窗，检测到您正在使用网络代理，继续使用',
-      desc: '261123',
+      desc: '261203，添加付款完成，',
       rules: [
         {
           fastQuery: true,
           resetMatch: 'match',
           activityIds: 'com.bankcomm.module.biz.webcontainer.BCMHtml5Activity',
-          matches:
+          anyMatches: [
             'TextView[text^="检测到您正在使用网络代理"] < LinearLayout < ScrollView + LinearLayout > LinearLayout > @TextView[text="继续使用"][vid="dialog_bottom_confirm_cancel"][clickable=true][visibleToUser=true] + View + TextView[text="退出应用"][vid="dialog_bottom_confirm_ok"]',
+            'TextView[text="付款结果"] < LinearLayout + LinearLayout > RelativeLayout > TextView[text="完成"][vid="web_text_right1"][clickable=true][visibleToUser=true]', //261203，付款完成
+            '[vid="dialog_alert_title"][text="系统定位权限未开启"] +n * > [vid="dialog_bottom_confirm_cancel"][text="暂不提醒"]', //定位权限，来自规则46
+          ],
         },
       ],
     },
@@ -748,14 +751,14 @@ export default defineGkdApp({
     },
     {
       key: 46,
-      name: '系统定位权限未开启,暂不开启',
-      desc: '251207,',
+      name: '占位46，系统定位权限未开启,暂不开启',
+      desc: '251207，整合到规则3 ',
       rules: [
         {
-          matches:
-            '[vid="dialog_alert_title"][text="系统定位权限未开启"] +n * > [vid="dialog_bottom_confirm_cancel"][text="暂不提醒"]',
           fastQuery: true,
           resetMatch: 'match',
+          matches:
+            '[vid="dialog_alert_title"][text="系统定位权限未开启"] +n * > [vid="dialog_bottom_confirm_cancel"][text="暂不提醒"]',
           activityIds:
             'com.bankcomm.module.biz.tinyapp.activity.TinyAppHtml5Activity',
         },

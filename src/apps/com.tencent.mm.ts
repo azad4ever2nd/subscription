@@ -528,7 +528,7 @@ export default defineGkdApp({
     {
       key: 31,
       name: '即将跳转',
-      desc: '261105，添加IDS，移动抽奖，动态ID，增加小程序里的跳转，改匹配顺序，尽量从左往右',
+      desc: '261105，添加IDS，移动抽奖，动态ID，增加小程序里的跳转，改匹配顺序，尽量从左往右，fastQuery=true',
       rules: [
         {
           fastQuery: true,
@@ -567,9 +567,67 @@ export default defineGkdApp({
         },
       ],
     },
-
     {
       key: 32,
+      name: '弹窗，汉运动，券已发放结束，确定',
+      desc: '261203，添加工行天津，饿了么定位提示，fastQuery=true',
+      rules: [
+        {
+          resetMatch: 'match',
+          fastQuery: true,
+          actionCd: 500,
+          anyMatches: [
+            'TextView[text="您还未绑定银行卡，请先绑定银行卡"] <<n LinearLayout + LinearLayout > LinearLayout > @Button[text="取消"][vid="mm_alert_cancel_btn"] + ImageView + Button[text="去绑定"][vid="mm_alert_ok_btn"]', //261203，弹窗，未绑定银行卡，取消
+            'TextView[text="活动较为火爆，请稍后重试。"] <<n LinearLayout + LinearLayout > LinearLayout > Button[text="确定"][clickable=true][visibleToUser=true][vid="mm_alert_ok_btn"]', //261119，弹窗，工行天津，
+            'TextView[text^="还未到领券时间"] <<n LinearLayout + LinearLayout Button[text="确定"][vid="mm_alert_ok_btn"][clickable=true][visibleToUser=true]',
+            'TextView[text="活动火爆,请稍后再试"] <<n LinearLayout + LinearLayout Button[text="确定"][vid="mm_alert_ok_btn"][clickable=true][visibleToUser=true]',
+            'TextView[text="您的请求过于频繁，请稍后再试！"] <<n LinearLayout + LinearLayout Button[text="确定"][vid="mm_alert_ok_btn"][clickable=true][visibleToUser=true]',
+            'TextView[text="券已发放结束"] <<n LinearLayout + LinearLayout Button[text="确定"][vid="mm_alert_ok_btn"][clickable=true][visibleToUser=true]',
+            'TextView[text*="获取您的位置信息"] <<n LinearLayout + LinearLayout > LinearLayout > @Button[text="暂不"][clickable=true][visibleToUser=true] + * + Button[text="去设置"][clickable=true][visibleToUser=true]',
+          ],
+          activityIds: [
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI0',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI1',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI2',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI3',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI4',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI00',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI01',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI02',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI03',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI04',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI',
+          ],
+        },
+      ],
+    },
+    {
+      key: 33,
+      name: '粤工会，成功参与今日抽奖，确定',
+      desc: '260810，fastQuery=true',
+      rules: [
+        {
+          fastQuery: true,
+          matches:
+            'TextView[text="成功参与今日抽奖"] <<n LinearLayout + LinearLayout > LinearLayout > Button[vid="mm_alert_ok_btn"][text="确定"][clickable=true][visibleToUser=true]',
+          activityIds: [
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI0',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI1',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI2',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI3',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI4',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI00',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI01',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI02',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI03',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI04',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI',
+          ],
+        },
+      ],
+    },
+    {
+      key: 34,
       name: '深工积分兑换，立即抢购',
       desc: '261023',
       rules: [
@@ -608,7 +666,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 33,
+      key: 35,
       name: '深工积分兑换，确认支付',
       desc: '261023，添加  1元购',
       rules: [
@@ -645,7 +703,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 34,
+      key: 36,
       name: '深工积分兑换，人数过多，我知道了',
       desc: '261023',
       rules: [
@@ -675,7 +733,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 35,
+      key: 37,
       name: '深工周五秒杀，弹窗，商品已被秒完，返回',
       desc: '261001,action=back',
       rules: [
@@ -702,13 +760,13 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 36,
+      key: 38,
       name: '广发小程序周五半价',
       desc: '260503，增加跨年，布局有变',
       rules: [
         {
           resetMatch: 'match',
-          actionCd: 0,
+          actionCd: 100,
           activityIds: [
             'com.tencent.mm.plugin.appbrand.ui.AppBrandUI0',
             'com.tencent.mm.plugin.appbrand.ui.AppBrandUI1',
@@ -728,7 +786,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 37,
+      key: 39,
       name: '屈臣氏42代50',
       desc: '251202，1立即抢购，2提交',
       rules: [
@@ -756,7 +814,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 38,
+      key: 40,
       name: '工行武汉云网点打卡1.08元，',
       desc: '261126，添加 随州，荆州云网点',
       rules: [
@@ -790,7 +848,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 39,
+      key: 41,
       name: '湘约，1元微信立减金，立即领取',
       desc: '261108，添加 返回手机银行（工行），内蒙古',
       rules: [
@@ -823,7 +881,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 40,
+      key: 42,
       name: '弹窗，工行相关，X掉2，',
       desc: '261129，添加 活动未开始，我知道了，红色打卡，宁波，朴朴，动卡空间，内蒙工行，贵阳工行，工行余姚，湘约工行，贵州工行，已参加过',
       rules: [
@@ -900,7 +958,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 41,
+      key: 43,
       name: '八闽有礼，关闭城市弹窗',
       desc: '261106，添加 辽宁',
       rules: [
@@ -926,41 +984,9 @@ export default defineGkdApp({
         },
       ],
     },
+
     {
-      key: 42,
-      name: '弹窗，汉运动，券已发放结束，确定',
-      desc: '261119，添加工行天津，饿了么定位提示',
-      rules: [
-        {
-          resetMatch: 'match',
-          fastQuery: true,
-          actionCd: 500,
-          anyMatches: [
-            'TextView[text="活动较为火爆，请稍后重试。"] <<n LinearLayout + LinearLayout > LinearLayout > Button[text="确定"][clickable=true][visibleToUser=true][vid="mm_alert_ok_btn"]', //261119，弹窗，工行天津，
-            'TextView[text^="还未到领券时间"] <<n LinearLayout + LinearLayout Button[text="确定"][vid="mm_alert_ok_btn"][clickable=true][visibleToUser=true]',
-            'TextView[text="活动火爆,请稍后再试"] <<n LinearLayout + LinearLayout Button[text="确定"][vid="mm_alert_ok_btn"][clickable=true][visibleToUser=true]',
-            'TextView[text="您的请求过于频繁，请稍后再试！"] <<n LinearLayout + LinearLayout Button[text="确定"][vid="mm_alert_ok_btn"][clickable=true][visibleToUser=true]',
-            'TextView[text="券已发放结束"] <<n LinearLayout + LinearLayout Button[text="确定"][vid="mm_alert_ok_btn"][clickable=true][visibleToUser=true]',
-            'TextView[text*="获取您的位置信息"] <<n LinearLayout + LinearLayout > LinearLayout > @Button[text="暂不"][clickable=true][visibleToUser=true] + * + Button[text="去设置"][clickable=true][visibleToUser=true]',
-          ],
-          activityIds: [
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI0',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI1',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI2',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI3',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI4',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI00',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI01',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI02',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI03',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI04',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI',
-          ],
-        },
-      ],
-    },
-    {
-      key: 43,
+      key: 44,
       name: '工行浇水',
       desc: '261201，延时要考虑弹窗',
       rules: [
@@ -991,7 +1017,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 44,
+      key: 45,
       name: '弹窗，红色火箭',
       desc: '261104',
       rules: [
@@ -1022,7 +1048,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 45,
+      key: 46,
       name: '阳光兑换外面',
       desc: 'D，251127，挑有库存的进',
       rules: [
@@ -1049,7 +1075,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 46,
+      key: 47,
       name: '阳光兑换1，立即兑换',
       desc: '260919，',
       rules: [
@@ -1081,7 +1107,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 47,
+      key: 48,
       name: '阳光兑换2，确认兑换',
       desc: '260919，',
       rules: [
@@ -1108,7 +1134,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 48,
+      key: 49,
       name: '阳光兑换3，兑换完成与返回',
       desc: '261031，添加 排除 立减金兑换，微信立减金，微信金币兑换',
       rules: [
@@ -1139,7 +1165,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 49,
+      key: 50,
       name: '阳光兑换2，已兑完返回',
       desc: '251127，',
       rules: [
@@ -1166,7 +1192,7 @@ export default defineGkdApp({
     },
 
     {
-      key: 50,
+      key: 51,
       name: '沪上阿姨一分购，勾选 我已阅读并同意',
       desc: '261012',
       rules: [
@@ -1195,7 +1221,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 51,
+      key: 52,
       name: '沪上阿姨一分购，同意服务协议弹窗',
       desc: '261012',
       rules: [
@@ -1222,14 +1248,14 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 52,
+      key: 53,
       name: '沪上阿姨一分购，同意服务协议后，立即购买',
       desc: '261012，依赖 沪上阿姨一分购，同意服务协议弹窗',
       rules: [
         {
           resetMatch: 'match',
           actionCd: 100,
-          preKeys: [50, 51],
+          preKeys: [51, 52],
           activityIds: [
             'com.tencent.mm.plugin.appbrand.ui.AppBrandUI0',
             'com.tencent.mm.plugin.appbrand.ui.AppBrandUI1',
@@ -1251,7 +1277,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 53,
+      key: 54,
       name: '弹窗，X掉1',
       desc: '261202',
       rules: [
@@ -1323,7 +1349,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 55,
+      key: 56,
       name: '广州，乐享品质旅游 ，共赴美好山河',
       desc: '261010，排除 汉运动，提现券页面，五折演出券',
       rules: [
@@ -1355,7 +1381,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 56,
+      key: 57,
       name: '粤工会，同意协议',
       desc: '260810',
       rules: [
@@ -1382,13 +1408,13 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 57,
+      key: 58,
       name: '粤工会，登陆',
       desc: '260916，',
       rules: [
         {
           resetMatch: 'match',
-          preKeys: [56],
+          preKeys: [57],
           forcedTime: 3000,
           activityIds: [
             'com.tencent.mm.plugin.appbrand.ui.AppBrandUI0',
@@ -1410,7 +1436,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 58,
+      key: 59,
       name: '粤工会，参与抽奖',
       desc: '260928',
       rules: [
@@ -1439,7 +1465,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 59,
+      key: 60,
       name: '粤工会滑块验证',
       desc: '260908',
       rules: [
@@ -1475,31 +1501,7 @@ export default defineGkdApp({
         },
       ],
     },
-    {
-      key: 60,
-      name: '粤工会，成功参与今日抽奖，确定',
-      desc: '260810',
-      rules: [
-        {
-          fastQuery: true,
-          matches:
-            'TextView[text="成功参与今日抽奖"] <<n LinearLayout + LinearLayout > LinearLayout > Button[vid="mm_alert_ok_btn"][text="确定"][clickable=true][visibleToUser=true]',
-          activityIds: [
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI0',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI1',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI2',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI3',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI4',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI00',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI01',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI02',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI03',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI04',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI',
-          ],
-        },
-      ],
-    },
+
     {
       key: 61,
       name: '瑞幸，一键换购，X掉',
