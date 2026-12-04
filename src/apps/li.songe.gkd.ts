@@ -316,5 +316,20 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 22,
+      name: '弹窗，删除快照，确定 或 取消',
+      desc: '261204',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: 'li.gkd.app.MainActivity',
+          anyMatches: [
+            'View > TextView[text="删除快照"] + ScrollView + @View[clickable=true][visibleToUser=true] > TextView[text="取消"] + Button', //261204，删除快照，取消
+            'View > TextView[text="删除快照"] + ScrollView + View + @View[clickable=true][visibleToUser=true] > TextView[text="确定"] + Button', //261204，删除快照，确定
+          ],
+        },
+      ],
+    },
   ],
 });

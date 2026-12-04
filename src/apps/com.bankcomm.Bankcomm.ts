@@ -299,13 +299,15 @@ export default defineGkdApp({
     },
     {
       key: 17,
-      name: '人数太多，关闭',
-      desc: '260905，增加当前奖励已领完，服务器在忙，上限',
+      name: '弹窗，人数太多，关闭',
+      desc: '261204，增加当前奖励已领完，服务器在忙，上限，超时',
       rules: [
         {
           resetMatch: 'match',
           activityIds: 'com.bankcomm.module.biz.webcontainer.BCMHtml5Activity',
           anyMatches: [
+            'TextView[text^="用户未登录或已超时"] <<n View + View > @View[clickable=true][visibleToUser=true] > Button[text="确认"][clickable=true][visibleToUser=true]', //261204，弹窗，用户未登录或已超时，请先登录
+            'TextView[text="用户未登录或已超时，请先登录 错误码：EBMB9901"] <<n View + View > @View[clickable=true][visibleToUser=true] > Button[text="确认"][clickable=true][visibleToUser=true]', //261204，弹窗，用户未登录或已超时，请先登录
             'TextView[id="dialogInnerDiv"][text*="当前奖励已领完"] < View < View + View > Button[text="关闭"][clickable=true][visibleToUser=true]',
             '[id="dialogInnerDiv"][text^="哎呀" || text^="人数太多" || text*="次数上限" || text^="服务器在忙" || text$="请稍后再试" ] <<n * + * > [text="关闭"]',
           ],
@@ -415,11 +417,12 @@ export default defineGkdApp({
     {
       key: 24,
       name: '直接抽奖大转盘，去完成',
-      desc: '261114',
+      desc: '261204',
       rules: [
         {
-          resetMatch: 'match',
+          resetMatch: 'app',
           actionMaximum: 1,
+          actionCd: 12000,
           activityIds: 'com.bankcomm.module.biz.webcontainer.BCMHtml5Activity',
           anyMatches: [
             'View > View > View + TextView[text="1次抽奖机会"] + View > Image[text="去完成"][clickable=true][visibleToUser=true]', //261114，直播间抽奖大转盘，去完成
@@ -722,7 +725,7 @@ export default defineGkdApp({
             'com.bankcomm.module.biz.webcontainer.BCMHtml5Activity',
           ],
           anyMatches: [
-            '[id="android:id/message"][text*="权限"] <<n * + [id="android:id/buttonPanel"] [id="android:id/button2"][text="否"] + [id="android:id/button1"][text="是"]',
+            //'[id="android:id/message"][text*="权限"] <<n * + [id="android:id/buttonPanel"] [id="android:id/button2"][text="否"] + [id="android:id/button1"][text="是"]',
             'View > Image[text="gthEFTB6uRQ36UPWtwD"][clickable=true][visibleToUser=true] + Image[text="uYGtPZQreNFJUHiJFsH0akOlpQOFendaucAAAAASUVORK5CYII="]',
             'View > Image[text="gthEFTB6uRQ36UPWtwD"][visibleToUser=true]',
             'View > Image[text="countdown-fulfilled-bg.f65a2ea"][visibleToUser=true] + Image',
@@ -740,6 +743,7 @@ export default defineGkdApp({
         {
           resetMatch: 'match',
           actionMaximum: 1,
+          actionCd: 30000,
           activityIds:
             'com.bankcomm.module.biz.bcmvideo.BCMVerticalVideoActivity',
           anyMatches: [
@@ -751,19 +755,21 @@ export default defineGkdApp({
     },
     {
       key: 46,
-      name: '占位46，系统定位权限未开启,暂不开启',
-      desc: '251207，整合到规则3 ',
+      name: '弹窗，开启视频悬浮窗权限，否',
+      desc: '261204',
       rules: [
         {
           fastQuery: true,
           resetMatch: 'match',
-          matches:
-            '[vid="dialog_alert_title"][text="系统定位权限未开启"] +n * > [vid="dialog_bottom_confirm_cancel"][text="暂不提醒"]',
           activityIds:
-            'com.bankcomm.module.biz.tinyapp.activity.TinyAppHtml5Activity',
+            'com.bankcomm.module.biz.bcmvideo.BCMVerticalVideoActivity',
+          anyMatches: [
+            'TextView[text^="开启视频悬浮窗权限"][id="android:id/message"] <2 LinearLayout < ScrollView < FrameLayout + ScrollView > LinearLayout > @Button[text="否"][id="android:id/button2"] + Button[text="是"][id="android:id/button1"]',
+          ],
         },
       ],
     },
+
     {
       key: 47,
       name: '领券中心，1分购，外面等',
@@ -816,6 +822,21 @@ export default defineGkdApp({
           activityIds: 'com.unionpay.cordova.UPActivityWeb',
           matches:
             'View > TextView[text="￥ 0.01"] + TextView[text="预估到手价"] + TextView[text="立即抢购"]',
+        },
+      ],
+    },
+    {
+      key: 51,
+      name: '系统定位权限未开启,暂不开启',
+      desc: '251207',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          matches:
+            '[vid="dialog_alert_title"][text="系统定位权限未开启"] +n * > [vid="dialog_bottom_confirm_cancel"][text="暂不提醒"]',
+          activityIds:
+            'com.bankcomm.module.biz.tinyapp.activity.TinyAppHtml5Activity',
         },
       ],
     },
