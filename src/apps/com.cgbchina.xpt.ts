@@ -16,8 +16,10 @@ export default defineGkdApp({
           actionCd: 3000,
           activityIds:
             'com.cgb.mobilebank.sit.launcher.module.main.activity.IndexActivity',
-          anyMatches:
+          anyMatches: [
+            'View > View > View + @ImageView[clickable=true][visibleToUser=true] + ImageView[clickable=true][visibleToUser=true] + ImageView[desc=" 不再提示"]', //261204，弹窗，广告，不再提示，X掉
             'View > @ImageView[clickable=true][visibleToUser=true] + ImageView + ImageView[desc*="不再提示"]',
+          ],
         },
       ],
     },

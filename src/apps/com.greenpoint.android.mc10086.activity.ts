@@ -308,5 +308,33 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 21,
+      name: '7日打卡分百万',
+      desc: '261204',
+      rules: [
+        {
+          resetMatch: 'app',
+          actionMaximum: 1,
+          actionCd: 15000,
+          activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
+          matches:
+            'View[text="七日打卡"] > @View[clickable=false][visibleToUser=true] > TextView[text="每个节点红包限解锁领取1次\\n节点红包发完即止，数量有限先到先得"]',
+        },
+      ],
+    },
+    {
+      key: 22,
+      name: '弹窗，未中奖，我知道了，X掉',
+      desc: '261204，7日打卡分百万',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
+          matches:
+            'Dialog[text="很遗憾，您未中奖"] > View > Button[text="关闭弹窗"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

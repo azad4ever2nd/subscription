@@ -346,8 +346,9 @@ export default defineGkdApp({
             'View > @View[clickable=true][visibleToUser=true] + TextView[text="进入消费券活动页领券"]', //页面，非弹窗
             'View > @Button[text="关闭按钮"][clickable=true][visibleToUser=true] + TextView[text^="余额¥" && text$="购物可直接抵扣"]',
             'LinearLayout > TextView[id="com.xunmeng.pinduoduo:id/pdd"][text="确认删除最近搜索记录吗？"] + LinearLayout > TextView[text="删除"][clickable=true][visibleToUser=true]',
+            'View > View > View + TextView[text="恭喜提前锁定限时翻倍券"] + TextView[text.length>1] + @TextView[text="开心收下"][clickable=true][visibleToUser=true] + Image[text="webp"][clickable=true][visibleToUser=true]', //261204，恭喜提前锁定限时翻倍券，X掉
             'View > View > View > View > TextView[text^="恭喜提前锁定"] + TextView + TextView[text="开心收下"][clickable=true][visibleToUser=true] + Image[text="webp"][clickable=true][visibleToUser=true]', //恭喜提前锁定限时翻倍券，X掉
-            'View > View > View > View > TextView[text^="恭喜提前锁定"] +n TextView[text="开心收下"][clickable=true][visibleToUser=true]', //恭喜提前锁定限时翻倍券，开心收下
+            //'View > View > View > View > TextView[text^="恭喜提前锁定"] +n TextView[text="开心收下"][clickable=true][visibleToUser=true]', //恭喜提前锁定限时翻倍券，开心收下
             'LinearLayout > TextView[vid="pdd"][text="取消"] +n TextView[clickable=true][visibleToUser=true][vid="pdd"][text="退出"]', //此次评价未完成，退出
             'View > View > @Button[text="关闭弹窗"][clickable=true][visibleToUser=true] + View > Button[text="查看订单详情"] - View > TextView[text="开心收下"]', //下单完后弹窗，下单成功，预计4小时内发货，开心收下，查看订单详情
             'View > View > @Button[text="关闭弹窗"][clickable=true][visibleToUser=true] + View > TextView[text="开心收下"] + Button[text="查看订单详情"]', //下单完后弹窗，下单成功，预计5小时内发货，开心收下，查看订单详情

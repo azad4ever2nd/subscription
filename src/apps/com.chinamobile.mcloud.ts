@@ -257,7 +257,7 @@ export default defineGkdApp({
     {
       key: 13,
       name: '弹窗，做任务',
-      desc: '261106，排除转存资源',
+      desc: '261204，排除转存资源',
       rules: [
         {
           resetMatch: 'match',
@@ -266,6 +266,7 @@ export default defineGkdApp({
           excludeMatches:
             'View > View > TextView[text="转存资源签到"] + TextView[text="换一批 >"][clickable=true][visibleToUser=true]',
           anyMatches: [
+            'View[id="login_pop"] > View > TextView[text="登录"] + TextView[text=""][clickable=true][visibleToUser=true]', //261204，弹窗，登录
             'View > View > TextView + TextView[text="去转存"][clickable=true][visibleToUser=true]',
             'View > View > TextView + TextView[text="去上传"][clickable=true][visibleToUser=true]',
             'View > View > TextView + TextView[text="去体验"][visibleToUser=true]',
@@ -278,15 +279,17 @@ export default defineGkdApp({
     {
       key: 14,
       name: '弹窗，AI消除，云端图片',
-      desc: '261118，排除转存资源，限1次',
+      desc: '261204，排除转存资源，限1次',
       rules: [
         {
-          resetMatch: 'match',
-          actionCd: 10000,
-          actionMaximum: 1,
+          resetMatch: 'app',
+          actionCd: 40000,
+          //actionMaximum: 1,//261204，取消
           activityIds: '.client.component.web.H5WebViewMainActivity',
-          excludeMatches:
+          excludeMatches: [
             'View > View > TextView[text="转存资源签到"] + TextView[text="换一批 >"][clickable=true][visibleToUser=true]',
+            'View[id="login_pop"] > View > TextView[text="登录"] + TextView[text=""][clickable=true][visibleToUser=true]', //261204，弹窗，登录
+          ],
           anyMatches: [
             'View > View > @TextView[text="云端图片"][clickable=true][visibleToUser=true] + TextView[text="本地图片"]', //弹窗，AI消除，云端图片
           ],

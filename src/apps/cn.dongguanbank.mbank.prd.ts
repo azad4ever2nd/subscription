@@ -6,12 +6,12 @@ export default defineGkdApp({
     {
       key: 1,
       name: '立即签到',
-      desc: '261031',
+      desc: '261202',
       rules: [
         {
           resetMatch: 'match',
           actionMaximum: 5,
-          matchDelay: 1000,
+          //matchDelay: 1000,
           forcedTime: 3000,
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
           anyMatches: [
