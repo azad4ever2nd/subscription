@@ -55,8 +55,8 @@ export default defineGkdApp({
     },
     {
       key: 4,
-      name: '最红星期五',
-      desc: '260704',
+      name: '最红星期五，立即购买',
+      desc: '261205',
       rules: [
         {
           resetMatch: 'match',
@@ -64,7 +64,7 @@ export default defineGkdApp({
           activityIds: 'com.bankcomm.module.biz.webcontainer.BCMHtml5Activity',
           anyMatches: [
             'WebView > View > View > View > View > Button[id="copy"][clickable=true][visibleToUser=true][text=" 立即购买"]',
-            'View > View > Button[id="copy"][clickable=true][visibleToUser=true]',
+            'View > View > Button[id="copy"][text=" 立即购买"][clickable=true][visibleToUser=true]',
             '@[id="copy"][text*="立即购买"] <<2 * - * [text="最红星期五"]',
             //备份规则，规则5
             //name: '达美乐50元代金券',

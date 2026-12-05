@@ -71,13 +71,16 @@ export default defineGkdApp({
     },
     {
       key: 5,
-      name: '活动火爆，确定',
-      desc: '260314',
+      name: '弹窗，活动火爆，确定',
+      desc: '261205，添加  活动即将开始',
       rules: [
         {
-          matches: ['[text*="活动火爆"] + * > @* > [text="确定"]'],
           actionCd: 300,
           resetMatch: 'match',
+          anyMatches: [
+            'View > View > View[text="活动即将开始"] + View > @View[clickable=true][visibleToUser=true] > TextView[text="确定"]', //261205，弹窗，活动即将开始，确定
+            '[text*="活动火爆"] + * > @* > [text="确定"]',
+          ],
           activityIds: [
             'com.boc.android.foundation.h5.WebViewContainerActivity',
           ],
@@ -159,6 +162,20 @@ export default defineGkdApp({
             'com.boc.bocsoft.mobile.bocmobile.base.activity.generalcontainer.GeneralCordovaActivity',
           matches:
             'LinearLayout > LinearLayout > TextView[text="免责声明"][vid="tv_dialog_disclaimer_title"] +n Button[text="我知道了"][vid="btn_dialog_disclaimer_close"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 11,
+      name: '弹窗，是否放弃本次付款？放弃',
+      desc: '261205',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.unionpay.mobile.pay.activity.PayWalletActivity',
+          matches:
+            'TextView[text="是否放弃本次付款？"][vid="tv_dialog_title"] < LinearLayout + LinearLayout > @TextView[text="放弃"][vid="btn_cancel"][clickable=true][visibleToUser=true] + TextView[text="继续付款"][vid="btn_ok"][clickable=true][visibleToUser=true]',
         },
       ],
     },

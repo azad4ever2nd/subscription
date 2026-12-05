@@ -93,7 +93,7 @@ export default defineGkdApp({
     {
       key: 6,
       name: '弹窗，X掉1',
-      desc: '261118，fastQuery=true，clickable=true',
+      desc: '261205，fastQuery=true，clickable=true',
       rules: [
         {
           fastQuery: true,
@@ -102,6 +102,7 @@ export default defineGkdApp({
           action: 'clickCenter',
           activityIds: 'com.xunmeng.pinduoduo.activity.NewPageActivity',
           anyMatches: [
+            'TextView[text.length=1] < FrameLayout < @ViewGroup[clickable=true][visibleToUser=true] - ViewGroup >n TextView[text="立即使用"]', //261205，弹窗，本商品享折扣立减50元，立即使用，X掉
             'ImageView < ViewGroup < ViewGroup[clickable=true][visibleToUser=true] - ViewGroup TextView[text="《拼小圈隐私保护说明》"]', //261118，弹窗，开启拼小圈，X掉
             'ViewGroup > TextView[text="该商品你已达购买上限"] + @ImageView[vid="pdd"][clickable=true][visibleToUser=true] + TextView[text="该商品限购1件，你已购买过1件"]', //261118，弹窗，购买上限 ，X掉
             'ImageView < ViewGroup < @ViewGroup[clickable=true][visibleToUser=true]  - ViewGroup >n TextView[text="添加物流助手到桌面"]', //261115，弹窗，添加物流助手到桌面，改成fastquery=true

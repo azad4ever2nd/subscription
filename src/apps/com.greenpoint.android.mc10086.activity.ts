@@ -326,10 +326,11 @@ export default defineGkdApp({
     {
       key: 22,
       name: '弹窗，未中奖，我知道了，X掉',
-      desc: '261204，7日打卡分百万',
+      desc: '261205，7日打卡分百万',
       rules: [
         {
           resetMatch: 'match',
+          forcedTime: 3000,
           activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
           matches:
             'Dialog[text="很遗憾，您未中奖"] > View > Button[text="关闭弹窗"][clickable=true][visibleToUser=true]',

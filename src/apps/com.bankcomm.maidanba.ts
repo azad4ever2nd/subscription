@@ -76,16 +76,16 @@ export default defineGkdApp({
     {
       key: 6,
       name: '最红星期五，立即购买',
-      desc: '260704',
+      desc: '261205',
       rules: [
         {
           resetMatch: 'match',
-          actionCd: 0,
+          actionCd: 300,
           activityIds: 'com.bankcomm.maidanba.activity.WebViewActivity',
           anyMatches: [
-            'WebView > View > View > View > View > Button[id="copy"][clickable=true][visibleToUser=true][text=" 立即购买"]',
+            'WebView > View > View > View > View > Button[id="copy"][text=" 立即购买"][clickable=true][visibleToUser=true]',
+            'View > View > Button[id="copy"][text=" 立即购买"][clickable=true][visibleToUser=true]',
             '@[id="copy"][text*="立即购买"] <<n * - * [text="最红星期五"]',
-            'View > View > Button[id="copy"][clickable=true][visibleToUser=true]',
           ],
         },
       ],

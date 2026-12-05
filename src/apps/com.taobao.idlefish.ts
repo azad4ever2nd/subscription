@@ -388,5 +388,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 26,
+      name: '弹窗，闲鱼交易须知，我知道了，X掉',
+      desc: '261205',
+      rules: [
+        {
+          resetMatch: 'match',
+          forcedTime: 3000,
+          activityIds: '.detail.DetailActivity',
+          matches:
+            'View > ImageView > @ImageView[clickable=true][visibleToUser=true] + View[desc="我知道了"]',
+        },
+      ],
+    },
   ],
 });
