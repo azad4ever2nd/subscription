@@ -298,7 +298,7 @@ export default defineGkdApp({
     {
       key: 16,
       name: '弹窗，有排除规则，关闭',
-      desc: '261024，fastQuery=false，clickable=true，需要排除的放在这里，排除信用卡还款，排除活动页面',
+      desc: '261206，fastQuery=false，clickable=true，需要排除的放在这里，排除信用卡还款，排除活动页面',
       rules: [
         {
           resetMatch: 'match',
@@ -307,6 +307,7 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           excludeMatches: [
+            'TextView[text="转入金额"][visibleToUser=true]', //排除 输入金额界面，小数字键盘
             'Dialog >n View > Button[text="去完成" || text*="领取" || text="领奖励"]',
             'WebView[text="信用卡还款"][visibleToUser=true]',
             'View > View > Button[text="关闭"][clickable=true][visibleToUser=true] + TextView[text="选择转出到账账户"][visibleToUser=true]', //攒着转出到余额宝时
