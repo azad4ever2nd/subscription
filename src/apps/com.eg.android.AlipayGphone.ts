@@ -314,10 +314,10 @@ export default defineGkdApp({
           ],
           anyMatches: [
             'View > View > @Button[text="关闭"][clickable=true][visibleToUser=true] + Image',
-            'View > View > Button[text="关闭"][clickable=true][visibleToUser=true]',
             'View > View > @Image[text="关闭"][clickable=true][visibleToUser=true] + Image + TextView[text="提醒我来继续攒"]',
             'View > View > @Image[text="关闭"][clickable=false][visibleToUser=true] + Image + TextView[text="提醒我来继续攒"]',
             'View > View > @Image[text="关闭"][visibleToUser=true] + Image + View > TextView[text="提醒我来继续攒"]',
+            'View > View > Button[text="关闭"][clickable=true][visibleToUser=true]',
           ],
         },
       ],
