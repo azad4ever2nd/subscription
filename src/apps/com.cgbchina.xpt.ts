@@ -6,13 +6,13 @@ export default defineGkdApp({
     {
       key: 1,
       name: '带不再提示的弹窗，X掉',
-      desc: '261007',
+      desc: '261206',
       rules: [
         {
           resetMatch: 'match',
           action: 'clickCenter',
           forcedTime: 5000,
-          matchDelay: 1500,
+          matchDelay: 1200, //原来1500
           actionCd: 3000,
           activityIds:
             'com.cgb.mobilebank.sit.launcher.module.main.activity.IndexActivity',
@@ -61,13 +61,16 @@ export default defineGkdApp({
     {
       key: 4,
       name: '手机银行天天领福利，抽奖弹窗',
-      desc: '260627',
+      desc: '261206，添加 广告弹窗',
       rules: [
         {
           resetMatch: 'match',
+          forcedTime: 3000,
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
-          anyMatches:
+          anyMatches: [
+            'View > View > View + @ImageView[clickable=true][visibleToUser=true] + ImageView[clickable=true][visibleToUser=true] + ImageView[desc=" 不再提示"]', //261206，弹窗，广告，不再提示，X掉
             'WebView[text="手机银行天天领福利"] > View > View > Image + View + @Image[clickable=true][visibleToUser=true] + Image[text="prizeDialogBtn.13fe7a56"] + View',
+          ],
         },
       ],
     },

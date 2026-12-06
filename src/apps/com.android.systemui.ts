@@ -76,11 +76,11 @@ export default defineGkdApp({
     {
       key: 6,
       name: '通知，To do，完成',
-      desc: '261108',
+      desc: '261206',
       rules: [
         {
           resetMatch: 'match',
-          actionDelay: 3000, //延时5秒
+          actionDelay: 2000, //26/12/6，由3000改到2000，延时5秒
           actionCd: 3000,
           activityIds: 'com.tencent.mm.ui.LauncherUI',
           matches:
@@ -108,12 +108,12 @@ export default defineGkdApp({
     {
       key: 8,
       name: '通知，登录到WLAN网络',
-      desc: '261122',
+      desc: '261206',
       rules: [
         {
           resetMatch: 'match',
           actionDelay: 800, //延时5秒
-          actionCd: 3000,
+          actionCd: 2500,
           activityIds: 'com.miui.home.launcher.Launcher',
           matches:
             '@FrameLayout[clickable=true][visibleToUser=true] > FrameLayout > FrameLayout[vid="status_bar_latest_event_content"] > ImageView[vid="app_icon"][desc="Android 系统"] + LinearLayout[vid="notification_main_column"] > LinearLayout > TextView[text="登录到WLAN网络"][vid="title"]',

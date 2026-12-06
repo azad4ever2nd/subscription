@@ -110,7 +110,7 @@ export default defineGkdApp({
     {
       key: 7,
       name: '弹窗，国庆免费签到，去看看 或 X掉',
-      desc: '260930，所有文本全是ImageView 1.去看看，2.X掉',
+      desc: 'D，260930，所有文本全是ImageView 1.去看看，2.X掉，无ID，无文字',
       rules: [
         {
           action: 'clickCenter',
@@ -127,7 +127,7 @@ export default defineGkdApp({
     {
       key: 8,
       name: '弹窗，在路上奖励等你解锁，我知道了 或 X掉',
-      desc: '260930，所有文本全是ImageView 1.我知道了，2.X掉',
+      desc: 'D，260930，所有文本全是ImageView 1.我知道了，2.X掉，无ID，无文字',
       rules: [
         {
           action: 'clickCenter',
@@ -144,7 +144,7 @@ export default defineGkdApp({
     {
       key: 9,
       name: '弹窗，集周边，我知道了 或 X掉',
-      desc: '260930',
+      desc: 'D，260930，无ID，无文字',
       rules: [
         {
           action: 'clickCenter',
@@ -161,7 +161,7 @@ export default defineGkdApp({
     {
       key: 10,
       name: '弹窗，写评论换大餐，X掉 或 去写评价',
-      desc: '261119',
+      desc: 'D，261119，无ID，无文字',
       rules: [
         {
           action: 'clickCenter',
@@ -200,7 +200,7 @@ export default defineGkdApp({
     {
       key: 12,
       name: '弹窗，确认退出吗，我知道了 或 X掉',
-      desc: '261001，1.我知道了，2.退出，无ID，无文字',
+      desc: 'D，261001，1.我知道了，2.退出，无ID，无文字',
       rules: [
         {
           action: 'clickCenter',
@@ -217,7 +217,7 @@ export default defineGkdApp({
     {
       key: 13,
       name: '弹窗，回忆篇奖励，我知道了 或 X掉',
-      desc: '261008，1.我知道了，2.退出，无ID，无文字',
+      desc: 'D，261008，1.我知道了，2.退出，无ID，无文字',
       rules: [
         {
           action: 'clickCenter',

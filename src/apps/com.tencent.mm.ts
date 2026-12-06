@@ -545,6 +545,7 @@ export default defineGkdApp({
             '[id="js_minipro_dialog_head"][text="即将打开小程序"] <<n * +n * > [id="js_minipro_dialog_ok"][text="允许"]',
             '[text="get_prize_title.dc05dc4a"] +n * > [text="立即前往"]',
             'Dialog [text*="即将打开第三方"] + * > [text="允许"]',
+            'TextView[text$="申请"] <<n LinearLayout + TextView[text="你的昵称、头像"] + LinearLayout + LinearLayout > Button[text="取消"] + View + Button[text="允许"][clickable=true][visibleToUser=true]', //261206，弹窗，申请昵称和头像，允许
           ],
           activityIds: [
             'com.tencent.mm.plugin.webview.ui.tools.CustomSchemeEntryMMWebViewUI',
