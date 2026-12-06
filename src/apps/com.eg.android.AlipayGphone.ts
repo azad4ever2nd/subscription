@@ -1159,7 +1159,7 @@ export default defineGkdApp({
     {
       key: 52,
       name: '弹窗，团购申请发送消息，取消 或 不再询问',
-      desc: '261018,添加 暂不订阅,fastquery=true,clickable=true',
+      desc: '261206,添加 暂不订阅,fastquery=true,clickable=true',
       rules: [
         {
           resetMatch: 'match',
@@ -1167,6 +1167,7 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.android.phone.mbox.biz.legacy.sbs.v2.MBoxSubscribeHostActivity',
           anyMatches: [
+            'TextView[text="申请"] - TextView[text="神券团购"] <<n TableLayout + ImageView + TextView[text="发送以下消息"] + LinearLayout + LinearLayout > @Button[text="取消"][id="com.alipay.android.phone.product_msgboxbase:id/negativeBtn"][visibleToUser=true][clickable=true] + Button[text="好的"][id="com.alipay.android.phone.product_msgboxbase:id/positiveBtn"]', //261206，弹窗，神券团购 申请 发送以下消息，取消
             'LinearLayout > TextView[text="发送以下消息"] +n LinearLayout > @Button[text="取消"][id="com.alipay.android.phone.product_msgboxbase:id/negativeBtn"][clickable=true][visibleToUser=true] + Button[text="好的"][id="com.alipay.android.phone.product_msgboxbase:id/positiveBtn"]',
             'LinearLayout > TextView[id="com.alipay.android.phone.product_msgboxbase:id/pluginTitle"][text="发送以下消息"] +n FrameLayout > TextView[id="com.alipay.android.phone.product_msgboxbase:id/rejectTxtBtn"][clickable=true][visibleToUser=true]',
             'LinearLayout > TextView +n LinearLayout > @Button[text="暂不订阅"][id="com.alipay.android.phone.product_msgboxbase:id/negativeBtn"][clickable=true][visibleToUser=true] + Button[text="好的"][clickable=true][visibleToUser=true]',
