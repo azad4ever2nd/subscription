@@ -457,13 +457,14 @@ export default defineGkdApp({
     {
       key: 23,
       name: '弹窗，近期拼单奖励已到账（月卡），X掉',
-      desc: '261129，fastQuery=true,clickable=true',
+      desc: '261206，fastQuery=true,clickable=true',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
           activityIds: '.ui.activity.MainFrameActivity',
           anyMatches: [
+            'ImageView < ViewGroup < @ViewGroup[clickable=true][visibleToUser=true] + ViewGroup >n ViewGroup[childCount=2] > ImageView + ViewGroup > FrameLayout > TextView[text="500"]', //261206，弹窗，500消费券包
             'ImageView < ViewGroup < @ViewGroup[clickable=true][visibleToUser=true] + ViewGroup >n TextView[text="湖北消费券包"]', ///261129，弹窗，湖北消费券包，X掉
             '@ViewGroup[clickable=true][visibleToUser=true] + ViewGroup >n TextView[text="近期拼单奖励已到账"]', //261109，弹窗，拼单奖励，X掉
             'ImageView < ViewGroup < @ViewGroup - ViewGroup TextView[text="月卡体验福利"]', //261113，弹窗，月卡体验福利

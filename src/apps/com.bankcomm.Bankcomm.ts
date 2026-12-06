@@ -698,15 +698,18 @@ export default defineGkdApp({
     {
       key: 43,
       name: '弹窗，付款详情，选择 今天到期 的券',
-      desc: '261129，限1',
+      desc: '261206，',
       rules: [
         {
           resetMatch: 'match',
-          actionCd: 6000,
+          actionCd: 3000,
           actionMaximum: 1,
           activityIds: 'com.bankcomm.module.biz.webcontainer.BCMHtml5Activity',
-          matches:
+          anyMatches: [
+            'View > @View[childCount=2][visibleToUser=true][clickable=true] > TextView + TextView[text="今天到期"]', //261206，弹窗，选今天到期的
+            'WebView[text="付款详情"] > Dialog > View > @View[childCount=2][visibleToUser=true][clickable=true] > TextView + TextView[text="今天到期"]', //261206，弹窗，选今天到期的
             'WebView[text="付款详情"] > Dialog > View > @View[clickable=true][visibleToUser=true] > TextView[text="今天到期"]',
+          ],
         },
       ],
     },

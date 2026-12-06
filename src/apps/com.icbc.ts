@@ -7,13 +7,15 @@ export default defineGkdApp({
     {
       key: 1,
       name: '广告弹窗',
-      desc: '260930',
+      desc: '261206',
       rules: [
         {
           fastQuery: true,
-          resetMatch: 'app',
+          resetMatch: 'match',
           activityIds: ['com.icbc.activity.main.MainActivity'],
           anyMatches: [
+            'LinearLayout > @CheckBox[text="3个月内不再提示"][vid="remember_checkbox"][checked=false][visibleToUser=true][clickable=true] + ImageView[vid="iv_close"][visibleToUser=true][clickable=true]', //261206，弹窗，更新提示，勾选 3个月内不再提示
+            'LinearLayout > CheckBox[text="3个月内不再提示"][vid="remember_checkbox"][checked=true][visibleToUser=true][clickable=true] + ImageView[vid="iv_close"][visibleToUser=true][clickable=true]', //261206，弹窗，更新提示，勾选 3个月内不再提示 后，X掉
             '[vid="dialog"] + [vid="img_close"][desc="关闭"]',
             '[vid="close_iv"]',
           ],

@@ -344,8 +344,8 @@ export default defineGkdApp({
     },
     {
       key: 24,
-      name: '恭喜获得奖励3',
-      desc: '261109,fastQuery=true',
+      name: '恭喜获得奖励1',
+      desc: '261206,fastQuery=true',
       rules: [
         {
           resetMatch: 'match',
@@ -353,6 +353,7 @@ export default defineGkdApp({
           action: 'clickCenter',
           activityIds: 'com.qq.e.ads.PortraitADActivity',
           anyMatches: [
+            'ImageView < @FrameLayout[clickable=false][visibleToUser=true] < FrameLayout + ImageView + FrameLayout > FrameLayout > TextView[text="恭喜获得奖励"]', //261206，恭喜获得奖励
             'ImageView <<n @FrameLayout[clickable=false][visibleToUser=true] - LinearLayout TextView[text="恭喜获得奖励"]', //261109，获得奖励，X掉
             '@ImageView[clickable=false][visibleToUser=true] <<3 FrameLayout +3 FrameLayout > FrameLayout > TextView[text="恭喜获得奖励"]',
           ],

@@ -7,12 +7,12 @@ export default defineGkdApp({
     {
       key: 1,
       name: '开启消息通知',
-      desc: '261001，添加弹窗',
+      desc: '261206，添加弹窗',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
-          matchDelay: 3000,
+          matchDelay: 1000, //减少到1000，原3000
           forcedTime: 6000,
           action: 'clickCenter',
           activityIds: 'com.chinatelecom.bestpayclient.ui.MainActivity',

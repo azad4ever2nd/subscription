@@ -337,5 +337,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 23,
+      name: '弹窗，获取验证码，',
+      desc: '261206',
+      rules: [
+        {
+          resetMatch: 'match',
+          actionCd: 2000,
+          activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
+          matches:
+            'View > View > TextView[text="温馨提示"] + TextView + View > TextView[text="获取验证码"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

@@ -216,13 +216,14 @@ export default defineGkdApp({
     {
       key: 14,
       name: '财富，签到享好礼，立即签到',
-      desc: '261122',
+      desc: '261206',
       rules: [
         {
           resetMatch: 'app',
           actionMaximum: 2,
           activityIds: 'com.citic.jk.activity.H5ContainerAty',
           anyMatches: [
+            'View[id="DailyCheckIn"] > View > View > View[childCount=1] - @View[childCount=2][clickable=true][visibleToUser=true] > TextView[text.length=0][clickable=false][visibleToUser=true]', //261202，签到是一行第一个的情况，属性有变
             'View[id="DailyCheckIn"] > View > View > View[childCount=1] - View[childCount=2] > TextView[text.length=0][clickable=false][visibleToUser=true]',
             'View[id="DailyCheckIn"] > View > View > View[childCount=2][index=parent.childCount.minus(1)] > TextView[text.length=0][clickable=false][visibleToUser=true]', //261122，签到是最后一个的情况
           ],
