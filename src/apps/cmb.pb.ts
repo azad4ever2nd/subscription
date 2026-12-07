@@ -555,7 +555,7 @@ export default defineGkdApp({
     {
       key: 26,
       name: '奖品已抢光，返回',
-      desc: '261106',
+      desc: '261207',
       rules: [
         {
           //order: -1,
@@ -563,6 +563,11 @@ export default defineGkdApp({
           resetMatch: 'match',
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
+          excludeMatches: [
+            'View > Button[text="加自选"][visibleToUser=true]', //261207，排除 还有 添加自选  任务
+            'View > Button[text="去添加"][visibleToUser=true]', //261207，排除 还有 添加自选  任务
+            'View > Button[text="去加自选"][visibleToUser=true]', //261207，排除 还有 添加自选  任务
+          ],
           anyMatches: [
             'View > View > TextView[text="奖品已抢光"][visibleToUser=true]',
             '[text="奖品已抢光"]',

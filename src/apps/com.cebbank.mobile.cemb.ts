@@ -310,7 +310,7 @@ export default defineGkdApp({
     {
       key: 17,
       name: '弹窗，恭喜获得微信红包，先复制',
-      desc: '261204，添加ids',
+      desc: '261207，添加ids',
       rules: [
         {
           resetMatch: 'match',
@@ -321,6 +321,7 @@ export default defineGkdApp({
             '.ui.activity.HomeActivity',
           ],
           anyMatches: [
+            'View > View[childCount=4] > TextView[text$="元微信红包"] + @TextView[text=""][clickable=true][visibleToUser=true] + TextView[text^="兑换码"] +  TextView[text^="中奖时间"]', //弹窗，我的奖品，微信红包 + 复制 + 兑换码 + 中奖时间
             'View > View[childCount=4] > TextView[text$="元微信红包"] + TextView[text^="兑奖码"] + @TextView[text=""][clickable=true][visibleToUser=true] + TextView[text^="中奖时间"]', //261204，弹窗，我的奖品
             'View > View > TextView[text=""][clickable=true][visibleToUser=true] - TextView[text^="可在首页"] - TextView[text=""] - TextView[text^="兑换路径" && text*="光彩礼遇社"] - View > TextView[text^="兑奖码"] + TextView[text.length>0] + TextView[text=""][clickable=true][visibleToUser=true]', //261129，弹窗，年终有礼，复制券码，新布局，TextView[text="可在首页-[我的奖品]查看"]，TextView[text^="兑换路径：搜索并关注微信公众号【光彩礼遇社】>点击菜单‘领奖入口-年终有礼’>输入兑奖码领取红包。"]
             'View > View[childCount=5] > TextView[text^="恭喜获得" && text*="微信红包"] + TextView + View > TextView[text^="兑奖码"] + TextView[text.length=0][clickable=true][visibleToUser=true]', //用金币兑换后的弹窗

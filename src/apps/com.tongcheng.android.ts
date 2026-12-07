@@ -181,6 +181,58 @@ export default defineGkdApp({
     },
     {
       key: 13,
+      name: '弹窗，立即签到',
+      desc: '//261207，',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: '.module.webapp.WebViewActivity',
+          matches:
+            'View > View > @TextView[text="立即签到"][clickable=true][visibleToUser=true] + TextView', //261207，弹窗，立即签到
+        },
+      ],
+    },
+    {
+      key: 14,
+      name: '弹窗，签到成功，知道啦',
+      desc: '261207',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: '.module.webapp.WebViewActivity',
+          matches:
+            'View > View > Image[text="img_close"][clickable=true][visibleToUser=true] + View > TextView[text="知道啦"][clickable=true][visibleToUser=true]', //261207，弹窗，签到成功，知道啦
+        },
+      ],
+    },
+    {
+      key: 15,
+      name: '做任务赚里程积分，可领奖',
+      desc: '261207',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: '.module.webapp.WebViewActivity',
+          matches:
+            'ListView > View > TextView[text="可领奖"][clickable=true][visibleToUser=true]', //261207，可领奖
+        },
+      ],
+    },
+    {
+      key: 16,
+      name: '弹窗，恭喜获得里程奖励，开心收下，X掉',
+      desc: '261207',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: '.module.webapp.WebViewActivity',
+          matches:
+            'TextView[text="开心收下"][clickable=true][visibleToUser=true] <<n View + @View[clickable=true][visibleToUser=true] > Image[text="img_close"]', //261207，弹窗，恭喜获得里程奖励，开心收下，X掉
+        },
+      ],
+    },
+    {
+      key: 17,
       name: '给评价',
       desc: '261013，添加 惊喜弹窗，IDS',
       rules: [
@@ -205,7 +257,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 14,
+      key: 18,
       name: '需要打开系统定位开关，稍后开启',
       desc: '260811，clickable=true,fastquery=true',
       rules: [
@@ -221,7 +273,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 15,
+      key: 19,
       name: '每月17旅行节，直播补贴，领取',
       desc: '261130',
       rules: [
@@ -240,7 +292,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 16,
+      key: 20,
       name: '直播补贴，门票7.1折券，去领取',
       desc: '261116',
       rules: [
@@ -258,7 +310,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 17,
+      key: 21,
       name: '弹窗，领取直播间优惠券',
       desc: '261121',
       rules: [
@@ -275,7 +327,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 18,
+      key: 22,
       name: '直播补贴，非门票7.1折券，返回',
       desc: '261130,10点前测试',
       rules: [

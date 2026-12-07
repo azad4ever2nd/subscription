@@ -87,13 +87,16 @@ export default defineGkdApp({
     {
       key: 3,
       name: '领奖完成',
-      desc: '261031，添加 抽奖，弹窗，云朵领取成功',
+      desc: '261207，添加 抽奖，弹窗，云朵领取成功',
       rules: [
         {
           resetMatch: 'match',
           actionCd: 750, //261122,延长
           activityIds:
             'com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity',
+          excludeMatches: [
+            'View > View > TextView[text="开启活动公告栏"]', //261207，排除 开启活动公告栏
+          ],
           anyMatches: [
             'View > View > TextView[text="活动公告"] + View + Button[text="我知道了"][clickable=true][visibleToUser=true]',
             '[text="我知道了"] <n View + Image[text="+SOMf8vIwWVqABk0AAAAASUVORK5CYII="][clickable=false][visibleToUser=true]',
@@ -104,7 +107,7 @@ export default defineGkdApp({
             'TextView[text="订购结果"] < View + Image[text="+SOMf8vIwWVqABk0AAAAASUVORK5CYII="]',
             'View > View > @Image[text.length=0][clickable=true][visibleToUser=true] + TextView[text^="您已成功订购"] + Image[text.length=0]',
             'View > @Image[text="+SOMf8vIwWVqABk0AAAAASUVORK5CYII="][clickable=true][visibleToUser=true] - View > TextView[text="我知道了"]',
-            'View > Image[text="+SOMf8vIwWVqABk0AAAAASUVORK5CYII=1"]',
+            //'View > Image[text="+SOMf8vIwWVqABk0AAAAASUVORK5CYII=1"]',
             'TextView[text="移动云盘体验评价"] < View + Image[clickable=false][visibleToUser=true][text="wMHmBwYPo98SAAAAABJRU5ErkJggg=="]',
             'Dialog > TextView[text="哎呀~答错啦!"] +n Button[text="分享给好友"] +2 TextView[text.length=0][clickable=true][visibleToUser=true]',
             'Dialog > TextView[text="恭喜你获得"] +n @TextView[clickable=true][visibleToUser=true] - View > Button[text="去云朵中心"]',
@@ -181,13 +184,14 @@ export default defineGkdApp({
     {
       key: 8,
       name: '我的云朵，领云朵',
-      desc: '260913，添加 可领取',
+      desc: '261207，添加 可领取',
       rules: [
         {
           resetMatch: 'match',
           activityIds:
             'com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity',
           anyMatches: [
+            'WebView[text="移动云盘云朵中心"] > View > View > View > View > View > TextView[text^="+" && text$="可领取"][clickable=true][visibleToUser=true]', //261207，我的云朵，可领取，
             'WebView > View > View > View > View > TextView[text="奖品"] +n View > TextView[text^="+" && text$="可领取"][clickable=true][visibleToUser=true]',
             'WebView[text="移动云盘云朵中心"] > View > View > View > View > @TextView[clickable=false][visibleToUser=true][text.length=0] -n View > View > TextView[text="完成任务"]',
           ],

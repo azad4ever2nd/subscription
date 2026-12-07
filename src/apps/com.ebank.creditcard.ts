@@ -180,5 +180,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 13,
+      name: '弹窗，隐私协议更新',
+      desc: '261207',
+      rules: [
+        {
+          resetMatch: 'match',
+          fastQuery: true,
+          activityIds: '.sunshineservice.privacy.PrivacyActivity',
+          matches:
+            'LinearLayout > TextView[vid="tv_user_secret_agreement"] + LinearLayout > TextView[vid="tv_cancel"] + TextView[vid="tv_ensure"][vid="tv_ensure"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

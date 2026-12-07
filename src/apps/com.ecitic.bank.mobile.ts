@@ -233,12 +233,13 @@ export default defineGkdApp({
     {
       key: 15,
       name: '弹窗，签到成功，X掉',
-      desc: '261126',
+      desc: '261207',
       rules: [
         {
           resetMatch: 'match',
           activityIds: 'com.citic.jk.activity.H5ContainerAty',
           excludeMatches: [
+            'Dialog > View > View > View > Image[text="ZXJKZXRR_3ee1d125-8a9a-4d4b-9b96-53c9b28a44ab_1793668789780"][clickable=true][visibleToUser=true]', //261207，排除 开心收下
             'Dialog > View > Image[text="ZXJKZXRR_4ca0b3ca-5725-45f5-a917-c02982304a24_1789379125947"]', //261126，排除 弹窗，补签卡，
           ],
           matches:

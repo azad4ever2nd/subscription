@@ -129,7 +129,7 @@ export default defineGkdApp({
     {
       key: 8,
       name: '弹窗，MspContainerActivity，放弃付款，推荐开通花呗',
-      desc: '261130，fastQuery=true,clickable=true,',
+      desc: '261207，fastQuery=true,clickable=true,',
       rules: [
         {
           resetMatch: 'match',
@@ -145,6 +145,7 @@ export default defineGkdApp({
             'TextView[text="是否放弃本次付款？"] <<n FrameLayout +n FrameLayout >n @FrameLayout[clickable=true][visibleToUser=true] > TextView[text="放弃"]', //261103
             'TextView[text="开通支付功能"] - FrameLayout > ImageView[index=parent.childCount.minus(1)][clickable=true][visibleToUser=true]',
             'TextView[text="拼多多 推荐你"] <n FrameLayout +n @FrameLayout[checked=false][clickable=true][visibleToUser=true] > TextView[text="关闭"]',
+            'TextView[text="支付宝推荐你"] < FrameLayout +n @FrameLayout[clickable=true][visibleToUser=true] > TextView[text="关闭"]', //261207，弹窗，推荐你，关闭
             'TextView[text="支付宝推荐你"] < FrameLayout  +n FrameLayout > TextView[text="关闭"][clickable=false][visibleToUser=true]',
             'TextView[text="支付宝推荐你"] < FrameLayout +n @FrameLayout[clickable=true][visibleToUser=true] > TextView[text="关闭"]',
             'TextView[text="支付宝推荐你"] <n FrameLayout +n FrameLayout > TextView[text="不感兴趣"][clickable=false][visibleToUser=true]',
@@ -448,7 +449,7 @@ export default defineGkdApp({
     {
       key: 20,
       name: '弹窗，各种弹窗，X掉1',
-      desc: '261130，fastQuery=false，clickable=false，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
+      desc: '261207，fastQuery=false，clickable=false，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
       rules: [
         {
           resetMatch: 'match',
@@ -457,6 +458,7 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           anyMatches: [
+            'View > View > TextView[text="签到成功！"] +n TextView[text="去领取"] + TextView[text=""][clickable=false][visibleToUser=true]', //261207，弹窗，签到成功，X掉
             'WebView > View > View > TextView[text^="抽奖机会1"] + TextView[clickable=false][visibleToUser=true]',
             'View > View > TextView[text="余额宝体验金"] + TextView[text="开心收下"][clickable=false][visibleToUser=true]', //261118,弹窗，余额宝体验金，开心收下
             'View > View > View > @Image[clickable=false][visibleToUser=true] + TextView[text^="用碰一下"] +n TextView[text="去申请"]',
