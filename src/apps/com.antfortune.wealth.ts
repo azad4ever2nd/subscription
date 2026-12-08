@@ -112,7 +112,7 @@ export default defineGkdApp({
     {
       key: 8,
       name: '体验金，立即领取，去使用',
-      desc: '261201',
+      desc: '261208',
       rules: [
         {
           resetMatch: 'match',
@@ -120,6 +120,8 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           anyMatches: [
+            'WebView > View > TextView[text="申请提交成功"] +n TextView[text="支付有礼"] +  TextView[text$="元财运红包"] + Button[text="立即领取"][clickable=true][visibleToUser=true]', //261208，余额宝转出成功后，送的财运红包，立即领取
+            'WebView > View > TextView[text="申请提交成功"] +n TextView[text="支付有礼"] +  TextView[text$="元财运红包"] + Button[text="去使用"][clickable=true][visibleToUser=true]', //261208，余额宝转出成功后，送的财运红包，去使用
             'WebView > View > TextView[text="申请提交成功"] +n TextView + TextView[text*="余额宝体验金"] + Button[text="立即领取"][clickable=true][visibleToUser=true]', //261201，余额宝转出成功后，送的体验金，立即领取
             'WebView > View > TextView[text="申请提交成功"] +n TextView + TextView[text*="余额宝体验金"] + Button[text="去使用"][clickable=true][visibleToUser=true]', ////261201，余额宝转入成功后，送的体验金，立即领取后，去使用
           ],

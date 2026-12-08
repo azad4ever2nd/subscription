@@ -150,8 +150,8 @@ export default defineGkdApp({
     },
     {
       key: 8,
-      name: '抽奖领任务页面，加自选 任务，有数量限制',
-      desc: '261016，clickable=true，clickNode',
+      name: '抽奖领任务页面，加自选 任务，有数量限制的任务',
+      desc: '261208，clickable=true，clickNode',
       rules: [
         {
           action: 'clickNode', //261104，局部无障碍
@@ -167,6 +167,7 @@ export default defineGkdApp({
           anyMatches: [
             'TextView[text="0／1"] <n View + View > Button[text="加自选"][clickable=true][visibleToUser=true]',
             'TextView[text="0／1"] <n View +n Button[text="加自选"][clickable=true][visibleToUser=true]',
+            'TextView[text="0／1"] <n View +n Button[text="去关注"][clickable=true][visibleToUser=true]', //261208，抽奖任务，去关注
             'TextView[text="完成0／1"] +n View > Button[text="加自选"][clickable=true][visibleToUser=true]', //来自规则9，
           ],
           activityIds: [
@@ -202,7 +203,7 @@ export default defineGkdApp({
     },
     {
       key: 10,
-      name: '抽奖领任务页面，参与抽奖 or 我要抽奖，规则3，action=clickCenter',
+      name: '抽奖领任务页面，参与抽奖 or 我要抽奖',
       desc: '261105，clickable=true，添加砸金蛋',
       rules: [
         {
@@ -212,8 +213,8 @@ export default defineGkdApp({
           resetMatch: 'match',
           action: 'clickCenter',
           excludeMatches: [
-            'TextView[text="1／1"]',
-            '[text="完成1／1"]',
+            //'TextView[text="1／1"]',//261208
+            //'[text="完成1／1"]',//261208
             'TextView[text="生活缴费"][vid="tvMainTitle"]',
             'View > View > View > @Button[clickable=true][visibleToUser=true] + TextView[text*="恭喜"]', //261105，排除中奖后再继续抽奖
           ],
@@ -231,7 +232,7 @@ export default defineGkdApp({
     },
     {
       key: 11,
-      name: '抽奖领任务页面，加自选 任务，规则4',
+      name: '抽奖领任务页面，加自选 任务，无数量限制',
       desc: '261127，clickable=true，action=clickCenter',
       rules: [
         {
@@ -318,7 +319,7 @@ export default defineGkdApp({
     {
       key: 14,
       name: '基金页面下方，添加自选1',
-      desc: '261103，clickable=true',
+      desc: '261208，clickable=true',
       rules: [
         {
           action: 'clickCenter',
@@ -332,6 +333,7 @@ export default defineGkdApp({
           anyMatches: [
             'View[id="FundDetailBody"] > View > View[childCount=5] > Button[text="讨论区"] + Button[text="招财号"] + @Button[text="自选"][clickable=true][visibleToUser=true] + Button + Button', //261103，测试规则写完整，避免误点
             'View[childCount=4] > Button + @Button[text="自选"][clickable=true][visibleToUser=true] + Button + Button',
+            'View  > @View[clickable=true][visibleToUser=true] > TextView[text="关注"] < View + View > TextView[text="咨询"]', //261208，下方 关注 + 咨询
             //'View[id="FundDetailBody"] > View > View > @Button[text="自选"][clickable=true][visibleToUser=true] +n Button[text="定投" || text="购买"]',
             //'WebView > View > View > View > View > Button[text="自选"][clickable=true][visibleToUser=true]',
           ],
