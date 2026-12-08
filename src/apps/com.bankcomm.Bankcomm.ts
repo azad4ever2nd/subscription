@@ -610,11 +610,14 @@ export default defineGkdApp({
     {
       key: 37,
       name: '理财+，购买，已勾选我已阅读并同意多选框，下一步',
-      desc: '261124，添加 理财已阅读并同意，我已阅读',
+      desc: '261208，添加 理财已阅读并同意，我已阅读',
       rules: [
         {
           resetMatch: 'match',
           activityIds: 'com.bankcomm.module.biz.webcontainer.BCMHtml5Activity',
+          excludeMatches: [
+            'Dialog > Button[text^="我已阅读并同意协议"][clickable=true][visibleToUser=true]', //261208，排除 我已阅读并同意协议
+          ],
           anyMatches: [
             'WebView[text="购买"] > View > TextView[text="已勾选我已阅读并同意多选框"][visibleToUser=true] +n View > Button[text="下一步"][clickable=true][visibleToUser=true]',
             'WebView[text="购买"] > View > View > TextView[text="已勾选我已阅读并同意多选框"][visibleToUser=true] +n View > Button[text="下一步"][clickable=true][visibleToUser=true]',

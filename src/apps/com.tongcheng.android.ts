@@ -186,6 +186,7 @@ export default defineGkdApp({
       rules: [
         {
           resetMatch: 'match',
+          forcedTime: 3000,
           activityIds: '.module.webapp.WebViewActivity',
           matches:
             'View > View > @TextView[text="立即签到"][clickable=true][visibleToUser=true] + TextView', //261207，弹窗，立即签到
@@ -199,6 +200,7 @@ export default defineGkdApp({
       rules: [
         {
           resetMatch: 'match',
+          forcedTime: 3000,
           activityIds: '.module.webapp.WebViewActivity',
           matches:
             'View > View > Image[text="img_close"][clickable=true][visibleToUser=true] + View > TextView[text="知道啦"][clickable=true][visibleToUser=true]', //261207，弹窗，签到成功，知道啦
@@ -211,6 +213,7 @@ export default defineGkdApp({
       desc: '261207',
       rules: [
         {
+          forcedTime: 3000,
           resetMatch: 'match',
           activityIds: '.module.webapp.WebViewActivity',
           matches:
@@ -225,6 +228,7 @@ export default defineGkdApp({
       rules: [
         {
           resetMatch: 'match',
+          forcedTime: 3000,
           activityIds: '.module.webapp.WebViewActivity',
           matches:
             'TextView[text="开心收下"][clickable=true][visibleToUser=true] <<n View + @View[clickable=true][visibleToUser=true] > Image[text="img_close"]', //261207，弹窗，恭喜获得里程奖励，开心收下，X掉

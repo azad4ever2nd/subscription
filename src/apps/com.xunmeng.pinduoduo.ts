@@ -5,21 +5,22 @@ export default defineGkdApp({
   groups: [
     {
       key: 1,
-      name: '积分兑无门槛5元整合版',
-      desc: '拆分暂时禁用，261026,',
+      name: '积分兑无门槛5元一条规则',
+      desc: '261208,',
       rules: [
         {
-          actionCd: 10,
+          actionCd: 300,
           forcedTime: 3000,
-          order: -1,
+          order: -3,
           resetMatch: 'match',
           anyMatches: [
-            'TextView[text*="百亿补贴无门槛券" || text$="无门槛券"] <n View + TextView[text="确认兑换"][visibleToUser=true]',
+            '@View[childCount=4][clickable=true][visibleToUser=true] > View[childCount=2] + TextView[text="无门槛券"] + View[text="100"] + TextView[text="积分兑换"]', //261208，积分无门槛5元券 View > TextView[text="5"] + TextView[text="元"]
             'View > View > @Image[text="webp"][visibleToUser=true] + TextView[text="确认消耗"] +n View >  * + TextView[text!="百亿补贴无门槛券"] + TextView', //弹窗，其他类型的券，X掉
-            '@View[childCount=4][visibleToUser=true] > TextView[text="无门槛券"] + View[text="100"] + TextView[text="积分兑换"]',
             'View > View > @Image[text="webp"][clickable=false][visibleToUser=true] + TextView[text="确认消耗"] +n View >  * + TextView[text!="百亿补贴无门槛券"] + TextView', //弹窗，其他类型的券，X掉
-            'View > View > @Image[text="webp"][visibleToUser=true] + TextView[text="积分不足 去获取更多积分吧"]',
+            'View > View > @Image[text="webp"][clickable=true][visibleToUser=true] + TextView[text="积分不足 去获取更多积分吧"]',
           ],
+          matches:
+            'TextView[text="百亿补贴无门槛券"] <2 View +  @TextView[text="确认兑换"][clickable=true][visibleToUser=true]',
           activityIds: ['com.xunmeng.pinduoduo.activity.NewPageActivity'],
         },
       ],
@@ -27,15 +28,16 @@ export default defineGkdApp({
     {
       key: 2,
       name: '积分兑无门槛5元',
-      desc: '260918,',
+      desc: '261208,',
       rules: [
         {
-          actionCd: 0,
-          forcedTime: 800,
+          actionCd: 200,
+          forcedTime: 1000,
           order: -1,
           resetMatch: 'match',
           anyMatches: [
-            '@View[childCount=4][visibleToUser=true] > TextView[text="无门槛券"] + View[text="100"] + TextView[text="积分兑换"]',
+            '@View[childCount=4][clickable=true][visibleToUser=true] > View[childCount=2] + TextView[text="无门槛券"] + View[text="100"] + TextView[text="积分兑换"]', //261208，积分无门槛5元券 View > TextView[text="5"] + TextView[text="元"]
+            '@View[childCount=4][clickable=true] > TextView[text="无门槛券"] + View[text="100"] + TextView[text="积分兑换"]',
             //'@View[childCount=4][clickable=false][visibleToUser=true] > TextView[text="无门槛券"] +  View[text="100"] +  TextView[text="积分兑换"]',
             //'@View[childCount=4] > TextView[text="无门槛券"] + View[text="100"] + TextView[text="积分兑换"]', //兑换无门槛券
           ],
@@ -46,14 +48,19 @@ export default defineGkdApp({
     {
       key: 3,
       name: '积分兑无门槛券，确认兑换',
-      desc: '261007，增加 排除非百亿补贴无门槛券 和 积分不足',
+      desc: '261208，增加 排除非百亿补贴无门槛券 和 积分不足',
       rules: [
         {
           anyMatches: [
-            'TextView[text*="百亿补贴无门槛券" || text$="无门槛券"] <n View + TextView[text="确认兑换"][clickable=false][visibleToUser=true]',
+            'TextView[text="百亿补贴无门槛券"] <2 View +  @TextView[text="确认兑换"][clickable=true][visibleToUser=true]', //261208，精简
+            'TextView[text="1天内有效"] - TextView[text="百亿补贴无门槛券"] <2 View +  @TextView[text="确认兑换"][clickable=true][visibleToUser=true]', //261208，精简
             'View > View > @Image[text="webp"][visibleToUser=true] + TextView[text="确认消耗"] +n View >  * + TextView[text!="百亿补贴无门槛券"] + TextView', //弹窗，其他类型的券，X掉
-            //'View > View > @Image[text="webp"][clickable=false][visibleToUser=true] + TextView[text="确认消耗"] +n View >  * + TextView[text!="百亿补贴无门槛券"] + TextView', //弹窗，其他类型的券，X掉
+            'View > View > @Image[text="webp"][clickable=false][visibleToUser=true] + TextView[text="确认消耗"] +n View >  * + TextView[text!="百亿补贴无门槛券"] + TextView', //弹窗，其他类型的券，X掉
             'View > View > @Image[text="webp"][clickable=true][visibleToUser=true] + TextView[text="积分不足 去获取更多积分吧"]',
+            'TextView[text="1天内有效"] - TextView[text="百亿补贴无门槛券"] <2 View +  @TextView[text="确认兑换"][clickable=true][visibleToUser=true] + View > [text="查看可用商品"]', //261208，局部
+            'View > Image[text="webp"][clickable=true] + TextView[text="确认消耗"] + TextView[text="100"] + TextView[text="积分兑换吗?"] + View > View + TextView[text="百亿补贴无门槛券"] <2 View +  TextView[text="确认兑换"][clickable=true][visibleToUser=true]', //261208，完整布局
+            //'View > Image[text="webp"][clickable=true] + TextView[text="确认消耗"] + TextView[text="100"] + TextView[text="积分兑换吗?"] + View + TextView[text="确认兑换"][clickable=true][visibleToUser=true]',//
+            //'TextView[text*="百亿补贴无门槛券" || text$="无门槛券"] <n View + TextView[text="确认兑换"][clickable=false][visibleToUser=true]',
           ],
           actionCd: 0,
           forcedTime: 1000,
