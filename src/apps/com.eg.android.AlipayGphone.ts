@@ -199,22 +199,23 @@ export default defineGkdApp({
     {
       key: 11,
       name: '会员签到',
-      desc: '261201',
+      desc: '261208',
       rules: [
         {
+          resetMatch: 'match',
+          actionCd: 2000,
           anyMatches: [
+            'View > @View[childCount=3][clickable=true][visibleToUser=true] > TextView[text="每日签到"] + TextView[text^="今日签到+"] + TextView[text=""]', //261208,nova7签到
             'View > @View[childCount=3][clickable=true][visibleToUser=true] > TextView[text="签到领积分"] + TextView[text^="今日签到+"] + TextView[text=""]', ////261201，k40签到
             'View > @View[childCount=3][clickable=false][visibleToUser=true] > TextView[text="签到领积分"] + TextView[text^="今日签到+"] + TextView[text=""]', //261130，nova7签到
             'View > @View[clickable=false][visibleToUser=true] > TextView[text="每日签到"] + TextView[text=""] + View >n TextView[text^="今日签到+"]', //261130，nova7新布局
             'View > @View[clickable=true][visibleToUser=true] > TextView[text="签到领积分"] + TextView[text^="今日签到+"]', //261122，nova7，会员签到，布局有变
             'View > @View[clickable=true][visibleToUser=true] > TextView[text="每日签到"] +2 View >n TextView[text^="今日签到+"]', //261122，nova7，会员签到
-            '@View[clickable=true][visibleToUser=true] > TextView[text="每日签到"] + TextView + View >(4,6) TextView[text^="今日签到+"]', //261121，会员签到
+            //'@View[clickable=true][visibleToUser=true] > TextView[text="每日签到"] + TextView + View >(4,6) TextView[text^="今日签到+"]', //261121，会员签到
             '@View[clickable=true][visibleToUser=true] > TextView[text="每日签到"] + TextView + View >n TextView[text^="今日签到+"]', //261121，会员签到
             //'[text="每日签到"] +2 * [text^="今日签到"]',
             //'@View > [text="每日签到"] +n * >n [text^="今日签到+"]',
           ],
-          resetMatch: 'match',
-          actionCd: 12000,
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
         },
@@ -497,7 +498,7 @@ export default defineGkdApp({
     {
       key: 21,
       name: '弹窗，各种弹窗，X掉2',
-      desc: '261201，fastQuery=false，clickable=true，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
+      desc: '261208，fastQuery=false，clickable=true，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
       rules: [
         {
           resetMatch: 'match',
@@ -507,6 +508,8 @@ export default defineGkdApp({
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           anyMatches: [
             'View > View > Button[text="我知道了"][clickable=true]', //261117，弹窗，数币节
+            'View > View > TextView[text="签到成功！" ] +n  TextView[text=""][clickable=true][visibleToUser=true]', ////261208，弹窗，签到成功
+            //'View > View > TextView[text="签到成功！" ] +n View + TextView[text=""][clickable=true][visibleToUser=true]',//261208，弹窗，签到成功
             'TextView[text="规则"] + View > TextView[text="今天的抽奖次数已用完，明天再来吧"] - View > Image[clickable=true][visibleToUser=true]', //261119，数币节，抽奖弹窗，测试用
             'View > View > View[text="红包区域"] > View[childCount=3] > @View[clickable=true][visibleToUser=true] > TextView[text^="开抢倒计时" && text$="结束"]',
             'View > View > @TextView[text.length=0][clickable=true][visibleToUser=true] -2 View > TextView[text="财运红包"] + View + TextView[text="已发放至「我的奖励」"]',
