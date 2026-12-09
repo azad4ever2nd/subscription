@@ -236,7 +236,7 @@ export default defineGkdApp({
       desc: '261209',
       rules: [
         {
-          preCdkey: [17],
+          preKeys: [17],
           resetMatch: 'match',
           actionCd: 3000,
           activityIds: 'com.project.foundation.cmbView.cmbwebviewv2.cmbBX5JO9N',
