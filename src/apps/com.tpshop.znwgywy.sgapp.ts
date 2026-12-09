@@ -19,7 +19,7 @@ export default defineGkdApp({
     {
       key: 2,
       name: '弹窗，请关闭 获取运动方向权限 和 快应用权限，确定',
-      desc: '261124，排除新版本，添加 付费版弹窗',
+      desc: '261209，排除新版本，添加 付费版弹窗',
       rules: [
         {
           resetMatch: 'match',
@@ -27,6 +27,7 @@ export default defineGkdApp({
           activityIds: 'tool.seagull.v.ui.MainActivity',
           excludeMatches: [
             'TextView[text="有新版本,请通过官网 https://seagulltool.web.app/ 或 https://dn.hbapp.xyz/sg-turbo.apk 升级"]', //261124，排除 新版本
+            'TextView[text="有新版本,建议通过官网更新一下"]', //261209，弹窗，有新版本，建议通过官网更新一下
             'TextView[text*="有新版本"]',
           ],
           anyMatches: [
@@ -392,16 +393,18 @@ export default defineGkdApp({
     },
     {
       key: 27,
-      name: '点击打开或下载第三方应用',
-      desc: '261018',
+      name: '弹窗，打开App体验15秒，即可获得奖励，点击打开或下载第三方应用',
+      desc: '',
       rules: [
         {
-          resetMatch: 'match',
-          actionCd: 15000, //延长冷却时间，避免长期打开
           fastQuery: true,
+          actionCd: 15000, //延长冷却时间，避免长期打开
+          resetMatch: 'match',
           activityIds: 'com.qq.e.ads.PortraitADActivity',
-          matches:
-            'FrameLayout > FrameLayout > FrameLayout > TextView[text="点击打开或下载第三方应用"][clickable=false][visibleToUser=true]',
+          matches: [
+            'TextView[text="点击打开或下载第三方应用"] < @FrameLayout[clickable=false][visibleToUser=true] <<n FrameLayout + ImageView + FrameLayout > FrameLayout > TextView[text="打开App体验15秒，即可获得奖励"]',
+            //'FrameLayout > FrameLayout > FrameLayout > TextView[text="点击打开或下载第三方应用"][clickable=false][visibleToUser=true]',
+          ],
         },
       ],
     },

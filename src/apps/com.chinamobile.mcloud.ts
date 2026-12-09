@@ -287,7 +287,7 @@ export default defineGkdApp({
       rules: [
         {
           resetMatch: 'app',
-          actionCd: 40000,
+          actionCd: 10000,
           //actionMaximum: 1,//261204，取消
           activityIds: '.client.component.web.H5WebViewMainActivity',
           excludeMatches: [

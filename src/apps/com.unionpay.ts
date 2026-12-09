@@ -6,11 +6,12 @@ export default defineGkdApp({
     {
       key: 1,
       name: '发现新版本，稍后再说',
-      desc: '260327',
+      desc: '261209，添加放弃付款',
       rules: [
         {
           matches: [
             '[vid="tv_dialog_info"][text^="发现新版本"] + * > [vid="btn_cancel"][text="稍候再说"]',
+            'LinearLayout > @TextView[text="放弃优惠"][vid="btn_cancel"][clickable=true][visibleToUser=true] + TextView[text="继续付款"][vid="btn_ok"][clickable=true][visibleToUser=true]',
           ],
           fastQuery: true,
           resetMatch: 'match',
@@ -422,7 +423,8 @@ export default defineGkdApp({
       desc: '261107',
       rules: [
         {
-          actionDelay: 1000,
+          actionDelay: 500,
+          forcedTime: 3000,
           resetMatch: 'match',
           activityIds: [
             'com.unionpay.liteapp.app.UPLiteAppActivity0',
@@ -434,8 +436,10 @@ export default defineGkdApp({
           excludeMatches: [
             'LinearLayout > TextView[vid="tv_dialog_info"][text*="开启定位服务"] + LinearLayout > @TextView[vid="btn_cancel"][clickable=true][visibleToUser=true][text*="取消" || text="取 消"] + TextView[vid="btn_ok"]',
           ],
-          matches:
+          matches: [
             'View > View > @Button[text="去抽奖"][clickable=true][visibleToUser=true] + TextView[visibleToUser=true]', //261114，弹窗，签到，去抽奖，最后一个是X掉
+            //'View > View > @Button[text="去抽奖"][clickable=true][visibleToUser=true] + TextView',
+          ],
         },
       ],
     },

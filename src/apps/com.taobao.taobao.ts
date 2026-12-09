@@ -231,8 +231,10 @@ export default defineGkdApp({
         {
           resetMatch: 'match',
           activityIds: 'com.taobao.search.uniform.SearchActivity',
-          matches:
+          anyMatches: [
             'View > @TextView[clickable=true][visibleToUser=true] - View TextView[text="开心收下"]',
+            'View > View  > Image[text="O1CN010E9BmS5GhFC1nPNG_!!6000000005844-2-tps-885-1065.png_790x10000q50.jpg_"] + View + TextView[text=""][clickable=true][visibleToUser=true]', //261209，弹窗，天降消费券
+          ],
         },
       ],
     },

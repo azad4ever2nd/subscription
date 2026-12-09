@@ -113,10 +113,10 @@ export default defineGkdApp({
     {
       key: 8,
       name: '省图登录，短信，登录',
-      desc: '261129',
+      desc: '261209',
       rules: [
         {
-          actionCd: 4000,
+          actionCd: 2000,
           resetMatch: 'match',
           actionMaximum: 5,
           activityIds: [

@@ -190,5 +190,60 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 14,
+      name: '弹窗，完成，返回',
+      desc: '261209',
+      rules: [
+        {
+          resetMatch: 'match',
+          action: 'back',
+          activityIds: 'com.project.foundation.cmbView.cmbwebviewv2.cmbBX5JO9N',
+          matches: 'View > View > Image + View > TextView[text="已完成"]',
+        },
+      ],
+    },
+    {
+      key: 15,
+      name: '弹窗，领喵成功，X掉',
+      desc: '261209',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: 'com.project.foundation.cmbView.cmbwebviewv2.cmbBX5JO9N',
+          matches:
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] - View > TextView[text="领喵成功"]',
+        },
+      ],
+    },
+    {
+      key: 16,
+      name: '弹窗，声明，一键输入',
+      desc: '261209',
+      rules: [
+        {
+          resetMatch: 'match',
+          actionCd: 3000,
+          activityIds: 'com.project.foundation.cmbView.cmbwebviewv2.cmbBX5JO9N',
+          matches:
+            'View > View > TextView[text="本人已阅读风险揭示，愿意承担投资风险"] + EditText[text=""] + @TextView[text=""][clickable=true][visibleToUser=true] + View > Button[text="确认"]',
+        },
+      ],
+    },
+    {
+      key: 17,
+      name: '弹窗，声明，一键输入，确认',
+      desc: '261209',
+      rules: [
+        {
+          preCdkeys: [17],
+          resetMatch: 'match',
+          actionCd: 3000,
+          activityIds: 'com.project.foundation.cmbView.cmbwebviewv2.cmbBX5JO9N',
+          matches:
+            'View > View > TextView[text="本人已阅读风险揭示，愿意承担投资风险"] + EditText[text.length>0] + TextView[text=""][clickable=true][visibleToUser=true] + View > Button[text="确认"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });
