@@ -43,9 +43,9 @@ export default defineGkdApp({
       rules: [
         {
           resetMatch: 'match',
-          activityIds: 'com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI',
           actionCd: 700,
           forcedTime: 3000,
+          activityIds: 'com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI',
           excludeMatches: [
             'View > View > TextView[text="权益领取中，请稍后"][visibleToUser=true]',
             'View > View >  TextView[text="权益领取成功"] +2 Button[text="我知道了"][clickable=true][visibleToUser=true]',
@@ -2142,6 +2142,21 @@ export default defineGkdApp({
           activityIds: '.plugin.fav.ui.FavoriteIndexUI',
           matches:
             'TextView[text="删除后，该收藏的内容将无法恢复。"] <<n LinearLayout + LinearLayout > LinearLayout > Button[clickable=true][visibleToUser=true] + ImageView + Button[text="删除"][vid="mm_alert_ok_btn"][clickable=true][visibleToUser=true]', //261201，弹窗，删除收藏内容，删除
+        },
+      ],
+    },
+    {
+      key: 87,
+      name: '弹窗，申请使用 你的昵称、头像，允许',
+      desc: '261209',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          actionCd: 2000,
+          activityIds: '.plugin.webview.ui.tools.SDKOAuthUI',
+          matches:
+            '@Button[text="允许"][clickable=true][visibleToUser=true] < LinearLayout - RelativeLayout TextView[text="关闭"] + LinearLayout + TextView[text="你的昵称、头像"]',
         },
       ],
     },

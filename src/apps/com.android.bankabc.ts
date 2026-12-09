@@ -136,14 +136,17 @@ export default defineGkdApp({
     {
       key: 9,
       name: '商品已抢完，返回',
-      desc: '261101',
+      desc: '261209',
       rules: [
         {
           resetMatch: 'match',
+          actionCd: 2000,
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
           anyMatches: [
-            'View > View[text="本期活动商品已抢完，下次请早哦"]',
-            '[text^="本期活动商品已抢完"]',
+            'WebView[text="茶影优惠享"] >5 View[text="售罄"][visibleToUser=true]', //261209，售罄
+            'WebView[text="茶影优惠享"] >5 View[text="售罄"][visibleToUser=true]', //261209，售罄
+            'View > View[text="本期活动商品已抢完，下次请早哦"][visibleToUser=true]',
+            '[text^="本期活动商品已抢完"][visibleToUser=true]',
           ],
           action: 'back',
         },
