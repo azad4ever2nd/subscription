@@ -60,8 +60,8 @@ export default defineGkdApp({
     },
     {
       key: 4,
-      name: '碳积分要过期，去领取',
-      desc: 'D，261010',
+      name: '弹窗，我知道了',
+      desc: '261210',
       rules: [
         {
           resetMatch: 'match',
@@ -69,7 +69,10 @@ export default defineGkdApp({
           activityIds:
             'com.hellobike.flutter.platform.android.flutterboost.FlutterHostFragmentActivity',
           anyMatches: [
-            'ImageView[desc="确认开锁"][clickable=true][visibleToUser=true] -n View  >  View[desc*="碳积分要过期" && desc*="去领取"][clickable=true][visibleToUser=true]',
+            'View > View > Button[desc="我知道了"][clickable=true][visibleToUser=true]', //261210，弹窗，恭喜骑到联名车了
+            //name: '碳积分要过期，去领取',
+            //desc: 'D，261010',
+            //'ImageView[desc="确认开锁"][clickable=true][visibleToUser=true] -n View  >  View[desc*="碳积分要过期" && desc*="去领取"][clickable=true][visibleToUser=true]',
           ],
         },
       ],

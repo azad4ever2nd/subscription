@@ -9,12 +9,13 @@ export default defineGkdApp({
       desc: '261209，添加放弃付款',
       rules: [
         {
+          fastQuery: true,
+          resetMatch: 'match',
+          forcedTime: 3000,
           matches: [
             '[vid="tv_dialog_info"][text^="发现新版本"] + * > [vid="btn_cancel"][text="稍候再说"]',
             'LinearLayout > @TextView[text="放弃优惠"][vid="btn_cancel"][clickable=true][visibleToUser=true] + TextView[text="继续付款"][vid="btn_ok"][clickable=true][visibleToUser=true]',
           ],
-          fastQuery: true,
-          resetMatch: 'match',
           activityIds: [
             'com.unionpay.activity.UPActivityMain',
             'com.unionpay.mobile.pay.activity.PayWalletActivity',

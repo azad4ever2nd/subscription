@@ -121,7 +121,7 @@ export default defineGkdApp({
     {
       key: 7,
       name: '抽奖领任务页面，登陆后参与，click',
-      desc: '261106，clickable=true',
+      desc: '261210，clickable=true',
       rules: [
         {
           resetMatch: 'match',
@@ -131,6 +131,7 @@ export default defineGkdApp({
           action: 'clickCenter',
           anyMatches: [
             'View > View > TextView[text="登录后参与"][clickable=true][visibleToUser=true]',
+            'View > @View[clickable=true][visibleToUser=true] > TextView[text="登录后参与"][clickable=false]', //261210，登录后参与
             'View > @View[clickable=true][visibleToUser=true] > TextView[text^="登录后" && text$="参与"][clickable=false][visibleToUser=true]',
             //'TextView[text="0／1"] <n View + View > Button[text="加自选"][clickable=true][visibleToUser=true]',
             //'TextView[text="完成0／1"] +n View > Button[text="加自选"][clickable=true][visibleToUser=true]',
@@ -517,7 +518,7 @@ export default defineGkdApp({
     {
       key: 24,
       name: '抽奖领任务页面，我要抽奖1',
-      desc: '261127，clickable=false',
+      desc: '261210，clickable=false',
       rules: [
         {
           resetMatch: 'match',
@@ -527,7 +528,7 @@ export default defineGkdApp({
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
           anyMatches: [
-            'View > View > TextView[text="登录后参与"][clickable=false][visibleToUser=true]', //261202，
+            'View > View[clickable=false > TextView[text="登录后参与"][clickable=false][visibleToUser=true]', //261202，
             'WebView > View > View > View > View > TextView[clickable=false][visibleToUser=true][text="我要抽奖"]',
             'View > View > TextView[text^="我要" && text$="抽奖"][clickable=false][visibleToUser=true]',
           ],

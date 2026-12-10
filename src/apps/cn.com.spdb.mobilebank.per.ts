@@ -20,14 +20,16 @@ export default defineGkdApp({
     {
       key: 2,
       name: '收藏基金',
-      desc: '261119',
+      desc: '261210',
       rules: [
         {
+          resetMatch: 'match',
+          actionCd: 2000,
           anyMatches: [
+            'TextView[text="更多"] - Image <n View[clickable=true][visibleToUser=true] + @View[clickable=true][visibleToUser=true] > Image + TextView[text="收藏"]', //261210，基金页面，收藏（第2个按钮）
             'TextView[text="收藏"] - Image < @View[clickable=false][visibleToUser=true] <2 View + View > Button[text="定投"] + Button[text="购买"]',
             'View[childCount=3] > @View[clickable=true][index=2][visibleToUser=true] > Image[text=""] + TextView[text="收藏"]', //261119，基金页面，收藏（3个按钮，收藏是第3个）
           ],
-          resetMatch: 'match',
           activityIds:
             'cn.com.spdb.mobilebank.per.activity.web.stage.StageCommonWebActivity',
         },
@@ -35,16 +37,16 @@ export default defineGkdApp({
     },
     {
       key: 3,
-      name: '交易，确定',
-      desc: '260202',
+      name: '弹窗，终止定投计划，终止投资',
+      desc: '261210',
       rules: [
         {
+          resetMatch: 'match',
           anyMatches: [
             '[text*="确定要终止定投计划吗"] [text="终止投资"]',
-            '[text="交易确认"] <<n * + * [text="确定"]',
-            '[text^="交易确认"] [text="确定"]',
+            //'[text="交易确认"] <<n * + * [text="确定"]',
+            //'[text^="交易确认"] [text="确定"]',
           ],
-          resetMatch: 'match',
           activityIds:
             'cn.com.spdb.mobilebank.per.activity.web.stage.StageCommonWebActivity',
         },
@@ -79,30 +81,35 @@ export default defineGkdApp({
     },
     {
       key: 6,
-      name: '取消关注，确定',
-      desc: '260803',
+      name: '弹窗，取消关注，确定',
+      desc: '261210',
       rules: [
         {
           resetMatch: 'match',
           activityIds:
             'cn.com.spdb.mobilebank.per.activity.web.stage.StageCommonWebActivity',
-          matches:
+          anyMatches: [
+            'TextView[text*="确定取消关注"] <<n View + View > View > Button[text="取消"] + Button[text="确定"][clickable=true][visibleToUser=true]', //261210，弹窗，取消关注
             'WebView > View > View > View[text*="确定取消关注"] > View > View > View > Button[clickable=true][visibleToUser=true][text="确定"]',
+          ],
         },
       ],
     },
     {
       key: 7,
       name: '基金体验金，更换 活动奖励发放',
-      desc: '260905',
+      desc: '261210',
       rules: [
         {
           resetMatch: 'match',
           forcedTime: 3000,
+          actionCd: 8000,
           actionMaximum: 1,
           excludeMatches: [
+            'TextView[text="交易确认"] <<n View + View > View > Button[text="取消"] + Button[text="确定"][clickable=true][visibleToUser=true]', //261210，弹窗，交易确认，确定
+            'View > View + View > RadioButton[text="活动奖励发放至银行卡"][checked=true][visibleToUser=true][clickable=true]', //261210，排除 活动奖励发放至银行卡
             'View > View[text^="选择账户"][clickable=true][visibleToUser=true]',
-            'View > View + View > RadioButton[text="活动奖励发放至银行卡"][checked=false][visibleToUser=true][clickable=true]',
+            //'View > View + View > RadioButton[text="活动奖励发放至银行卡"][checked=false][visibleToUser=true][clickable=true]',
           ],
           activityIds:
             'cn.com.spdb.mobilebank.per.activity.web.stage.StageCommonWebActivity',
@@ -114,13 +121,19 @@ export default defineGkdApp({
     {
       key: 8,
       name: '基金体验金，勾选 活动奖励发放至银行卡',
-      desc: '261114',
+      desc: '261210',
       rules: [
         {
           resetMatch: 'match',
           forcedTime: 3000,
+          actionMaximum: 1,
           activityIds:
             'cn.com.spdb.mobilebank.per.activity.web.stage.StageCommonWebActivity',
+          excludeMatches: [
+            'TextView[text="交易确认"] <<n View + View > View > Button[text="取消"] + Button[text="确定"][clickable=true][visibleToUser=true]', //261210，弹窗，交易确认，确定
+            'View > View + View > RadioButton[text="活动奖励发放至银行卡"][checked=true][visibleToUser=true][clickable=true]', //261210，排除 活动奖励发放至银行卡
+            'View > View[text^="选择账户 关闭" && text*="余额"][clickable=true][visibleToUser=true]', //261210，排除 选择账户
+          ],
           matches:
             'View > View + View > RadioButton[text="活动奖励发放至银行卡"][checked=false][visibleToUser=true][clickable=true]',
         },
@@ -128,6 +141,21 @@ export default defineGkdApp({
     },
     {
       key: 9,
+      name: '基金体验金，勾选活动奖励发放至银行卡，选择账户',
+      desc: '261114',
+      rules: [
+        {
+          resetMatch: 'match',
+          forcedTime: 3000,
+          activityIds: '.activity.web.stage.StageCommonWebActivity',
+          anyMatches: [
+            'View > View[text^="选择账户 关闭" && text*="余额"][clickable=true][visibleToUser=true]', //261210，选择账户
+          ],
+        },
+      ],
+    },
+    {
+      key: 10,
       name: '基金体验金，勾选活动奖励发放至银行卡，下一步',
       desc: '261114',
       rules: [
@@ -135,28 +163,34 @@ export default defineGkdApp({
           resetMatch: 'match',
           forcedTime: 3000,
           activityIds: '.activity.web.stage.StageCommonWebActivity',
-          matches:
+          excludeMatches: [
+            'View > View[text^="选择账户 关闭" && text*="余额"][clickable=true][visibleToUser=true]', //261210，选择账户
+            'TextView[text="交易确认"] <<n View + View > View > Button[text="取消"] + Button[text="确定"][clickable=true][visibleToUser=true]', //261210，弹窗，交易确认，确定
+          ],
+          anyMatches: [
             'RadioButton[text="活动奖励发放至银行卡"][checked=true][visibleToUser=true][clickable=true] < View <<n View[id="my-scollapse"] +n View > View > Image[text="step-up.208b9bb0"] + Image[text="step-next.fd7e4974"]',
-        },
-      ],
-    },
-    {
-      key: 10,
-      name: '弹窗，交易确认，确定',
-      desc: '260905',
-      rules: [
-        {
-          resetMatch: 'match',
-          actionDelay: 3000,
-          activityIds:
-            'cn.com.spdb.mobilebank.per.activity.web.stage.StageCommonWebActivity',
-          matches:
-            'TextView[text="交易确认"] <<n View + View > View > Button[text="取消"] + Button[text="确定"][clickable=true][visibleToUser=true]',
+          ],
         },
       ],
     },
     {
       key: 11,
+      name: '弹窗，交易确认，确定',
+      desc: '261210',
+      rules: [
+        {
+          resetMatch: 'match',
+          //actionDelay: 3000,
+          forcedTime: 3000,
+          activityIds:
+            'cn.com.spdb.mobilebank.per.activity.web.stage.StageCommonWebActivity',
+          matches:
+            'TextView[text="交易确认"] <<n View + View > View > Button[text="取消"] + Button[text="确定"][clickable=true][visibleToUser=true]', //261210，弹窗，交易确认，确定
+        },
+      ],
+    },
+    {
+      key: 12,
       name: '弹窗，跳转第三方，立即前往',
       desc: '261106',
       rules: [
@@ -171,7 +205,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 12,
+      key: 13,
       name: '收藏成功，返回',
       desc: '261119',
       rules: [
@@ -185,7 +219,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 13,
+      key: 14,
       name: '弹窗，立减金领取成功，确定',
       desc: '261202',
       rules: [
@@ -200,7 +234,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 14,
+      key: 15,
       name: '弹窗，灵活+，X掉',
       desc: '261113',
       rules: [

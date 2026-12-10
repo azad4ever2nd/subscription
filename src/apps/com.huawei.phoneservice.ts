@@ -5,8 +5,8 @@ export default defineGkdApp({
   groups: [
     {
       key: 1,
-      name: '隐私变更，同意',
-      desc: '261023，增加IDS',
+      name: '弹窗，隐私变更，同意',
+      desc: '261210，增加IDS',
       rules: [
         {
           resetMatch: 'match',
@@ -18,7 +18,9 @@ export default defineGkdApp({
             'com.huawei.myhuawei.ui.HwSplashActivity',
           ],
           anyMatches: [
-            'TextView[id="android:id/alertTitle"][text="隐私声明变更通知"] < LinearLayout < LinearLayout +n LinearLayout > LinearLayout > Button[id="android:id/button1"][clickable=true][visibleToUser=true][text="同意"]',
+            'TextView[id="android:id/alertTitle"][text="用户协议变更通知"] < LinearLayout < LinearLayout +n LinearLayout > LinearLayout > Button[text="同意"][id="android:id/button1"][clickable=true][visibleToUser=true]', //261210，弹窗，用户协议变更通知，同意
+            'TextView[id="android:id/alertTitle"][text="隐私声明变更通知"] < LinearLayout < LinearLayout +n LinearLayout > LinearLayout > Button[text="同意"][id="android:id/button1"][clickable=true][visibleToUser=true]',
+            //'TextView[id="android:id/alertTitle"] < LinearLayout < LinearLayout +n LinearLayout > LinearLayout > Button[text="同意"][id="android:id/button1"][clickable=true][visibleToUser=true]',//261210，弹窗，改通用，同意
           ],
         },
       ],

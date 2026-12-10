@@ -885,7 +885,7 @@ export default defineGkdApp({
     {
       key: 42,
       name: '弹窗，工行相关，X掉2，',
-      desc: '261129，添加 活动未开始，我知道了，红色打卡，宁波，朴朴，动卡空间，内蒙工行，贵阳工行，工行余姚，湘约工行，贵州工行，已参加过',
+      desc: '261210，添加 活动未开始，我知道了，红色打卡，宁波，朴朴，动卡空间，内蒙工行，贵阳工行，工行余姚，湘约工行，贵州工行，已参加过',
       rules: [
         {
           resetMatch: 'match',
@@ -913,6 +913,7 @@ export default defineGkdApp({
             'View > View > TextView[text="活动9:00开始"] + TextView[text="确定"][clickable=true][visibleToUser=true]',
             'View > View > TextView[text^="活动未开始"] +2 @TextView[clickable=true][visibleToUser=true] -  View >n Image[text="60e3f3550c78485a6857ba23"][clickable=true][visibleToUser=true]', //贵州工享有礼
             'View > View > TextView[text^="活动未开始"] + View > View > Image[text="60e3f3550c78485a6857ba23"][clickable=true][visibleToUser=true]', //261112，弹窗，贵阳工行马上有确幸，活动未开始
+            'View > View > TextView[text^="谢谢参与"] +2 @TextView[text=""][clickable=true][visibleToUser=true] - View > View > Image[text="60e3f3550c78485a6857ba23"]', //261210，弹窗，谢谢参与，X掉
             'TextView[clickable=true][visibleToUser=true] - @TextView[clickable=true][visibleToUser=true] - View >n TextView[text="每天上午9:00开始"]',
             'View > View > TextView[text^="活动将于" && text$="开始"] + TextView[text="确定"][clickable=true][visibleToUser=true]',
             'View > TextView[text^="活动未开始" || text^="已参加过本次活动"] + View > View > Image[clickable=true][visibleToUser=true]',

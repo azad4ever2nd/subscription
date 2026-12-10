@@ -369,14 +369,16 @@ export default defineGkdApp({
     },
     {
       key: 25,
-      name: '温馨提示，我已知晓 去兑换 ，X掉',
-      desc: '261117',
+      name: '温馨提示，我已知晓 去兑换 或 X掉',
+      desc: '261210',
       rules: [
         {
           resetMatch: 'match',
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
-          matches:
-            'WebView[text="茶影优惠享"] View[text=""][childCount=2] > @View[text=""][clickable=true] - View[text=""] > View[text=""]',
+          anyMatches: [
+            'WebView[text="茶影优惠享"] View[text=""][childCount=2] > View[text=""][clickable=true] - View[text=""] > View[text=""]', //261210，弹窗，我已知晓去兑换
+            //'WebView[text="茶影优惠享"] View[text=""][childCount=2] > @View[text=""][clickable=true] - View[text=""] > View[text=""]',//261210，弹窗，我已知晓去兑换，X掉
+          ],
         },
       ],
     },

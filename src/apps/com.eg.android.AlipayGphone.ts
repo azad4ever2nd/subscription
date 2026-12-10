@@ -498,7 +498,7 @@ export default defineGkdApp({
     {
       key: 21,
       name: '弹窗，各种弹窗，X掉2',
-      desc: '261208，fastQuery=false，clickable=true，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
+      desc: '261210，fastQuery=false，clickable=true，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
       rules: [
         {
           resetMatch: 'match',
@@ -510,12 +510,14 @@ export default defineGkdApp({
             'View > View > Button[text="我知道了"][clickable=true]', //261117，弹窗，数币节
             'View > View > TextView[text="签到成功！" ] +n  TextView[text=""][clickable=true][visibleToUser=true]', ////261208，弹窗，签到成功
             //'View > View > TextView[text="签到成功！" ] +n View + TextView[text=""][clickable=true][visibleToUser=true]',//261208，弹窗，签到成功
+            'View > View > TextView[text="签到成功！"] +n TextView[text="去领取"] + TextView[text=""][clickable=true][visibleToUser=true]', //261210，签到成功，去领取，X掉
             'TextView[text="规则"] + View > TextView[text="今天的抽奖次数已用完，明天再来吧"] - View > Image[clickable=true][visibleToUser=true]', //261119，数币节，抽奖弹窗，测试用
             'View > View > View[text="红包区域"] > View[childCount=3] > @View[clickable=true][visibleToUser=true] > TextView[text^="开抢倒计时" && text$="结束"]',
             'View > View > @TextView[text.length=0][clickable=true][visibleToUser=true] -2 View > TextView[text="财运红包"] + View + TextView[text="已发放至「我的奖励」"]',
             'View > View > @TextView[text.length=0][clickable=true][visibleToUser=true] - View > TextView[text="银行卡支付红包"] + View + TextView[text="已发放至「我的奖励」"]',
             'View > View > @TextView[text.length=0][clickable=true][visibleToUser=true] - View > TextView[text="立即翻倍"]',
             'View > View > @TextView[clickable=true][visibleToUser=true] +2 View > TextView[text="完成得金币，可兑换消费红包当钱花"]', //金币暴涨
+            'View > @TextView[text=""][clickable=true][visibleToUser=true] - View > View > View > View > View >   TextView[text^="奖励已发放至"]', //261210，弹窗，余额宝好福利，最高88银行卡支付红包，X掉
             'View > @TextView[clickable=true][visibleToUser=true] - View > View > View > View > View > TextView[text="已发放至「我的奖励」"]', //恭喜获得攒钱节专属福利，这个顺序必须低于上面的 获得财运红包
             'View > @TextView[clickable=true][visibleToUser=true] - View > View > TextView[text="已发放至「我的奖励」"]', //获得财运红包
             'View > @TextView[clickable=true][visibleToUser=true] - View > TextView[text*="次抽奖机会！"] + TextView[text="天天来天天抽，抽抽必中"]',
@@ -1170,6 +1172,7 @@ export default defineGkdApp({
         {
           resetMatch: 'match',
           fastQuery: true,
+          forcedTime: 3000,
           activityIds:
             'com.alipay.android.phone.mbox.biz.legacy.sbs.v2.MBoxSubscribeHostActivity',
           anyMatches: [
