@@ -244,10 +244,11 @@ export default defineGkdApp({
     {
       key: 16,
       name: '弹窗，获取验证码',
-      desc: '260908',
+      desc: '261211',
       rules: [
         {
           resetMatch: 'match',
+          forcedTime: 3000,
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
           matches:
             'View > @Button[text="获取验证码"][clickable=true][visibleToUser=true] + View[text^="验证码发送至手机号 "]',
@@ -384,19 +385,6 @@ export default defineGkdApp({
     },
     {
       key: 26,
-      name: '弹窗，获取验证码',
-      desc: '261222',
-      rules: [
-        {
-          resetMatch: 'match',
-          activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
-          matches:
-            'View > @Button[text="获取验证码"][clickable=true][visibleToUser=true] + View[text^="验证码发送至手机号"]',
-        },
-      ],
-    },
-    {
-      key: 27,
       name: '开启消息通知',
       desc: '260726',
       rules: [
