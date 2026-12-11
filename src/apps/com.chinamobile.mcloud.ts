@@ -261,11 +261,12 @@ export default defineGkdApp({
     {
       key: 13,
       name: '弹窗，做任务',
-      desc: '261204，排除转存资源',
+      desc: '261211，排除转存资源',
       rules: [
         {
           resetMatch: 'match',
           forcedTime: 3000,
+          actionCd: 700, //261211加
           activityIds: '.client.component.web.H5WebViewMainActivity',
           excludeMatches:
             'View > View > TextView[text="转存资源签到"] + TextView[text="换一批 >"][clickable=true][visibleToUser=true]',

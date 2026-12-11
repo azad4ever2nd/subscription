@@ -86,13 +86,13 @@ export default defineGkdApp({
     {
       key: 6,
       name: '开启定位',
-      desc: '261106，修复提示BUG，添加ids',
+      desc: '261211，修复提示BUG，添加ids',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
-          matchDelay: 1000,
-          forcedTime: 5000,
+          matchDelay: 500,
+          forcedTime: 3000,
           actionCd: 700,
           activityIds: [
             'com.unionpay.activity.react.UPActivityReactNative',
@@ -114,12 +114,21 @@ export default defineGkdApp({
     {
       key: 7,
       name: '幸运扭蛋机，点击抽奖',
-      desc: '',
+      desc: '261211，增加 去抽奖',
       rules: [
         {
+          actionCd: 700,
+          forcedTime: 3000,
           action: 'clickCenter',
-          matches: ['[text!*="0"][text$="次 抽奖机会"]'],
           resetMatch: 'match',
+          excludeMatches: [
+            'LinearLayout > TextView[text="请在手机系统“设置”中开启定位服务"][vid="tv_dialog_info"] + LinearLayout > @TextView[text="取 消"][vid="btn_cancel"][clickable=true][visibleToUser=true] + TextView[text="去开启"][vid="btn_ok"]', //261211，排除 弹窗，开启手机定位服务
+            'View > Image + View > @Button[text="去抽奖"][clickable=true][visibleToUser=true] + TextView[visibleToUser=true]', //261211，排除 弹窗，去抽奖，
+          ],
+          anyMatches: [
+            'View > View[childCount=1] > @Button[text="去抽奖"][clickable=true][visibleToUser=true]', //261211，去抽奖
+            '[text!*="0"][text$="次 抽奖机会"]',
+          ],
           activityIds: [
             'com.unionpay.liteapp.app.UPLiteAppActivity0',
             'com.unionpay.liteapp.app.UPLiteAppActivity1',
@@ -390,7 +399,7 @@ export default defineGkdApp({
             'View[id="D3342588-D35A-4ABA-8A58-CB9C46471BA0--1794092452718"] + View[id="DB200B69-C76E-4175-B9A0-1C7F2DFA8F58--1794092452718"] > View > Image[clickable=true][visibleToUser=true]', //261108，U惠湖北 ，滨寿司弹窗
             'Image < View < View[id="5062BF3A-C7CB-4194-8DA2-45AC2EC3B86D--1794323455653"] + View[id="A8CCDDC8-F139-433E-8BDC-3A399B57065C--1794323455653"] > View > Image[clickable=false][visibleToUser=true]', //261108，U惠湖北 ，三顺烤肉弹窗，布局略有变化
             '@Image[clickable=true][visibleToUser=true] <<n View + View[id="1CEC4277-380E-42E3-BA36-C07721DB1887--1788439106611"]',
-            '@Image[clickable=true][visibleToUser=true] < View < View + View > View > Image[visibleToUser=true]', //261111，测试改成通用
+            'Image[clickable=true][visibleToUser=true] < View < View + View > View > @Image[visibleToUser=true]', //261111，测试改成通用
           ],
         },
       ],
@@ -421,7 +430,7 @@ export default defineGkdApp({
     {
       key: 22,
       name: '弹窗，签到，去抽奖',
-      desc: '261107',
+      desc: '261211',
       rules: [
         {
           actionDelay: 500,
@@ -438,6 +447,7 @@ export default defineGkdApp({
             'LinearLayout > TextView[vid="tv_dialog_info"][text*="开启定位服务"] + LinearLayout > @TextView[vid="btn_cancel"][clickable=true][visibleToUser=true][text*="取消" || text="取 消"] + TextView[vid="btn_ok"]',
           ],
           matches: [
+            'View > Image + View > @Button[text="去抽奖"][clickable=true][visibleToUser=true] + TextView[visibleToUser=true]', //261211，弹窗，去抽奖，
             'View > View > @Button[text="去抽奖"][clickable=true][visibleToUser=true] + TextView[visibleToUser=true]', //261114，弹窗，签到，去抽奖，最后一个是X掉
             //'View > View > @Button[text="去抽奖"][clickable=true][visibleToUser=true] + TextView',
           ],

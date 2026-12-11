@@ -498,7 +498,7 @@ export default defineGkdApp({
     {
       key: 21,
       name: '弹窗，各种弹窗，X掉2',
-      desc: '261210，fastQuery=false，clickable=true，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
+      desc: '261211，fastQuery=false，clickable=true，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
       rules: [
         {
           resetMatch: 'match',
@@ -527,6 +527,7 @@ export default defineGkdApp({
             '@TextView[clickable=true][visibleToUser=true] - View > TextView[text="查看可升级产品"]',
             '@TextView[clickable=true][visibleToUser=true] - View > TextView[text="体验金领取成功"] +n TextView[text="立即攒下"]',
             'Image < @View[clickable=true][visibleToUser=true] + TextView + TextView[text="预约单次还"] + TextView[text="预约月月还"]', //261107，弹窗，还款预约，
+            'Image < @View[clickable=true][visibleToUser=true] + View > Button[text=" 同意协议并查看"][clickable=true][visibleToUser=true]', //261211，弹窗，分期，X掉
             '@Image[text=""][clickable=true][visibleToUser=true] < View + View > View > TextView[text^="转入余额宝"] +n View > TextView[text="立即转入"]', //261109，弹窗，转入余额宝，X掉
             '@View[clickable=true][visibleToUser=true] > View > TextView[text="领好礼机会+1"] + TextView[text="去查看>"]', //261114，神券做任务
             'View > View > TextView[text="余额宝体验金"] + TextView[text="开心收下"][clickable=true][visibleToUser=true]', //261114，余额宝体验金，开心收下

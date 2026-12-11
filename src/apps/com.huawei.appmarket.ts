@@ -118,5 +118,65 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 8,
+      name: '弹窗，应用安装，了解风险',
+      desc: '261211',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds:
+            'com.huawei.appgallery.systeminstalldistservice.riskcheck.ui.activity.InstallDistActivity',
+          matches:
+            'Button[text="查找类似应用"] < LinearLayout + FrameLayout > LinearLayout > Button[text="了解风险"][vid="hidden_card_install_button_continue"][clickable=true][visibleToUser=true][focusable=true]',
+        },
+      ],
+    },
+    {
+      key: 9,
+      name: '弹窗，应用安装，勾选 已了解此应用存在风险',
+      desc: '261211',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds:
+            'com.huawei.appgallery.systeminstalldistservice.riskcheck.ui.activity.InstallDistActivity',
+          matches:
+            'LinearLayout > @CheckBox[checked=false][visibleToUser=true][clickable=true] + TextView[text="已了解此应用存在风险"][vid="hidden_card_checkbox_text"]',
+        },
+      ],
+    },
+    {
+      key: 10,
+      name: '弹窗，应用安装，勾选 已了解此应用存在风险，仍然安装',
+      desc: '261211',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds:
+            'com.huawei.appgallery.systeminstalldistservice.riskcheck.ui.activity.InstallDistActivity',
+          matches:
+            'CheckBox[vid="hidden_card_checkbox"][checked=true][visibleToUser=true][clickable=true] < LinearLayout < LinearLayout + FrameLayout > LinearLayout > Button[text="仍然安装"][vid="hidden_card_install_button_continue"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 11,
+      name: '弹窗，应用安装，安装完成，完成',
+      desc: '261211',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds:
+            'com.huawei.appgallery.systeminstalldistservice.riskcheck.ui.activity.InstallDistActivity',
+          matches:
+            'LinearLayout[vid="install_completed_button_vertical"] > Button[text="完成"][vid="install_completed_vertical_button_completed"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

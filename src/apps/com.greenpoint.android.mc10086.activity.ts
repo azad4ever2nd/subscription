@@ -180,14 +180,21 @@ export default defineGkdApp({
     },
     {
       key: 12,
-      name: '88话费，9/30结束',
-      desc: '260920',
+      name: '抢话费，9/30结束',
+      desc: '261211',
       rules: [
         {
           resetMatch: 'match',
+          forcedTime: 3000,
+          actionCd: 800,
+          excludeMatches: [
+            'View[childCount=1] > View[childCount=2]  > @TextView[text=""][clickable=true][visibleToUser=true] - View[childCount=1] > TextView[text=""][clickable=true][visibleToUser=true]', //261211，弹窗，很遗憾，没有中奖，知道了，X掉，无ID无文字
+          ],
           activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
-          matches:
+          anyMatches: [
+            'View > @View[clickable=true][visibleToUser=true] > Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text="084059fe33a246498a4a157c892a760b20250618"]', //261211，121话费
             'View > @View[clickable=true][visibleToUser=true] > Image[text="mgrupload.b73a69f81dff4d188a65b8f87bc993e220260806"] + Image[text="407e285ed39c4423a167f7d7a18c507820250618"]',
+          ],
         },
       ],
     },
@@ -204,6 +211,7 @@ export default defineGkdApp({
             '[text^="您有" && text$="次刮卡机会"] <<n View + View > TextView[clickable=true][visibleToUser=true] - View > TextView[text=""][clickable=true][visibleToUser=true]',
             'View[id="Yr27cX0-SIYI5zV-8k2S"] > View > View > @TextView[text.length=0][clickable=true][visibleToUser=true] - View > TextView[text.length=0][clickable=true][visibleToUser=true]',
             'WebView > View > Dialog > View > Button[text="我知道了"] + Button[text="关闭弹窗"][clickable=true][visibleToUser=true]',
+            'View[childCount=1] > View[childCount=2]  > @TextView[text=""][clickable=true][visibleToUser=true] - View[childCount=1] > TextView[text=""][clickable=true][visibleToUser=true]', //261211，弹窗，很遗憾，没有中奖，知道了，X掉，无ID无文字
           ],
         },
       ],

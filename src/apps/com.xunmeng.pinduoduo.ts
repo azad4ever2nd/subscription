@@ -428,10 +428,11 @@ export default defineGkdApp({
     {
       key: 21,
       name: '弹窗NewPageMaskActivity，X掉2',
-      desc: '261121，fastQuery=false，clickable=true',
+      desc: '261211，fastQuery=false，clickable=true',
       rules: [
         {
           resetMatch: 'match',
+          forcedTime: 3000,
           activityIds: '.activity.NewPageMaskActivity',
           anyMatches: [
             'View > View > @Button[text="关闭弹窗"][clickable=true][visibleToUser=true] +n Button[text^="查看订单详情"]', //261121，弹窗，下单完成后，继续逛逛，查看订单详情，X掉，改通用，
@@ -464,13 +465,14 @@ export default defineGkdApp({
     {
       key: 23,
       name: '弹窗，近期拼单奖励已到账（月卡），X掉',
-      desc: '261206，fastQuery=true,clickable=true',
+      desc: '261211，fastQuery=true,clickable=true',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
           activityIds: '.ui.activity.MainFrameActivity',
           anyMatches: [
+            'ImageView < ViewGroup < @ViewGroup[clickable=true][visibleToUser=true] + ViewGroup >n ViewGroup[childCount=2] > FrameLayout > TextView[text="500"]', //261211，弹窗，500消费券包，
             'ImageView < ViewGroup < @ViewGroup[clickable=true][visibleToUser=true] + ViewGroup >n ViewGroup[childCount=2] > ImageView + ViewGroup > FrameLayout > TextView[text="500"]', //261206，弹窗，500消费券包
             'ImageView < ViewGroup < @ViewGroup[clickable=true][visibleToUser=true] + ViewGroup >n TextView[text="湖北消费券包"]', ///261129，弹窗，湖北消费券包，X掉
             '@ViewGroup[clickable=true][visibleToUser=true] + ViewGroup >n TextView[text="近期拼单奖励已到账"]', //261109，弹窗，拼单奖励，X掉

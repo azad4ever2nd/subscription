@@ -43,13 +43,14 @@ export default defineGkdApp({
     {
       key: 3,
       name: '黑五鸡蛋',
-      desc: '261204，需要注意每期标题和价格',
+      desc: '261211，需要注意每期标题和价格',
       rules: [
         {
           resetMatch: 'match',
           actionCd: 150,
           activityIds: 'com.jd.lib.ttt.page.TTTMultiPageActivity',
           anyMatches: [
+            'View > View > @TextView[text="领券抢" || text="领券抢购"][clickable=true][visibleToUser=true] - View > View > TextView[text*="15枚"]', //261211，新布局
             'View > TextView[text*="蛋" && text*="15"] + TextView + TextView + View + View > TextView[text="领券抢" || text="领券抢购"][clickable=true][visibleToUser=true]', //261204，8：30抢购
             'View > @TextView[text="领券抢购"][clickable=true][visibleToUser=true] - View > View > TextView[text="¥"] + TextView + TextView[text$="15枚"]', //261204，领券抢够
             '@TextView[text="领券抢"][clickable=true][visibleToUser=true] - View > TextView[text^="15" && text*="蛋"] + TextView[text^="券后" && text*=".90"]', //261113，抢蛋
@@ -63,13 +64,14 @@ export default defineGkdApp({
     {
       key: 4,
       name: '黑五纸巾',
-      desc: '261204，需要注意每期标题和价格，D',
+      desc: '261211，需要注意每期标题和价格，D',
       rules: [
         {
           resetMatch: 'match',
           actionCd: 150,
           activityIds: 'com.jd.lib.ttt.page.TTTMultiPageActivity',
           anyMatches: [
+            'View > View > @TextView[text="领券抢" || text="领券抢购"][clickable=true][visibleToUser=true] - View > View > TextView[text*="12卷"]', //261211，新布局
             'View > TextView[text*="纸" && text*="12"] + TextView + TextView + View + View > TextView[text="领券抢" || text="领券抢购"][clickable=true][visibleToUser=true]', //261204，8：30抢购
             'View > @TextView[text="领券抢购"][clickable=true][visibleToUser=true] - View > View > TextView[text="¥"] + TextView + TextView[text$="12卷"]', //261204，领券抢够
             '@TextView[text="领券抢"][clickable=true][visibleToUser=true] - View > TextView[text^="12" && text*="纸"] + TextView[text^="券后" && text*=".90"]', //261113，抢纸
