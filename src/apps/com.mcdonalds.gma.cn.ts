@@ -20,15 +20,17 @@ export default defineGkdApp({
     {
       key: 2,
       name: 'app升级啦，暂不升级',
-      desc: '260621',
+      desc: '261211',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
           action: 'clickCenter',
           activityIds: 'com.mcdonalds.gma.cn.activity.MainActivity',
-          matches:
+          anyMatches: [
             'RelativeLayout > TextView[vid="tv_confirm"][text="立即升级"] + TextView[vid="tv_cancel"][text="暂不升级"][clickable=true]',
+            'RelativeLayout > @TextView[vid="tv_confirm"][text="立即升级"] + TextView[vid="tv_cancel"][text="暂不升级"][clickable=true]', //261211，弹窗，更新，有些情况不升级不让用
+          ],
         },
       ],
     },

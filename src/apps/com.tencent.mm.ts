@@ -7,7 +7,7 @@ export default defineGkdApp({
     {
       key: 1,
       name: '立即打开',
-      desc: '261106，增加光大，交行，华夏，邮储，交行，小程序跳转，民生，工行，翼支付，浦发，建云闪付，行，农行,原规则[id="app"] >2 [text="立即打开"]',
+      desc: '261211，增加光大，交行，华夏，邮储，交行，小程序跳转，民生，工行，翼支付，浦发，建云闪付，行，农行,原规则[id="app"] >2 [text="立即打开"]',
       rules: [
         {
           resetMatch: 'match',
@@ -20,6 +20,8 @@ export default defineGkdApp({
             'TextView[text^="即将离开微信"] <<n LinearLayout + LinearLayout > LinearLayout > Button[text="取消"][vid="mm_alert_cancel_btn"] + ImageView + Button[text="允许"][vid="mm_alert_ok_btn"][clickable=true][visibleToUser=true]', //261105，离开微信
             'View > TextView[text^="即将打开"] + View > View[desc="取消"] + @View[desc="打开"][clickable=true][visibleToUser=true] > TextView[text="打开"]', //261106，弹窗，即将打开 “美团外卖丨外卖美食奶茶咖啡水果”小程序
             '@LinearLayout[clickable=false][visibleToUser=true] > TextView[text="前往图中包含的小程序"] + FrameLayout > LinearLayout[childCount=3] > ImageView + TextView[text="工行服务"]', //261125，弹窗，工行服务
+            'View > @View[clickable=true][visibleToUser=true][childCount=2] > Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text="084059fe33a246498a4a157c892a760b20250618"]', //261211，移动小程序，抢话费兑换券
+            'View > @View[clickable=true][visibleToUser=true][childCount=2] > Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text!^="mgrupload"]', //261211，移动小程序，抢话费兑换券
             '[id="js_link_dialog_body"][text*="打开"] + * > [id="js_link_dialog_ok"][text="允许"]',
             '[id="launch-btn" || id="wx-launch-btn"] >n [id="btn_mywechat" || id="wechat-btn" ][text="立即打开"]',
             '[id="wxOpenLunchApp"] [text^="立即打开"] + [id="launch-btn"]',

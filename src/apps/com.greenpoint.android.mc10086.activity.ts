@@ -39,15 +39,16 @@ export default defineGkdApp({
     {
       key: 3,
       name: '弹窗',
-      desc: '261020，fastQuery=true,clickable=true，添加 周三活动',
+      desc: '261211，fastQuery=true,clickable=true，添加 周三活动',
       rules: [
         {
           resetMatch: 'match',
           action: 'clickCenter',
           matchDelay: 1000,
           fastQuery: true,
-          forcedTime: 4000,
+          forcedTime: 3000,
           anyMatches: [
+            'LinearLayout > RelativeLayout + ImageView[vid="close_btn"][desc="关闭"][clickable=true][visibleToUser=true]', //261211，弹窗，网龄福利
             'ViewGroup > @ImageView[vid="iv_close"][clickable=true][visibleToUser=true] +3 TextView[vid="dialog_btn2"]',
             'LinearLayout > @ImageView[vid="close_btn"][desc="关闭"][clickable=true][visibleToUser=true] - RelativeLayout > ImageView[vid="ad_image"][desc="广告bak"]',
             'ImageView[vid="ad_image"][desc="广告"] <n RelativeLayout + ImageView[vid="close_btn"][desc="关闭"][clickable=true][visibleToUser=true]',
@@ -180,7 +181,7 @@ export default defineGkdApp({
     },
     {
       key: 12,
-      name: '抢话费，9/30结束',
+      name: '抢话费，12/31结束',
       desc: '261211',
       rules: [
         {
@@ -189,11 +190,34 @@ export default defineGkdApp({
           actionCd: 800,
           excludeMatches: [
             'View[childCount=1] > View[childCount=2]  > @TextView[text=""][clickable=true][visibleToUser=true] - View[childCount=1] > TextView[text=""][clickable=true][visibleToUser=true]', //261211，弹窗，很遗憾，没有中奖，知道了，X掉，无ID无文字
+            'View > View[childCount=2] > @TextView[text=""][clickable=true][visibleToUser=true] - View[childCount=3] > Image[text="7b5ccc8b0da64da0bc8b886937e2b969"]', //261211，弹窗，恭喜您获得奖励，X掉
           ],
           activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
           anyMatches: [
-            'View > @View[clickable=true][visibleToUser=true] > Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text="084059fe33a246498a4a157c892a760b20250618"]', //261211，121话费
-            'View > @View[clickable=true][visibleToUser=true] > Image[text="mgrupload.b73a69f81dff4d188a65b8f87bc993e220260806"] + Image[text="407e285ed39c4423a167f7d7a18c507820250618"]',
+            'View > @View[clickable=true][visibleToUser=true][childCount=2] > Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text="084059fe33a246498a4a157c892a760b20250618"]', //261211，121话费
+            'View > @View[clickable=true][visibleToUser=true][childCount=2] > Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text!^="mgrupload"]', //261211，121话费
+
+            //
+            //-------------
+            //话费兑换券 未开始的ID
+            //Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text="084059fe33a246498a4a157c892a760b20250618"]
+            //话费兑换券 抢光了后的ID
+            //Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"]
+            //
+            //-------------
+            //5GB 流量，还有
+            //View > @View[clickable=true][visibleToUser=true][childCount=2] > Image[text="77349e53d5b1420eab7d9194cffd5bc920261116"] + Image[text="407e285ed39c4423a167f7d7a18c507820250618"]
+            //5G 流量，抢到了，去使用
+            //View > @View[id="iuHiWgCRQooT-BCL5Nie0"][clickable=true][visibleToUser=true][childCount=2] > Image[text="77349e53d5b1420eab7d9194cffd5bc920261116"] + Image[text="d0e0b808af524e99bbcb1f4a312ed7bc20250618"]
+            //-------------
+            //话费加赠券，未开始的ID
+            //View > @View[clickable=true][visibleToUser=true][childCount=2] > Image[text="03a9e258e217489aa483b36935cd0aa420261116"] + Image[]
+            //话费加赠券，抢光了后的ID
+            //View > @View[clickable=true][visibleToUser=true][childCount=2] > Image[text="03a9e258e217489aa483b36935cd0aa420261116"] + Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"]
+            //
+            //-------------
+            //原有
+            //'View > @View[clickable=true][visibleToUser=true] > Image[text="mgrupload.b73a69f81dff4d188a65b8f87bc993e220260806"] + Image[text="407e285ed39c4423a167f7d7a18c507820250618"]',
           ],
         },
       ],
@@ -201,13 +225,14 @@ export default defineGkdApp({
     {
       key: 13,
       name: '弹窗，未中奖，知道了或X掉',
-      desc: '260920，添加 刷新重试',
+      desc: '261211，添加 刷新重试',
       rules: [
         {
           resetMatch: 'match',
           forcedTime: 3000,
           activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
           anyMatches: [
+            'View > View[childCount=2] > @TextView[text=""][clickable=true][visibleToUser=true] - View[childCount=3] > Image[text="7b5ccc8b0da64da0bc8b886937e2b969"]', //261211，弹窗，恭喜您获得奖励，X掉
             '[text^="您有" && text$="次刮卡机会"] <<n View + View > TextView[clickable=true][visibleToUser=true] - View > TextView[text=""][clickable=true][visibleToUser=true]',
             'View[id="Yr27cX0-SIYI5zV-8k2S"] > View > View > @TextView[text.length=0][clickable=true][visibleToUser=true] - View > TextView[text.length=0][clickable=true][visibleToUser=true]',
             'WebView > View > Dialog > View > Button[text="我知道了"] + Button[text="关闭弹窗"][clickable=true][visibleToUser=true]',

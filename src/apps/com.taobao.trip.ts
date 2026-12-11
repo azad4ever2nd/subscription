@@ -108,7 +108,21 @@ export default defineGkdApp({
     },
     {
       key: 7,
-      name: '新版本',
+      name: '弹窗，新版本，X掉',
+      desc: '261211，fastQuery=true',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: '.home.HomeActivity',
+          matches:
+            'RelativeLayout > ImageView[vid="fliggy_update_cancel_btn"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 8,
+      name: '新版本2',
       desc: '260406，添加IDS，[vid="fliggy_update_content_layout"] + ',
       rules: [
         {
@@ -120,7 +134,6 @@ export default defineGkdApp({
             'com.taobao.trip.flutter.TripFlutterActivity',
             'com.unionpay.activity.react.UPActivityReactNative',
             'fliggyx.android.unicorn.ActWebviewActivity',
-            'com.taobao.trip.home.HomeActivity',
           ],
         },
       ],
