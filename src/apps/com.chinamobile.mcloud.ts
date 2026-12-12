@@ -410,5 +410,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 22,
+      name: '前往查看',
+      desc: '261212',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.chinamobile.camera.ui.AICameraXActivity',
+          matches:
+            'ViewGroup > LinearLayout > TextView[text="图片正在上传"] + TextView[text="前往查看"][vid="tv_to_upload_manager"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

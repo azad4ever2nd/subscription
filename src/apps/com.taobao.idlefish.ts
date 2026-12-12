@@ -23,16 +23,17 @@ export default defineGkdApp({
     {
       key: 2,
       name: '首页弹窗',
-      desc: '260929，添加 无ID',
+      desc: '261212，添加 无ID',
       rules: [
         {
-          anyMatches: [
-            '[text^="O1CN01mEcanQ1FdcvgegTFb_!!6000000000510-2-tps-96-96"]',
-            'ImageView[vid="fish_layer_js_native_window_background_view"] + RelativeLayout > FrameLayout[childCount=4] > * + View + ImageView + ImageView[clickable=true][visibleToUser=true]',
-          ],
           matchDelay: 1000,
           forcedTime: 3000,
           resetMatch: 'match',
+          anyMatches: [
+            'View > View > TextView[text="立即使用"] + TextView[text=""][clickable=false][visibleToUser=true]', //261212，弹窗，红包，立即使用，X掉
+            '[text^="O1CN01mEcanQ1FdcvgegTFb_!!6000000000510-2-tps-96-96"]',
+            'ImageView[vid="fish_layer_js_native_window_background_view"] + RelativeLayout > FrameLayout[childCount=4] > * + View + ImageView + ImageView[clickable=true][visibleToUser=true]',
+          ],
           activityIds:
             'com.taobao.idlefish.maincontainer.activity.MainActivity',
         },

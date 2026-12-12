@@ -93,5 +93,18 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 7,
+      name: '弹窗，是否确认屏蔽，是',
+      desc: '261212',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: '.MainActivity',
+          matches:
+            'ScrollView > TextView[text^="是否确认屏蔽"] + View + View + @View[clickable=true][visibleToUser=true] > TextView[text="是"] + Button', //261212，弹窗，是否确认屏蔽，是
+        },
+      ],
+    },
   ],
 });

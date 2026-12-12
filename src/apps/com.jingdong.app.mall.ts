@@ -26,10 +26,11 @@ export default defineGkdApp({
     {
       key: 2,
       name: '黑五预约',
-      desc: '261204，添加 弹窗，惊喜红包，',
+      desc: '261212，添加 弹窗，惊喜红包，',
       rules: [
         {
           anyMatches: [
+            'View > @Image[clickable=true][visibleToUser=true] - View > TextView[text="提醒我抢购"]', //261212，弹窗，提醒我抢购，X掉
             'View > View > @TextView[text=""][clickable=true][visibleToUser=true] - View > TextView[text$=" 到期"] - View > View > TextView[text="无门槛"]', //261204，弹窗，惊喜红包， X掉
             'Image -2 * > [text="提醒我抢购)"]',
           ],

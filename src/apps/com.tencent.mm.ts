@@ -7,21 +7,25 @@ export default defineGkdApp({
     {
       key: 1,
       name: '立即打开',
-      desc: '261211，增加光大，交行，华夏，邮储，交行，小程序跳转，民生，工行，翼支付，浦发，建云闪付，行，农行,原规则[id="app"] >2 [text="立即打开"]',
+      desc: '261212，增加光大，交行，华夏，邮储，交行，小程序跳转，民生，工行，翼支付，浦发，建云闪付，行，农行,原规则[id="app"] >2 [text="立即打开"]',
       rules: [
         {
           resetMatch: 'match',
           actionCd: 800,
           forcedTime: 3000,
           activityIds: 'com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI',
+          excludeMatches: [
+            'View > View[childCount=2] > @TextView[text=""][clickable=true][visibleToUser=true] - View[childCount=1] > TextView[text=""][clickable=true][visibleToUser=true]', //261212，弹窗，网络开小差了，等会再试吧，刷新重试，X掉，无ID无文字，
+          ],
           anyMatches: [
             'TextView[text^="即将跳转到第三方网站"] <<n LinearLayout + LinearLayout > LinearLayout > Button[text="取消"][vid="mm_alert_cancel_btn"] + ImageView + Button[text="确认跳转" || text="允许"][vid="mm_alert_ok_btn"][clickable=true][visibleToUser=true]', //261104，即将跳转
             'TextView[text^="即将打开"] <<n LinearLayout + LinearLayout > LinearLayout > Button[text="取消"][vid="mm_alert_cancel_btn"] + ImageView + Button[text="允许"][vid="mm_alert_ok_btn"][clickable=true][visibleToUser=true]', //261105，即使打开
             'TextView[text^="即将离开微信"] <<n LinearLayout + LinearLayout > LinearLayout > Button[text="取消"][vid="mm_alert_cancel_btn"] + ImageView + Button[text="允许"][vid="mm_alert_ok_btn"][clickable=true][visibleToUser=true]', //261105，离开微信
             'View > TextView[text^="即将打开"] + View > View[desc="取消"] + @View[desc="打开"][clickable=true][visibleToUser=true] > TextView[text="打开"]', //261106，弹窗，即将打开 “美团外卖丨外卖美食奶茶咖啡水果”小程序
             '@LinearLayout[clickable=false][visibleToUser=true] > TextView[text="前往图中包含的小程序"] + FrameLayout > LinearLayout[childCount=3] > ImageView + TextView[text="工行服务"]', //261125，弹窗，工行服务
-            'View > @View[clickable=true][visibleToUser=true][childCount=2] > Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text="084059fe33a246498a4a157c892a760b20250618"]', //261211，移动小程序，抢话费兑换券
-            'View > @View[clickable=true][visibleToUser=true][childCount=2] > Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text!^="mgrupload"]', //261211，移动小程序，抢话费兑换券
+            'View > @View[clickable=true][visibleToUser=true][childCount=2] > Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text="407e285ed39c4423a167f7d7a18c507820250618"]', //261212，移动小程序，抢话费兑换券
+            'View > @View[clickable=true][visibleToUser=true][childCount=2] > Image[text="03a9e258e217489aa483b36935cd0aa420261116"] + Image[text="407e285ed39c4423a167f7d7a18c507820250618"]', //261212，移动小程序，抢话费加赠券
+            //'View > @View[clickable=true][visibleToUser=true][childCount=2] > Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text!^="mgrupload"]', //261211，移动小程序，抢话费兑换券
             '[id="js_link_dialog_body"][text*="打开"] + * > [id="js_link_dialog_ok"][text="允许"]',
             '[id="launch-btn" || id="wx-launch-btn"] >n [id="btn_mywechat" || id="wechat-btn" ][text="立即打开"]',
             '[id="wxOpenLunchApp"] [text^="立即打开"] + [id="launch-btn"]',
@@ -41,7 +45,7 @@ export default defineGkdApp({
     {
       key: 2,
       name: '糖的报单',
-      desc: '261203，添加 工行服务，光大财富月历红包，华夏已领取已核销，排除中信活动规则，中信活动，中信抽奖，华夏红包领取，继续访问，知道了，是否继续上传',
+      desc: '261212，添加 工行服务，光大财富月历红包，华夏已领取已核销，排除中信活动规则，中信活动，中信抽奖，华夏红包领取，继续访问，知道了，是否继续上传',
       rules: [
         {
           resetMatch: 'match',
@@ -54,6 +58,7 @@ export default defineGkdApp({
             'View[text="我的足迹"] + View > TextView[text.length=0][clickable=true][visibleToUser=true] - View >n TextView[text="“小信之家”活动规则"]',
           ],
           anyMatches: [
+            'View > View[childCount=2] > @TextView[text=""][clickable=true][visibleToUser=true] - View[childCount=1] > TextView[text=""][clickable=true][visibleToUser=true]', //261212，弹窗，网络开小差了，等会再试吧，刷新重试，X掉，无ID无文字，
             'TextView[text$="申请"] <<n LinearLayout + TextView[text="你的昵称、头像"] + LinearLayout + LinearLayout > Button[text="取消"] + View + Button[text="允许"][clickable=true][visibleToUser=true]', //261203，弹窗，申请昵称和头像，允许
             'View > TextView[text="小提示"] + View + View > @View[desc="确定"][clickable=true][visibleToUser=true] > TextView[text="确定"]',
             'View > View > @View[desc="我已阅读并关闭窗口"][clickable=true][visibleToUser=true] > TextView[text="我已阅读并关闭窗口"]',
@@ -766,11 +771,15 @@ export default defineGkdApp({
     {
       key: 38,
       name: '广发小程序周五半价',
-      desc: '260503，增加跨年，布局有变',
+      desc: '261212，增加专享，跨年，布局有变，排除 收银台',
       rules: [
         {
           resetMatch: 'match',
-          actionCd: 100,
+          actionCd: 300,
+          excludeMatches: [
+            'View > View > TextView + TextView[text="收银台"][visibleToUser=true]', //261212，排除 付款界面
+            'View > TextView[text="已超限额"]', //261212，排除 已超限额
+          ],
           activityIds: [
             'com.tencent.mm.plugin.appbrand.ui.AppBrandUI0',
             'com.tencent.mm.plugin.appbrand.ui.AppBrandUI1',
@@ -784,8 +793,10 @@ export default defineGkdApp({
             'com.tencent.mm.plugin.appbrand.ui.AppBrandUI04',
             'com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI',
           ],
-          matches:
+          anyMatches: [
+            'TextView[text^="（跨年大促）"  || text*="专享" || text^="周五5折"] <<n View + View > TextView[text="立即抢购" || text="抢购"]', //261212，抢购
             '[text^="周五5折" || text^="（跨年大促）"] <<n * + * > [text="立即抢购" || text="抢购"]',
+          ],
         },
       ],
     },
@@ -887,7 +898,7 @@ export default defineGkdApp({
     {
       key: 42,
       name: '弹窗，工行相关，X掉2，',
-      desc: '261210，添加 活动未开始，我知道了，红色打卡，宁波，朴朴，动卡空间，内蒙工行，贵阳工行，工行余姚，湘约工行，贵州工行，已参加过',
+      desc: '261212，添加 活动未开始，我知道了，红色打卡，宁波，朴朴，动卡空间，内蒙工行，贵阳工行，工行余姚，湘约工行，贵州工行，已参加过',
       rules: [
         {
           resetMatch: 'match',
@@ -913,8 +924,10 @@ export default defineGkdApp({
             'View > View > @TextView[text=""][clickable=true][visibleToUser=true] - View > TextView[text="前往甬城福利社"]', //261121，工行弹窗，宁波，还未到抽奖时间，X掉
             //'View > View > @TextView[text=""][clickable=true][visibleToUser=true] -2 View > View > TextView[text="很遗憾，您的抽奖次数已用完"]',//261121，工行弹窗，宁波，很遗憾，您的抽奖次数已用完，X掉
             'View > View > TextView[text="活动9:00开始"] + TextView[text="确定"][clickable=true][visibleToUser=true]',
-            'View > View > TextView[text^="活动未开始"] +2 @TextView[clickable=true][visibleToUser=true] -  View >n Image[text="60e3f3550c78485a6857ba23"][clickable=true][visibleToUser=true]', //贵州工享有礼
+            'View > View > TextView[text^="谢谢参与～"] +2 @TextView[clickable=true][visibleToUser=true] - View > View > Image[text="60e3f3550c78485a6857ba23"]', //261212，弹窗，谢谢参与，X掉，贵州马上有确幸
+            'View > View > TextView[text^="活动未开始"] +2 @TextView[clickable=true][visibleToUser=true] - View >n Image[text="60e3f3550c78485a6857ba23"][clickable=true][visibleToUser=true]', //贵州工享有礼
             'View > View > TextView[text^="活动未开始"] + View > View > Image[text="60e3f3550c78485a6857ba23"][clickable=true][visibleToUser=true]', //261112，弹窗，贵阳工行马上有确幸，活动未开始
+            'View > View > TextView[text="温馨提示"] + TextView[text="谢谢参与"] + TextView[text="确定"][clickable=true][visibleToUser=true]', //261212，弹窗，谢谢参与，确定
             'View > View > TextView[text^="谢谢参与"] +2 @TextView[text=""][clickable=true][visibleToUser=true] - View > View > Image[text="60e3f3550c78485a6857ba23"]', //261210，弹窗，谢谢参与，X掉
             'TextView[clickable=true][visibleToUser=true] - @TextView[clickable=true][visibleToUser=true] - View >n TextView[text="每天上午9:00开始"]',
             'View > View > TextView[text^="活动将于" && text$="开始"] + TextView[text="确定"][clickable=true][visibleToUser=true]',

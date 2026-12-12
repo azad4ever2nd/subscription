@@ -63,13 +63,16 @@ export default defineGkdApp({
     },
     {
       key: 5,
-      name: '弹窗',
-      desc: '260523',
+      name: '弹窗，广告，X掉',
+      desc: '261212',
       rules: [
         {
           resetMatch: 'match',
-          activityIds: 'com.xiaomi.market.ui.FloatWebActivity',
-          matches: '[text="图片"] < * + Button[text="关闭"]',
+          matchDelay: 1000,
+          forcedTime: 3000,
+          activityIds: '.ui.FloatWebActivity',
+          matches:
+            'View > View > @Button[text="关闭"][clickable=true][visibleToUser=true] - View > Image[text="图片"]', //261212，弹窗，广告，X掉
         },
       ],
     },

@@ -450,7 +450,7 @@ export default defineGkdApp({
     {
       key: 20,
       name: '弹窗，各种弹窗，X掉1',
-      desc: '261207，fastQuery=false，clickable=false，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
+      desc: '261212，fastQuery=false，clickable=false，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
       rules: [
         {
           resetMatch: 'match',
@@ -459,6 +459,7 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           anyMatches: [
+            'View > Image[clickable=false][visibleToUser=true] > TextView[text="继续领好运"][clickable=false][visibleToUser=true]', //261212，继续领好运
             'View > View > TextView[text="签到成功！"] +n TextView[text="去领取"] + TextView[text=""][clickable=false][visibleToUser=true]', //261207，弹窗，签到成功，X掉
             'WebView > View > View > TextView[text^="抽奖机会1"] + TextView[clickable=false][visibleToUser=true]',
             'View > View > TextView[text="余额宝体验金"] + TextView[text="开心收下"][clickable=false][visibleToUser=true]', //261118,弹窗，余额宝体验金，开心收下
@@ -498,7 +499,7 @@ export default defineGkdApp({
     {
       key: 21,
       name: '弹窗，各种弹窗，X掉2',
-      desc: '261211，fastQuery=false，clickable=true，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
+      desc: '261212，fastQuery=false，clickable=true，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
       rules: [
         {
           resetMatch: 'match',
@@ -535,6 +536,7 @@ export default defineGkdApp({
             'WebView[text="网商银行"] > View > View > View > @Image[text=""][clickable=true][visibleToUser=true] + View > TextView[text=""][clickable=true][visibleToUser=true]', //261121，弹窗，福利金领取改版啦，X掉
             'View > View > @Image[text=""][clickable=true][visibleToUser=true] + Button[text="开通享收益升级"][clickable=true][visibleToUser=true]', //261121，弹窗，闲钱收益升级机会，X掉
             'View > View > @TextView[clickable=true][visibleToUser=true] + View + View > View > TextView[text="已发放至「我的奖励」"] + TextView', //261129，弹窗，攒钱节福利，X掉
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] - View >n TextView[text="立即完成"]', //261212，弹窗，恭喜获得，立即完成，X掉
           ],
         },
       ],

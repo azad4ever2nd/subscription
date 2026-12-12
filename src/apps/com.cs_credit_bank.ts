@@ -64,15 +64,20 @@ export default defineGkdApp({
     {
       key: 5,
       name: '周五5折',
-      desc: '261007，增加跨年，布局有变，([text="5折"] +n * > [text="立即购买"]',
+      desc: '261212，增加专享，跨年，布局有变，排除 收银台',
       rules: [
         {
-          actionMaximum: 8,
-          actionCd: 0,
+          //actionMaximum: 8,
+          actionCd: 10,
           resetMatch: 'match',
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
-          excludeMatches: 'View > View[text="确认订单"]',
+          excludeMatches: [
+            'View > View[text="确认订单"]',
+            'View > View > TextView + TextView[text="收银台"][visibleToUser=true]', //261212，排除 付款界面
+            'View > TextView[text="已超限额"]', //261212，排除 已超限额
+          ],
           anyMatches: [
+            'TextView[text^="（跨年大促）"  || text*="专享" || text^="周五5折"] <<n View + View > TextView[text="立即抢购" || text="抢购"]', //261212，抢购
             '[text="5折"] +n @* > [text="立即购买" || text="立即抢购"]',
             '[text="5折"] +n [text="立即购买" || text="立即抢购"]',
           ],
