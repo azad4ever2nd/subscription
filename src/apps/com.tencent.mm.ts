@@ -2176,5 +2176,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 88,
+      name: '弹窗，跳转 工行服务 小程序 ',
+      desc: '261213',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: '.plugin.subapp.ui.gallery.GestureGalleryUI',
+          matches:
+            'TextView[text="保存图片"] <n LinearLayout < RecyclerView +n LinearLayout @LinearLayout[clickable=true][visibleToUser=true] TextView[text="工行服务"] + TextView[text="小程序码"]',
+        },
+      ],
+    },
   ],
 });

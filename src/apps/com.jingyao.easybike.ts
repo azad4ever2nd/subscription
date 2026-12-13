@@ -6,40 +6,6 @@ export default defineGkdApp({
   groups: [
     {
       key: 1,
-      name: '请打开定位服务',
-      desc: '260616',
-      rules: [
-        {
-          activityIds:
-            'com.hellobike.flutter.platform.android.flutterboost.FlutterHostFragmentActivity',
-          anyMatches:
-            'View > View[desc^="请打开定位服务"] +2 View[desc="取消"][clickable=true]',
-          resetMatch: 'match',
-          actionCd: 0,
-        },
-      ],
-    },
-    {
-      key: 2,
-      name: '确认开锁',
-      desc: '261011',
-      rules: [
-        {
-          resetMatch: 'match',
-          matchDelay: 1000,
-          forcedTime: 3000,
-          action: 'clickCenter',
-          activityIds:
-            'com.hellobike.flutter.platform.android.flutterboost.FlutterHostFragmentActivity',
-          anyMatches: [
-            'View > View > ImageView[desc="确认开锁"][clickable=true][visibleToUser=true]',
-            '[desc="骑行卡" || desc="主题卡"] <n * +n [desc="确认开锁"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 3,
       name: '骑车抽免单弹窗，',
       desc: '261001，添加  管制公告',
       rules: [
@@ -59,7 +25,62 @@ export default defineGkdApp({
       ],
     },
     {
+      key: 2,
+      name: '弹窗，请授权以下权限，稍后再说1',
+      desc: '260913',
+      rules: [
+        {
+          resetMatch: 'match',
+          fastQuery: true,
+          forcedTime: 3000,
+          activityIds: [
+            'com.hellobike.flutter.platform.android.flutterboost.FlutterHostFragmentActivity',
+            //'com.hellobike.atlas.business.portal.PortalActivity',//移至 规则  首页领取奖励
+          ],
+          anyMatches: [
+            'TextView[text^="位置权限已关闭"] <<n FrameLayout + ScrollView > LinearLayout > @Button[text="稍后再说"][id="android:id/button2"][clickable=true][visibleToUser=true] + Button[text="去授权"][id="android:id/button1"][clickable=true][visibleToUser=true]',
+            '[vid="alertTitle"][text*="权限"] <<n * +n * [id="android:id/button2"][text="稍后再说"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 3,
+      name: '请打开定位服务',
+      desc: '260616',
+      rules: [
+        {
+          activityIds:
+            'com.hellobike.flutter.platform.android.flutterboost.FlutterHostFragmentActivity',
+          anyMatches:
+            'View > View[desc^="请打开定位服务"] +2 View[desc="取消"][clickable=true]',
+          resetMatch: 'match',
+          actionCd: 0,
+        },
+      ],
+    },
+    {
       key: 4,
+      name: '确认开锁',
+      desc: '261011',
+      rules: [
+        {
+          resetMatch: 'match',
+          matchDelay: 1000,
+          forcedTime: 3000,
+          action: 'clickCenter',
+          activityIds:
+            'com.hellobike.flutter.platform.android.flutterboost.FlutterHostFragmentActivity',
+          anyMatches: [
+            'View > View > ImageView[desc="确认开锁"][clickable=true][visibleToUser=true]',
+            '[desc="骑行卡" || desc="主题卡"] <n * +n [desc="确认开锁"]',
+          ],
+        },
+      ],
+    },
+
+    {
+      key: 5,
       name: '弹窗，我知道了',
       desc: '261210',
       rules: [
@@ -78,36 +99,19 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 5,
-      name: '弹窗，请授权以下权限，稍后再说1',
-      desc: '260913',
-      rules: [
-        {
-          resetMatch: 'match',
-          fastQuery: true,
-          forcedTime: 3000,
-          activityIds: [
-            'com.hellobike.flutter.platform.android.flutterboost.FlutterHostFragmentActivity',
-            'com.hellobike.atlas.business.portal.PortalActivity',
-          ],
-          anyMatches: [
-            'TextView[text^="位置权限已关闭"] <<n FrameLayout + ScrollView > LinearLayout > @Button[text="稍后再说"][id="android:id/button2"][clickable=true][visibleToUser=true] + Button[text="去授权"][id="android:id/button1"][clickable=true][visibleToUser=true]',
-            '[vid="alertTitle"][text*="权限"] <<n * +n * [id="android:id/button2"][text="稍后再说"]',
-          ],
-        },
-      ],
-    },
-    {
       key: 6,
-      name: '首页领取奖励',
-      desc: '251205，',
+      name: '弹窗，位置权限已关闭，稍后再说',
+      desc: '261213，添加 首页领取奖励 ',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
           activityIds: 'com.hellobike.atlas.business.portal.PortalActivity',
-          anyMatches:
+          anyMatches: [
+            'TextView[text^="位置权限已关闭"] <<n FrameLayout + ScrollView > LinearLayout > @Button[text="稍后再说"][id="android:id/button2"][clickable=true][visibleToUser=true] + Button[text="去授权"][id="android:id/button1"][clickable=true][visibleToUser=true]',
+            '[vid="alertTitle"][text*="权限"] <<n * +n * [id="android:id/button2"][text="稍后再说"]',
             '[text="单车"] - [text^="+"] - ImageView <<n * +n * >2 [text="领取"]',
+          ],
         },
       ],
     },
@@ -206,7 +210,7 @@ export default defineGkdApp({
     {
       key: 12,
       name: '弹窗，签到1',
-      desc: '261012',
+      desc: '261213',
       rules: [
         {
           resetMatch: 'match',
@@ -215,6 +219,7 @@ export default defineGkdApp({
           actionCd: 2500,
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
           anyMatches: [
+            'View > Image + View > TextView[text="签到"]', //261213，弹窗，签到，新布局
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="签到"][clickable=true][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="签到"][clickable=false][visibleToUser=true]',
           ],
@@ -224,7 +229,7 @@ export default defineGkdApp({
     {
       key: 13,
       name: '弹窗，签到1-matchroot',
-      desc: 'D，261012，测试matchRoot',
+      desc: 'D，261213，测试matchRoot',
       rules: [
         {
           resetMatch: 'match',
@@ -234,6 +239,7 @@ export default defineGkdApp({
           actionCd: 2500,
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
           anyMatches: [
+            'View > Image + View > TextView[text="签到"]', //261213，弹窗，签到，新布局
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="签到"][clickable=true][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="签到"][clickable=false][visibleToUser=true]',
           ],
@@ -242,6 +248,23 @@ export default defineGkdApp({
     },
     {
       key: 14,
+      name: '签到奖励弹窗',
+      desc: '260920,fastQuery=true,clickable=true',
+      rules: [
+        {
+          resetMatch: 'match',
+          fastQuery: true,
+          action: 'clickCenter',
+          activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
+          anyMatches: [
+            'RelativeLayout > RelativeLayout[vid="rlDialogContent"] + ImageView[vid="ivClose"][clickable=true][visibleToUser=true]',
+            '[vid="ivTopBg"] +n [vid="ivClose"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 15,
       name: '弹窗，明日再来1，X掉',
       desc: '261101，排除知道了在上层的情况',
       rules: [
@@ -262,9 +285,9 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 15,
+      key: 16,
       name: '奖励金页面，上方，今日签到1',
-      desc: '261012，排除 签到，明日再来',
+      desc: '261213，排除 签到，明日再来',
       rules: [
         {
           resetMatch: 'match',
@@ -273,6 +296,8 @@ export default defineGkdApp({
           forcedTime: 3000,
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
           excludeMatches: [
+            'View > Image + View > TextView[text="签到"]', //261213，弹窗，签到，新布局
+            'View > TextView[text="任意完成以下订单，回来领奖励金"] +n TextView[text="知道了"][clickable=true][visibleToUser=true]', //261213，弹窗，知道了，新布局
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="签到"][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View >n View > @TextView[visibleToUser=true][text.length=0] +n TextView[text="明日再来"][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="知道了"][visibleToUser=true]',
@@ -285,9 +310,9 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 16,
+      key: 17,
       name: '弹窗，知道了1',
-      desc: '261005，排除 签到 和 明日再来，clik无反应就clickCenter',
+      desc: '261213，排除 签到 和 明日再来，clik无反应就clickCenter',
       rules: [
         {
           resetMatch: 'match',
@@ -295,30 +320,15 @@ export default defineGkdApp({
           forcedTime: 3000,
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
           excludeMatches: [
+            'View > Image + View > TextView[text="签到"]', //261213，弹窗，签到，新布局
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="签到"][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View >n View > @TextView[visibleToUser=true][text.length=0] +n TextView[text="明日再来"][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View > View > TextView[text="签到"][index=parent.childCount.minus(1)][clickable=false][visibleToUser=true]',
           ],
           anyMatches: [
+            'View > TextView[text="任意完成以下订单，回来领奖励金"] +n TextView[text="知道了"][clickable=true][visibleToUser=true]', //261213，弹窗，知道了，新布局
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="知道了"][clickable=true][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="知道了"][clickable=false][visibleToUser=true]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 17,
-      name: '签到奖励弹窗',
-      desc: '260920,fastQuery=true,clickable=true',
-      rules: [
-        {
-          resetMatch: 'match',
-          fastQuery: true,
-          action: 'clickCenter',
-          activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
-          anyMatches: [
-            'RelativeLayout > RelativeLayout[vid="rlDialogContent"] + ImageView[vid="ivClose"][clickable=true][visibleToUser=true]',
-            '[vid="ivTopBg"] +n [vid="ivClose"]',
           ],
         },
       ],
@@ -388,6 +398,23 @@ export default defineGkdApp({
     },
     {
       key: 22,
+      name: '弹窗，付款，SSL authentication failed',
+      desc: '260308',
+      rules: [
+        {
+          resetMatch: 'match',
+          fastQuery: true,
+          activityIds:
+            'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
+          anyMatches: [
+            'TextView[text="SSL authentication failed, continue to access?"] <<n FrameLayout + ScrollView > LinearLayout > Button[text="CANCEL"][clickable=true][visibleToUser=true] + Button[text="CONTINUE"][clickable=true][visibleToUser=true]', //261213，弹窗，SSL authentication failed, continue to access? CONTINUE
+            '[vid="pay_inner_title"][text="付款金额"] + [vid="pay_close_iv"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 23,
       name: '请打开系统定位开关后用车,X掉',
       desc: '260928，测试日志反馈中经常达到上限',
       rules: [
@@ -401,7 +428,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 23,
+      key: 24,
       name: '领行完领奖励金2',
       desc: '261207，，clickable=true',
       rules: [
@@ -422,9 +449,9 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 24,
+      key: 25,
       name: '弹窗，签到2',
-      desc: '261025，测试降低actionCd',
+      desc: '261213，测试降低actionCd',
       rules: [
         {
           resetMatch: 'match',
@@ -434,6 +461,7 @@ export default defineGkdApp({
           activityIds:
             'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
           anyMatches: [
+            'View > Image + View > TextView[text="签到"]', //261213，弹窗，签到，新布局
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="签到"][clickable=true][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="签到"][clickable=false][visibleToUser=true]',
           ],
@@ -441,7 +469,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 25,
+      key: 26,
       name: '弹窗，明日再来2，X掉',
       desc: '261101，排除知道了在上层的情况',
       rules: [
@@ -463,10 +491,11 @@ export default defineGkdApp({
         },
       ],
     },
+
     {
-      key: 26,
+      key: 27,
       name: '奖励金页面，上方，今日签到2',
-      desc: '261012，与13相比，activityId不同',
+      desc: '261213，与13相比，activityId不同',
       rules: [
         {
           actionCd: 6000,
@@ -476,6 +505,8 @@ export default defineGkdApp({
           activityIds:
             'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
           excludeMatches: [
+            'View > TextView[text="任意完成以下订单，回来领奖励金"] +n TextView[text="知道了"][clickable=true][visibleToUser=true]', //261213，弹窗，知道了，新布局
+            'View > Image + View > TextView[text="签到"]', //261213，弹窗，签到，新布局
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="签到"][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View >n View > @TextView[visibleToUser=true][text.length=0] +n TextView[text="明日再来"][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="知道了"][visibleToUser=true]',
@@ -488,9 +519,9 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 27,
+      key: 28,
       name: '弹窗，知道了2',
-      desc: '261025，添加文明出行，排除 签到 和 明日再来，fastQuery=false,clickable=true，',
+      desc: '261213，添加文明出行，排除 签到 和 明日再来，fastQuery=false,clickable=true，',
       rules: [
         {
           action: 'clickCenter',
@@ -498,10 +529,12 @@ export default defineGkdApp({
           activityIds:
             'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
           excludeMatches: [
+            'View > Image + View > TextView[text="签到"]', //261213，弹窗，签到，新布局
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="签到"][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View >n View > @TextView[visibleToUser=true][text.length=0] +n TextView[text="明日再来"][visibleToUser=true]',
           ],
           anyMatches: [
+            'View > TextView[text="任意完成以下订单，回来领奖励金"] +n TextView[text="知道了"][clickable=true][visibleToUser=true]', //261213，弹窗，知道了，新布局
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="知道了"][clickable=true][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="知道了"][clickable=false][visibleToUser=true]',
             'View > View > TextView[text="我知道了"][clickable=true][visibleToUser=true]',
@@ -511,7 +544,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 28,
+      key: 29,
       name: '骑行完弹窗',
       desc: '260309,添加有无故障弹窗',
       rules: [
@@ -526,23 +559,6 @@ export default defineGkdApp({
         },
       ],
     },
-
-    {
-      key: 29,
-      name: '侍款弹窗',
-      desc: '260308',
-      rules: [
-        {
-          resetMatch: 'match',
-          fastQuery: true,
-          activityIds:
-            'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
-          anyMatches:
-            '[vid="pay_inner_title"][text="付款金额"] + [vid="pay_close_iv"]',
-        },
-      ],
-    },
-
     {
       key: 30,
       name: '骑行任务弹窗，关闭',
