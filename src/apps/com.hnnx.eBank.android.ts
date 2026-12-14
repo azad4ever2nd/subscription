@@ -21,7 +21,21 @@ export default defineGkdApp({
     },
     {
       key: 2,
-      name: '弹窗，去取成功，完成',
+      name: '弹窗，居民医保缴费，今日不再提示，X掉',
+      desc: '261113',
+      rules: [
+        {
+          resetMatch: 'match',
+          fastQuery: true,
+          activityIds: 'com.cqrcb.mainbundle.page.MainActivity',
+          matches:
+            'LinearLayoutCompat > @ImageView[vid="img_close"][clickable=true][visibleToUser=true] - LinearLayoutCompat > TextView[text="今日不再提示"]',
+        },
+      ],
+    },
+    {
+      key: 3,
+      name: '弹窗，支取成功，完成',
       desc: '261105',
       rules: [
         {
@@ -32,7 +46,20 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 3,
+      key: 4,
+      name: '完成',
+      desc: '261214',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
+          matches:
+            'WebView > Button[text="完成 "][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 5,
       name: '弹窗，签到成功，',
       desc: '261105',
       rules: [
@@ -46,16 +73,16 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 4,
-      name: '弹窗，居民医保缴费，今日不再提示，X掉',
-      desc: '261113',
+      key: 6,
+      name: '弹窗，输入6位验证码后，确认',
+      desc: '261214',
       rules: [
         {
-          resetMatch: 'match',
           fastQuery: true,
-          activityIds: 'com.cqrcb.mainbundle.page.MainActivity',
+          resetMatch: 'match',
+          activityIds: 'com.cqrcb.framework.app.ui.SmsAuthenticationActivity',
           matches:
-            'LinearLayoutCompat > @ImageView[vid="img_close"][clickable=true][visibleToUser=true] - LinearLayoutCompat > TextView[text="今日不再提示"]',
+            'EditText[vid="cet_pwd"][text.length=6][text!="请输入验证码"] <n LinearLayout +n LinearLayout > TextView[text="确认"][vid="comfirm"]',
         },
       ],
     },

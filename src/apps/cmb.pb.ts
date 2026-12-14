@@ -152,7 +152,7 @@ export default defineGkdApp({
     {
       key: 8,
       name: '抽奖领任务页面，加自选 任务，有数量限制的任务',
-      desc: '261208，clickable=true，clickNode',
+      desc: '261214，clickable=true，clickNode',
       rules: [
         {
           action: 'clickNode', //261104，局部无障碍
@@ -164,10 +164,13 @@ export default defineGkdApp({
             'TextView[text="1／1"]',
             'TextView[text="完成1／1"]',
             'TextView[text="生活缴费"][vid="tvMainTitle"]',
+            'TextView[text="2／2"]', //261214，限2个
           ],
           anyMatches: [
             'TextView[text="0／1"] <n View + View > Button[text="加自选"][clickable=true][visibleToUser=true]',
             'TextView[text="0／1"] <n View +n Button[text="加自选"][clickable=true][visibleToUser=true]',
+            'TextView[text="0／2"] <n View +n Button[text="加自选"][clickable=true][visibleToUser=true]', //261214，限2个
+            'TextView[text="1／2"] <n View +n Button[text="加自选"][clickable=true][visibleToUser=true]', //261214，限2个
             'TextView[text="0／1"] <n View +n Button[text="去关注"][clickable=true][visibleToUser=true]', //261208，抽奖任务，去关注
             'TextView[text="完成0／1"] +n View > Button[text="加自选"][clickable=true][visibleToUser=true]', //来自规则9，
           ],
@@ -235,7 +238,7 @@ export default defineGkdApp({
     {
       key: 11,
       name: '抽奖领任务页面，加自选 任务，无数量限制',
-      desc: '261127，clickable=true，action=clickCenter',
+      desc: '261214，clickable=true，action=clickCenter',
       rules: [
         {
           forcedTime: 3000,
@@ -249,6 +252,9 @@ export default defineGkdApp({
             'TextView[text="生活缴费"][vid="tvMainTitle"]',
             'TextView[text="0／1"]',
             'TextView[text="完成0／1"]',
+            'TextView[text="0／2"]', //261214，限2个
+            'TextView[text="1／2"]', //261214，限2个
+            'TextView[text="2／2"]', //261214，限2个
           ],
           anyMatches: [
             'WebView > View > View > View > View > Button[text="加自选"][clickable=true][visibleToUser=true]',
@@ -281,6 +287,9 @@ export default defineGkdApp({
             'TextView[text="生活缴费"][vid="tvMainTitle"]',
             'TextView[text="0／1"]',
             'TextView[text="完成0／1"]',
+            'TextView[text="0／2"]', //261214，限2个
+            'TextView[text="1／2"]', //261214，限2个
+            'TextView[text="2／2"]', //261214，限2个
           ],
           anyMatches: [
             'WebView > View > View > View > Button[text="加自选"][clickable=true][visibleToUser=true]',
@@ -294,7 +303,7 @@ export default defineGkdApp({
     {
       key: 13,
       name: '禁用，抽奖领任务页面，加自选 任务（任务有次数），规则6，action=clickCenter',
-      desc: '261016，clickable=true，整合到11',
+      desc: '261214，clickable=true，整合到11',
       rules: [
         {
           action: 'clickCenter',
@@ -308,6 +317,9 @@ export default defineGkdApp({
             'TextView[text="生活缴费"][vid="tvMainTitle"]',
             'TextView[text="0／1"]',
             'TextView[text="完成0／1"]',
+            'TextView[text="0／2"]', //261214，限2个
+            'TextView[text="1／2"]', //261214，限2个
+            'TextView[text="2／2"]', //261214，限2个
           ],
           anyMatches: [
             'WebView > View > View > View > Button[text="去添加"][clickable=true][visibleToUser=true]',
@@ -357,6 +369,7 @@ export default defineGkdApp({
             'TextView[text="1／1"]',
             '[text="完成1／1"]',
             'TextView[text="生活缴费"][vid="tvMainTitle"]',
+            'TextView[text="2／2"]', //261214，限2个
           ],
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',

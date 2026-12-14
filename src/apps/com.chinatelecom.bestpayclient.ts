@@ -13,17 +13,18 @@ export default defineGkdApp({
           resetMatch: 'match',
           fastQuery: true,
           matchDelay: 1000, //减少到1000，原3000
-          forcedTime: 6000,
+          forcedTime: 4000,
           action: 'clickCenter',
           activityIds: 'com.chinatelecom.bestpayclient.ui.MainActivity',
           anyMatches: [
-            'ViewGroup > TextView[text="开启消息通知"][vid="msg_notification_open_title"] + TextView + @TextView[vid="msg_notification_skip_btn"][text="跳过"][visibleToUser=true] + TextView[text="立即开启"][vid="msg_notification_open_btn"][clickable=true]]', //261129，弹窗，开启消息通知，跳过
+            'ViewGroup > TextView[text="开启消息通知"][vid="msg_notification_open_title"] + TextView[vid="msg_notification_open_content"] + @TextView[text="跳过"][vid="msg_notification_skip_btn"][clickable=true][visibleToUser=true] + TextView[text="立即开启"][vid="msg_notification_open_btn"]', //261214，弹窗，开启消息通知，跳过
+            //'ViewGroup > TextView[text="开启消息通知"][vid="msg_notification_open_title"] + TextView + @TextView[vid="msg_notification_skip_btn"][text="跳过"][visibleToUser=true] + TextView[text="立即开启"][vid="msg_notification_open_btn"][clickable=true]', //261129，弹窗，开启消息通知，跳过
             'LinearLayout > RelativeLayout + ImageView[vid="iv_dialog_close_one"][clickable=true][visibleToUser=true]',
             'ImageView[vid="iv_dialog_bg_one"] < RelativeLayout + ImageView[vid="iv_dialog_close_one"][clickable=true][visibleToUser=true]',
-            '[vid="iv_dialog_bg"] +n [vid="iv_dialog_close"][visibleToUser=true]',
             //'[vid="msg_notification_open_title"] +n [vid="msg_notification_skip_btn"][text="跳过"][visibleToUser=true]',
             'RelativeLayout > LinearLayout > ImageView[vid="iv_sky_close"][clickable=true][visibleToUser=true]',
             'RelativeLayout + ImageView[vid="iv_dialog_close_one"][clickable=true][visibleToUser=true]',
+            '[vid="iv_dialog_bg"] +n [vid="iv_dialog_close"][visibleToUser=true]',
           ],
         },
       ],
@@ -58,19 +59,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 4,
-      name: '开启通知',
-      desc: '260131',
-      rules: [
-        {
-          matchDelay: 500,
-          matches: ['@* + [text*="开启系统通知"] + [text="立即开启"]'],
-          resetMatch: 'match',
-          activityIds: ['com.mpaas.mriver.integration.MriverActivityBase$Main'],
-        },
-      ],
-    },
-    {
       key: 5,
       name: '弹窗2',
       desc: '260406',
@@ -99,6 +87,21 @@ export default defineGkdApp({
         },
       ],
     },
+
+    {
+      key: 4,
+      name: '开启通知',
+      desc: '260131',
+      rules: [
+        {
+          matchDelay: 500,
+          matches: ['@* + [text*="开启系统通知"] + [text="立即开启"]'],
+          resetMatch: 'match',
+          activityIds: ['com.mpaas.mriver.integration.MriverActivityBase$Main'],
+        },
+      ],
+    },
+
     {
       key: 7,
       name: '绿色能量，立即领取',
