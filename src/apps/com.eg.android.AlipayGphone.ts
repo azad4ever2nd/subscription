@@ -415,6 +415,7 @@ export default defineGkdApp({
             'Dialog > View > View > View > TextView[text="恭喜获得任务奖励"] +n TextView[text*="开心收下"][clickable=true][visibleToUser=true]',
             'Dialog > View > View > View > TextView[text="恭喜获得今日食材"] +n TextView[text*="开心收下"][clickable=true][visibleToUser=true]',
             'Dialog > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去了解" || text="去开通"]',
+            'Dialog[text="恭喜抽中AI免费体验"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261214，弹窗，恭喜抽中AI免费体验，X掉
             'Dialog[text="恭喜获得隐藏福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text="去完成"]',
             'Dialog[text="恭喜抽中惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="恭喜抽中惊喜福利" || text*="去"]',
             //'Dialog[text="恭喜抽中惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="立即去"]',
@@ -720,7 +721,7 @@ export default defineGkdApp({
     {
       key: 32,
       name: '体验金，立即领取，去使用',
-      desc: '261130',
+      desc: '261214',
       rules: [
         {
           resetMatch: 'match',
@@ -728,6 +729,7 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           matches: [
+            'View > View + TextView[text$="好运卡奖励"] + TextView + Button[text="点击领"][clickable=true][visibleToUser=true]', //261214，好运卡奖励，点击领
             'WebView > View > TextView[text="申请提交成功"] +n TextView + TextView[text*="元财运红包"] + Button[text="立即领取"][clickable=true][visibleToUser=true]', //261201，余额宝转入成功后，送的财运红包，立即领取
             'WebView > View > TextView[text="申请提交成功"] +n TextView + TextView[text*="元财运红包"] + Button[text="去使用"][clickable=true][visibleToUser=true]', //261201，余额宝转入成功后，送的财运红包，立即领取后，去使用
             'WebView > View > TextView[text="申请提交成功"] +n TextView + TextView[text*="余额宝体验金"] + Button[text="立即领取"][clickable=true][visibleToUser=true]', //261130，余额宝转入成功后，送的体验金，立即领取

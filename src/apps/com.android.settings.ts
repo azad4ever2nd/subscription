@@ -52,23 +52,35 @@ export default defineGkdApp({
     },
     {
       key: 4,
-      name: '开启位置服务，打开',
-      desc: '260329，小米华为',
+      name: 'WIFI 网络详情，确定',
+      desc: '261214',
       rules: [
         {
-          matches: [
-            '[id="android:id/title"][text="开启位置服务" || text="访问我的位置信息"] <<n * +n * [id="android:id/switch_widget"][checked=false]',
-          ],
           fastQuery: true,
           resetMatch: 'match',
-          activityIds: [
-            'com.android.settings.Settings$LocationSettingsActivity',
-          ],
+          activityIds: '.SubSettings',
+          matches:
+            'FrameLayout[vid="action_bar_container"] > ViewGroup[vid="action_bar"] > LinearLayout > Button + FrameLayout + Button[id="android:id/button2"][desc="确定"][clickable=true][visibleToUser=true]',
         },
       ],
     },
     {
       key: 5,
+      name: '开启位置服务，打开',
+      desc: '260329，小米华为',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          matches: [
+            '[id="android:id/title"][text="开启位置服务" || text="访问我的位置信息"] <<n * +n * [id="android:id/switch_widget"][checked=false]',
+          ],
+          activityIds: 'com.android.settings.Settings$LocationSettingsActivity',
+        },
+      ],
+    },
+    {
+      key: 6,
       name: '开启位置服务，打开后返回',
       desc: '260515，华为小米，华为没有@[vid="up"]',
       rules: [
@@ -83,7 +95,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 6,
+      key: 7,
       name: '连接与共享，自动打开NFC',
       desc: '260829，小米',
       rules: [
@@ -97,7 +109,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 7,
+      key: 8,
       name: '连接与共享，自动打开NFC后，返回',
       desc: '260505，小米',
       rules: [
@@ -111,7 +123,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 8,
+      key: 9,
       name: '设置网络，完成',
       desc: '260523',
       rules: [
@@ -126,7 +138,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 9,
+      key: 10,
       name: '设置，USB用于，仅限充电',
       desc: '261028',
       rules: [
@@ -140,7 +152,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 10,
+      key: 11,
       name: '弹窗，点击确定将会停用，确定 ',
       desc: '261202',
       rules: [

@@ -31,7 +31,7 @@ export default defineGkdApp({
       rules: [
         {
           resetMatch: 'match',
-          matchDelay: 800,
+          matchDelay: 500,
           actionCd: 1500,
           forcedTime: 3000,
           activityIds: '.CaptivePortalLoginActivity',

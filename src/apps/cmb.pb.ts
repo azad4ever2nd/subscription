@@ -205,7 +205,7 @@ export default defineGkdApp({
     {
       key: 10,
       name: '抽奖领任务页面，参与抽奖 or 我要抽奖',
-      desc: '261105，clickable=true，添加砸金蛋',
+      desc: '261214，clickable=true，添加砸金蛋',
       rules: [
         {
           forcedTime: 3000,
@@ -220,6 +220,7 @@ export default defineGkdApp({
             'View > View > View > @Button[clickable=true][visibleToUser=true] + TextView[text*="恭喜"]', //261105，排除中奖后再继续抽奖
           ],
           anyMatches: [
+            'View[id="live_containerDiv"] > TextView[text="邀请好友一起看"] + TextView[text="开播提醒"][clickable=true][visibleToUser=true]', //261214，开播提醒
             'View > View > @View[clickable=true][visibleToUser=true] > TextView[text="参与抽奖"]',
             'View > View > @View[clickable=true][visibleToUser=true] > TextView[text="我要抽奖"]',
             'View > View > TextView[text^="我要" && text$="抽奖"][clickable=true][visibleToUser=true]',
@@ -385,8 +386,8 @@ export default defineGkdApp({
     },
     {
       key: 17,
-      name: '加自选，我知道了',
-      desc: '261130，添加  删除自选',
+      name: '弹窗，加自选，我知道了',
+      desc: '261214，fastQuery=true，添加  删除自选，直播提醒',
       rules: [
         {
           fastQuery: true,
@@ -394,6 +395,7 @@ export default defineGkdApp({
           anyMatches: [
             'LinearLayout > @FrameLayout[vid="rightButtonArea"] > TextView[text="完成"][vid="tvMain"]', //261130，删除自选后
             '[vid="ll_dialgo_app_gray_bg"] [vid="btn_positive"][text="我知道了"]',
+            'TextView[text="通知推送打开提醒"][vid="alertTitle"] <<n LinearLayout +n LinearLayout > TextView[text="关闭"] + TextView[text="开启"][vid="buttonPositive"]', //261214，弹窗，预约直播，开启通知提醒
           ],
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
@@ -558,7 +560,7 @@ export default defineGkdApp({
     {
       key: 26,
       name: '奖品已抢光，返回',
-      desc: '261207',
+      desc: '261214，添加 直播预约完成',
       rules: [
         {
           //order: -1,
@@ -574,6 +576,7 @@ export default defineGkdApp({
           anyMatches: [
             'View > View > TextView[text="奖品已抢光"][visibleToUser=true]',
             '[text="奖品已抢光"]',
+            'View[id="live_containerDiv"] > TextView[text="邀请好友一起看"] + TextView[text="已预约"][clickable=true][visibleToUser=true]', //261214，直播预约完成
           ],
         },
       ],

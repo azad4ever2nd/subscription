@@ -142,7 +142,7 @@ export default defineGkdApp({
     {
       key: 8,
       name: '弹窗，X掉1',
-      desc: '261124，添加各种抽奖类的提示，各种弹窗，添加 IDS',
+      desc: '261214，添加各种抽奖类的提示，各种弹窗，添加 IDS',
       rules: [
         {
           resetMatch: 'match',
@@ -153,6 +153,8 @@ export default defineGkdApp({
             'com.cmvideo.capability.remote_web.WebProcessActivity',
           ],
           anyMatches: [
+            '@View[clickable=true][visibleToUser=true] > View > Image[text="1O7HHG188MM7L"]', //2612124，弹窗，5GB流量
+            '@View[clickable=true][visibleToUser=true] > View > Image[text="1O7HHG183EK2T"]', //261214，弹窗，500M全国流量
             '@View[clickable=true][visibleToUser=true] >  View > Image[text="1O7HHG1PREB4I"]', //261121，弹窗，抽奖次数不足，X掉
             '@View[clickable=true][visibleToUser=true] > View > Image[text="1O7HHG1QGLGAT"]', //261124，弹窗，今日活动已参与，X掉，3层
             '@View[clickable=true][visibleToUser=true] > View > View > View > Image[text="1O7HHG1QGLGAT"]', //261120，弹窗，今日活动已参与，X掉，5层
