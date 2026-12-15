@@ -38,42 +38,49 @@ export default defineGkdApp({
     },
     {
       key: 3,
-      name: '提示 打开NFC，去设置',
-      desc: '260503',
+      name: '弹窗，提示 打开NFC，去设置',
+      desc: '261215，先测试，不行再快照修改',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
           activityIds: 'com.miui.tsmclient.ui.MifareCardListActivity',
-          matches:
-            '[vid="message"][text="请开启NFC功能"] <<n * + * [id="android:id/button1"]',
+          anyMatches: [
+            'TextView[vid="message"][text="请开启NFC功能"] <<n ScrollView + LinearLayout > Button[id="android:id/button2"][text="取消"] + Button[id="android:id/button1"][text="设置"][clickable=true][visibleToUser=true]', //261215，弹窗，请开启NFC功能，设置
+            //'[vid="message"][text="请开启NFC功能"] <<n * + * [id="android:id/button1"]',
+          ],
         },
       ],
     },
     {
       key: 4,
-      name: '去开启NFC',
-      desc: '260505',
+      name: '弹窗，NFC未开启，卡片暂不可用，去开启NFC',
+      desc: '261215',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
           activityIds: 'com.miui.tsmclient.ui.quick.DoubleClickActivity',
-          matches: '[vid="button_retry"][text="去开启NFC"]',
+          anyMatches: [
+            'LinearLayout[vid="error_layout"] > TextView[text="NFC未开启，卡片暂不可用"][vid="error_description"] + Button[vid="button_retry"][text="去开启NFC"][clickable=true][visibleToUser=true]', //弹窗，NFC未开启，卡片暂不可用，去开启NFC
+            //'[vid="button_retry"][text="去开启NFC"]',
+          ],
         },
       ],
     },
     {
       key: 5,
-      name: '提示，请开启NFC功能，设置',
-      desc: '260829',
+      name: '弹窗，提示，请开启NFC功能，设置',
+      desc: '261215',
       rules: [
         {
           fastQuery: true,
           resetMatch: 'match',
           activityIds: 'com.miui.tsmclient.ui.TransitEntryActivity',
-          matches:
-            '[vid="message"][text="请开启NFC功能"] <<n ScrollView + LinearLayout > Button + Button[id="android:id/button1"][text="设置"][clickable=true][visibleToUser=true]',
+          anyMatches: [
+            'TextView[vid="message"][text="请开启NFC功能"] <<n ScrollView + LinearLayout > Button[id="android:id/button2"][text="取消"] + Button[id="android:id/button1"][text="设置"][clickable=true][visibleToUser=true]', //261215，弹窗，请开启NFC功能，设置
+            //'[vid="message"][text="请开启NFC功能"] <<n ScrollView + LinearLayout > Button + Button[id="android:id/button1"][text="设置"][clickable=true][visibleToUser=true]',
+          ],
         },
       ],
     },

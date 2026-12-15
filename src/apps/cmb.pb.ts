@@ -333,7 +333,7 @@ export default defineGkdApp({
     {
       key: 14,
       name: '基金页面下方，添加自选1',
-      desc: '261208，clickable=true',
+      desc: '261215，clickable=true',
       rules: [
         {
           action: 'clickCenter',
@@ -346,6 +346,7 @@ export default defineGkdApp({
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
           anyMatches: [
             'View[id="FundDetailBody"] > View > View[childCount=5] > Button[text="讨论区"] + Button[text="招财号"] + @Button[text="自选"][clickable=true][visibleToUser=true] + Button + Button', //261103，测试规则写完整，避免误点
+            'View[childCount=2] > @Button[text="加自选"][clickable=true][visibleToUser=true] + Button[text="购买，点击可跳转至购买页进行产品购买"]', //261215，下方，关注 + 购买
             'View[childCount=4] > Button + @Button[text="自选"][clickable=true][visibleToUser=true] + Button + Button',
             'View  > @View[clickable=true][visibleToUser=true] > TextView[text="关注"] < View + View > TextView[text="咨询"]', //261208，下方 关注 + 咨询
             //'View[id="FundDetailBody"] > View > View > @Button[text="自选"][clickable=true][visibleToUser=true] +n Button[text="定投" || text="购买"]',

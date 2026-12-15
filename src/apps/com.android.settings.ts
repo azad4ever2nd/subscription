@@ -10,12 +10,12 @@ export default defineGkdApp({
       desc: '',
       rules: [
         {
-          matches: [
-            '[text="百度输入法"] <<n [vid="head"] + [vid="end"] > [vid="enable_mode"][text="未启用"]',
-          ],
           fastQuery: true,
           actionMaximum: 1,
           resetMatch: 'app',
+          matches: [
+            '[text="百度输入法"] <<n [vid="head"] + [vid="end"] > [vid="enable_mode"][text="未启用"]',
+          ],
           activityIds: ['com.android.settings.SubSettings'],
         },
       ],
@@ -26,11 +26,11 @@ export default defineGkdApp({
       desc: '260227',
       rules: [
         {
+          fastQuery: true,
+          resetMatch: 'match',
           matches: [
             '[vid="message"][text="注意：重新启动后，您必须将手机解锁才能运行此应用"] <<n * + * > [id="android:id/button1"][text="确定"]',
           ],
-          fastQuery: true,
-          resetMatch: 'match',
           activityIds: ['com.android.settings.SubSettings'],
         },
       ],
@@ -41,11 +41,11 @@ export default defineGkdApp({
       desc: '260227',
       rules: [
         {
+          fastQuery: true,
+          resetMatch: 'match',
           matches: [
             '[vid="alertTitle"][text="风险提示"] <<n * +n * > [id="android:id/button2"][text="确定"]',
           ],
-          fastQuery: true,
-          resetMatch: 'match',
           activityIds: ['com.android.settings.SubSettings'],
         },
       ],
@@ -87,7 +87,7 @@ export default defineGkdApp({
         {
           fastQuery: true,
           resetMatch: 'match',
-          preKeys: [4],
+          preKeys: [5],
           activityIds: 'com.android.settings.Settings$LocationSettingsActivity',
           matches:
             '@[desc="返回" || desc="向上导航"] <<n * + * [id="android:id/title"][text="开启位置服务" || text="访问我的位置信息"] < * +n * > [id="android:id/switch_widget"][checked=true]',
@@ -97,28 +97,32 @@ export default defineGkdApp({
     {
       key: 7,
       name: '连接与共享，自动打开NFC',
-      desc: '260829，小米',
+      desc: '261215，小米',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
           activityIds: 'com.android.settings.Settings$WirelessSettingsActivity',
-          matches:
-            '[vid="switch_text"][text="NFC"] + [vid="summary"][text="允许手机在接触其他设备时交换数据"] <n RelativeLayout + Switch[id="android:id/switch_widget"][checkable=true][checked=false][visibleToUser=true]',
+          anyMatches: [
+            'TextView[vid="summary"][text="允许手机在接触其他设备时交换数据"] - TextView[vid="switch_text"][text="NFC"][visibleToUser=true] < RelativeLayout + Switch[id="android:id/switch_widget"][checkable=true][checked=false][visibleToUser=true]', //261215，
+            //'[vid="switch_text"][text="NFC"] + [vid="summary"][text="允许手机在接触其他设备时交换数据"] <n RelativeLayout + Switch[id="android:id/switch_widget"][checkable=true][checked=false][visibleToUser=true]',
+          ],
         },
       ],
     },
     {
       key: 8,
       name: '连接与共享，自动打开NFC后，返回',
-      desc: '260505，小米',
+      desc: '261215，小米',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
           activityIds: 'com.android.settings.Settings$WirelessSettingsActivity',
-          matches:
-            '@[vid="up"][desc="返回"] <<n * + * [id="android:id/switch_widget"][checked=true] - * > [vid="switch_text"][text="NFC"]',
+          anyMatches: [
+            '@ImageView[vid="up"][desc="返回"][clickable=true][visibleToUser=true] <<n FrameLayout + FrameLayout >n Switch[id="android:id/switch_widget"][checkable=true][checked=true][visibleToUser=true] - RelativeLayout > TextView[vid="switch_text"][text="NFC"][visibleToUser=true] + TextView[vid="summary"][text="允许手机在接触其他设备时交换数据"][visibleToUser=true]', //261215
+            //'@[vid="up"][desc="返回"] <<n * + * [id="android:id/switch_widget"][checked=true] - * > [vid="switch_text"][text="NFC"]',
+          ],
         },
       ],
     },
