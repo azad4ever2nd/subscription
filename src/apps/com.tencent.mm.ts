@@ -2193,14 +2193,14 @@ export default defineGkdApp({
     {
       key: 89,
       name: '弹窗，放弃本次支付？放弃支付',
-      desc: '261214',
+      desc: '261215',
       rules: [
         {
           fastQuery: true,
           resetMatch: 'match',
           activityIds: '.framework.app.UIPageFragmentActivity',
           matches:
-            'TextView[text="放弃本次支付？"] <<n LinearLayout + LinearLayout > LinearLayout > Button[text="放弃支付"][vid="mm_alert_cancel_btn"] + ImageView + Button[text="继续支付"][vid="mm_alert_ok_btn"]',
+            'TextView[text="放弃本次支付？"] <<n LinearLayout + LinearLayout > LinearLayout > @Button[text="放弃支付"][vid="mm_alert_cancel_btn"][visibleToUser=true] + ImageView + Button[text="继续支付"][vid="mm_alert_ok_btn"]',
         },
       ],
     },
