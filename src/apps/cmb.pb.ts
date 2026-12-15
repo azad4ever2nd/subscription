@@ -344,7 +344,11 @@ export default defineGkdApp({
           resetMatch: 'match',
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
+          excludeMatches: [
+            'Dialog > View > View > Button[text="我知道了"][clickable=true][visibleToUser=true]', //排除 弹窗
+          ],
           anyMatches: [
+            'View > @View[childCount=1][clickable=true][visibleToUser=true] > TextView[text="加自选"][clickable=false]', //261215，保险类的加自选
             'View[id="FundDetailBody"] > View > View[childCount=5] > Button[text="讨论区"] + Button[text="招财号"] + @Button[text="自选"][clickable=true][visibleToUser=true] + Button + Button', //261103，测试规则写完整，避免误点
             'View[childCount=2] > @Button[text="加自选"][clickable=true][visibleToUser=true] + Button[text="购买，点击可跳转至购买页进行产品购买"]', //261215，下方，关注 + 购买
             'View[childCount=4] > Button + @Button[text="自选"][clickable=true][visibleToUser=true] + Button + Button',
@@ -597,8 +601,8 @@ export default defineGkdApp({
     },
     {
       key: 27,
-      name: '基金体验金，立即使用',
-      desc: '261201，添加朝朝宝确认转入',
+      name: '各种券，立即使用',
+      desc: '261215，添加朝朝宝确认转入',
       rules: [
         {
           resetMatch: 'match',
@@ -608,6 +612,8 @@ export default defineGkdApp({
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
           excludeMatches: [
+            'WebView[text="券详情"] > View > View > View > View > TextView[text*="元商城券"][visibleToUser=true]', //261215，排除 商城券
+            'WebView[text="券详情"] > View > View > View > View > TextView[text*="元饭票立减券"][visibleToUser=true]', //261215，排除 饭票
             'WebView[text="券详情"] > View > View > View > View > TextView[text*="元支付返现券"][visibleToUser=true]', //261118，排除 支付返现券
             'WebView[text="券详情"] > View > View > View > View > TextView[text*="携程支付返现券"][visibleToUser=true]', //261118，排除 携程支付返现券
           ],
@@ -820,16 +826,18 @@ export default defineGkdApp({
     },
     {
       key: 39,
-      name: '弹窗',
-      desc: '251120，动态text',
+      name: '弹窗，X掉',
+      desc: '261215，动态text',
       rules: [
         {
+          resetMatch: 'match',
           anyMatches: [
+            'Dialog > View > @Button[text="我知道了"][clickable=true][visibleToUser=true] + Button[text="去使用"]', //261215，弹窗，领取成功，X掉
+            'View > View > Image + TextView + Button[text="关闭推荐"][clickable=true][visibleToUser=true]', //261215，朝朝宝推荐
             '[text$="秒后关闭"] +n @TextView + [text="广告"]',
             '[vid="alertTitle"] +n * > [vid="buttonNegative"][text="拒绝"]',
             '[text="1762179375715243693"] + Image',
           ],
-          resetMatch: 'match',
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
         },
@@ -1389,6 +1397,22 @@ export default defineGkdApp({
           activityIds: 'com.pb.tpstore.PBAppletWebViewActivity',
           matches:
             'View > View > Image[text="浏览活钱专区"] + View + Button[text="去领好礼"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 72,
+      name: '弹窗，恭喜获得，开心收下 或 关闭',
+      desc: '261215',
+      rules: [
+        {
+          resetMatch: 'match',
+          forcedTime: 3000,
+          activityIds: 'com.pb.tpstore.PBAppletWebViewActivity',
+          anyMatches: [
+            'View > View > Button[text="去开启"] + Button[text="关闭"][clickable=true][visibleToUser=true]', //261215，弹窗，恭喜获得，解锁礼盒
+            'View > View > TextView[text="注：奖品将于2小时内发至“我的-卡券”"] + @Button[text="开心收下"][clickable=true][visibleToUser=true] + Button[text="关闭"]', //261215，弹窗，恭喜获得，开心收下，关闭
+          ],
         },
       ],
     },
