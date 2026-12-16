@@ -412,15 +412,32 @@ export default defineGkdApp({
     },
     {
       key: 22,
-      name: '前往查看',
+      name: 'AI相机任务，前往查看',
       desc: '261212',
       rules: [
         {
           fastQuery: true,
           resetMatch: 'match',
           activityIds: 'com.chinamobile.camera.ui.AICameraXActivity',
-          matches:
+          anyMatches: [
+            'ViewGroup[vid="aiCameraTipLayout"] > FrameLayout[vid="cvRepeat"] + TextView[text="完成"][vid="tvComplete"][clickable=true][visibleToUser=true]', //261216，
             'ViewGroup > LinearLayout > TextView[text="图片正在上传"] + TextView[text="前往查看"][vid="tv_to_upload_manager"][clickable=true][visibleToUser=true]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 23,
+      name: 'AI相机任务，完成并上传',
+      desc: '261216',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds:
+            'com.chinamobile.camera.ui.edit.AiTakePicPreviewActivity',
+          matches:
+            'LinearLayout > LinearLayout > TextView[text="完成并上传"][vid="tv_upload"][clickable=true][visibleToUser=true]',
         },
       ],
     },

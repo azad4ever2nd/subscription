@@ -459,6 +459,9 @@ export default defineGkdApp({
           forcedTime: 3000,
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+          excludeMatches: [
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] + TextView[text="我的好运卡"] +5 TextView[text="好运兑换"]', //排除 对话框
+          ],
           anyMatches: [
             'View > Image[clickable=false][visibleToUser=true] > TextView[text="继续领好运"][clickable=false][visibleToUser=true]', //261212，继续领好运
             'View > View > TextView[text="签到成功！"] +n TextView[text="去领取"] + TextView[text=""][clickable=false][visibleToUser=true]', //261207，弹窗，签到成功，X掉
@@ -720,8 +723,8 @@ export default defineGkdApp({
     },
     {
       key: 32,
-      name: '体验金，立即领取，去使用',
-      desc: '261214',
+      name: '还款和余额宝操作后，送体验金和各种券，快点击，立即领取，去使用',
+      desc: '261216',
       rules: [
         {
           resetMatch: 'match',
@@ -729,6 +732,7 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           matches: [
+            'View > View + TextView + TextView[text="招商银行信用卡优惠已送达"] + Button[text="快点击"][clickable=true][visibleToUser=true]', //261216，招商银行信用卡优惠已送达，快点击
             'View > View + TextView[text$="好运卡奖励"] + TextView + Button[text="点击领"][clickable=true][visibleToUser=true]', //261214，好运卡奖励，点击领
             'WebView > View > TextView[text="申请提交成功"] +n TextView + TextView[text*="元财运红包"] + Button[text="立即领取"][clickable=true][visibleToUser=true]', //261201，余额宝转入成功后，送的财运红包，立即领取
             'WebView > View > TextView[text="申请提交成功"] +n TextView + TextView[text*="元财运红包"] + Button[text="去使用"][clickable=true][visibleToUser=true]', //261201，余额宝转入成功后，送的财运红包，立即领取后，去使用
@@ -821,7 +825,7 @@ export default defineGkdApp({
     {
       key: 36,
       name: '小程序，各种弹窗，X掉1',
-      desc: '261118，fastquery=false,clickable=false,添加 排除误点去使用，明天不断签提醒，签到提醒，做任务领幸运星，领取奖励，排除红包卡券误点，闪购，超级吃货卡体验版，闪购签到，闪购小程序，添加到首页，添加 生活缴费',
+      desc: '261216，fastquery=false,clickable=false,添加 排除误点去使用，明天不断签提醒，签到提醒，做任务领幸运星，领取奖励，排除红包卡券误点，闪购，超级吃货卡体验版，闪购签到，闪购小程序，添加到首页，添加 生活缴费',
       rules: [
         {
           resetMatch: 'match',
@@ -839,6 +843,7 @@ export default defineGkdApp({
             'TextView[text="开心收下"] <<n View + View > View > Image[clickable=false][visibleToUser=true]',
             '@Image[clickable=false][visibleToUser=true] < View - View > View > TextView[text="开心收下"]',
             'View > @TextView - View >5 TextView[text="开心收下"]',
+            'View > View > TextView[text="立即添加"] - TextView[text="取消"] - View > TextView[text=""][clickable=false][visibleToUser=true]', //261216，弹窗，立即添加 到支付宝首页，X掉
             '@TextView[clickable=false][visibleToUser=true] - Image < View + TextView[text="取消"] + TextView[text="立即添加"]',
             '@TextView[clickable=false][visibleToUser=true] <2 View + TextView[text="取消"] + TextView[text="立即添加"]', //这两条有冲突
             '@Image[clickable=false][visibleToUser=false] <n View + TextView[text="取消"] + TextView[text="立即添加"]', //这两条有冲突

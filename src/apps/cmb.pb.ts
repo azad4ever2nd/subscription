@@ -1416,5 +1416,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 73,
+      name: '弹窗，朝朝宝体验金，X掉',
+      desc: '261216',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: '.app.search.PBSearchWebActivity',
+          anyMatches: [
+            'Dialog > Button[text="关闭中奖弹窗"][clickable=true][visibleToUser=true]', //261216，弹窗，朝朝宝体验金，X掉
+          ],
+        },
+      ],
+    },
   ],
 });
