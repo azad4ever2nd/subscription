@@ -245,17 +245,22 @@ export default defineGkdApp({
     {
       key: 13,
       name: '数币节，立即抢',
-      desc: '261122，添加 神券五六天',
+      desc: '261216，添加 神券五六天',
       rules: [
         {
           resetMatch: 'match',
           forcedTime: 3000,
-          actionCd: 700,
+          actionCd: 500,
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+          excludeMatches: [
+            'WebView > View > View > Button[text="我知道了"][clickable=true][visibleToUser=true]', //排除 弹窗，我知道了
+          ],
           anyMatches: [
-            'View[text="天天省钱"] > View > View[text="场次优惠券"] > View > @Button[text="立即抢"] - View > View[text="10"] + TextView[text="元"] + TextView[text="满20可用"]', //261122，神券五六天，立即抢
+            'View[text="交通银行 已抢完"] < View  + View > View[text="网商银行"][clickable=true][visibleToUser=true]', //261216，交行抢完 切 网商银行
+            'View > View > ListView[text="选择组"] + @View[text=""][clickable=true][visibleToUser=true] > TextView[text="立即抢"]', //261216，数币节，立即抢
             'View > View > ListView[text="选择组"] + @View[clickable=true][visibleToUser=true] > TextView[text="立即抢"]', //261117，数币节
+            'View[text="天天省钱"] > View > View[text="场次优惠券"] > View > @Button[text="立即抢"] - View > View[text="10"] + TextView[text="元"] + TextView[text="满20可用"]', //261122，神券五六天，立即抢
           ],
         },
       ],
@@ -512,7 +517,8 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           anyMatches: [
-            'View > View > Button[text="我知道了"][clickable=true]', //261117，弹窗，数币节
+            'WebView > View > View > Button[text="我知道了"][clickable=true][visibleToUser=true]', //261216，弹窗，数币节
+            'View > View > Button[text="我知道了"][visibleToUser=true]', //261117，弹窗，数币节
             'View > View > TextView[text="签到成功！" ] +n  TextView[text=""][clickable=true][visibleToUser=true]', ////261208，弹窗，签到成功
             //'View > View > TextView[text="签到成功！" ] +n View + TextView[text=""][clickable=true][visibleToUser=true]',//261208，弹窗，签到成功
             'View > View > TextView[text="签到成功！"] +n TextView[text="去领取"] + TextView[text=""][clickable=true][visibleToUser=true]', //261210，签到成功，去领取，X掉
@@ -744,6 +750,27 @@ export default defineGkdApp({
     },
     {
       key: 33,
+      name: '返回',
+      desc: '261216，fastquery=false',
+      rules: [
+        {
+          resetMatch: 'match',
+          actionCd: 700,
+          forcedTime: 3000,
+          action: 'back',
+          activityIds: [
+            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+          ],
+          //excludeMatches: [],
+          anyMatches: [
+            'View > View > ListView[text="选择组"] + @View[text=""][clickable=true][visibleToUser=true] > TextView[text*="抢完啦"]', //261216，数币节抢完
+            'View > View > ListView[text="选择组"] + @View[text=""][clickable=true][visibleToUser=true] > TextView[text="抢完啦，看看每日立减活动吧"]', //261216，数币节抢完
+          ],
+        },
+      ],
+    },
+    {
+      key: 34,
       name: '小程序弹窗，获取你的位置信息，拒绝',
       desc: '260905,fastQuery=true,clickable=true',
       rules: [
@@ -764,7 +791,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 34,
+      key: 35,
       name: '小程序，任务完成，返回领奖',
       desc: '261130，fastQuery=false,clickable=true，添加 0.1，返回，',
       rules: [
@@ -791,7 +818,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 35,
+      key: 36,
       name: '小程序，各种弹窗，有名字的按钮',
       desc: '261130，fastquery=false,clickable=false,添加 排除误点去使用，明天不断签提醒，签到提醒，做任务领幸运星，领取奖励，排除红包卡券误点，闪购，超级吃货卡体验版，闪购签到，闪购小程序，添加到首页，添加 生活缴费',
       rules: [
@@ -823,7 +850,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 36,
+      key: 37,
       name: '小程序，各种弹窗，X掉1',
       desc: '261216，fastquery=false,clickable=false,添加 排除误点去使用，明天不断签提醒，签到提醒，做任务领幸运星，领取奖励，排除红包卡券误点，闪购，超级吃货卡体验版，闪购签到，闪购小程序，添加到首页，添加 生活缴费',
       rules: [
@@ -876,28 +903,6 @@ export default defineGkdApp({
             'TextView[text="开心收下"] <<n View + TextView[text.length=0][clickable=false][visibleToUser=true]',
             'View > @TextView[clickable=false][visibleToUser=true] - View >5 TextView[text="去使用"]', //5层
           ],
-        },
-      ],
-    },
-
-    {
-      key: 37,
-      name: '占位37，',
-      desc: '261016，fastquery=false,clickable=false',
-      rules: [
-        {
-          resetMatch: 'match',
-          matchDelay: 1000,
-          actionCd: 800,
-          forcedTime: 3000,
-          activityIds: [
-            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$App01',
-            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$App02',
-            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$App03',
-            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$App04',
-          ],
-          excludeMatches: [],
-          anyMatches: [],
         },
       ],
     },
