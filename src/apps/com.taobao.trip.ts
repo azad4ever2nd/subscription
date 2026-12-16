@@ -45,15 +45,16 @@ export default defineGkdApp({
     {
       key: 3,
       name: '广东景点玩乐券',
-      desc: '260101',
+      desc: '261216',
       rules: [
         {
+          actionCd: 100,
+          actionMaximum: 20,
+          resetMatch: 'match',
           anyMatches: [
+            'WebView[text*="请到广东过大年"] > View >  View > View > View[id="207908"] > View > View > Button[id="J_rxpi_trackerlink_id_agdizhiswe"][clickable=true][visibleToUser=true]', //261216，text="2027年“请到广东过大年”文旅消费券"
             '@* > [text="O1CN01EmIdr51vV7c1P87T9_!!6000000006177-2-tps-750-178.png_790x10000.jpg_"]',
           ],
-          actionCd: 0,
-          actionMaximum: 2,
-          resetMatch: 'match',
           activityIds: ['fliggyx.android.unicorn.ActWebviewActivity'],
         },
       ],

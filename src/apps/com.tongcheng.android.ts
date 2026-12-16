@@ -91,15 +91,16 @@ export default defineGkdApp({
     },
     {
       key: 7,
-      name: '广东文旅消费券，旅游景区券',
-      desc: '260115',
+      name: '2027年 请到广东过大年，旅游景区券',
+      desc: '261216',
       rules: [
         {
-          matches: [
-            '[text="2026请到广东过大年"] [text="1JkEZih3lfi"] + @* > [text="1JkIoUfneDu"]',
-          ],
-          actionCd: 0,
+          actionCd: 200,
           resetMatch: 'match',
+          anyMatches: [
+            'WebView[text*="请到广东过大年"] > View > @View[clickable=true][visibleToUser=true] > View > Image[text="1SRwPuSw9z2"] + View > Image[text="1SQn3SAAKUo"]', //261216，2027年“请到广东过大年”文旅消费惠民补贴活动
+            //'[text="2026请到广东过大年"] [text="1JkEZih3lfi"] + @* > [text="1JkIoUfneDu"]',
+          ],
           activityIds: ['com.tongcheng.android.module.webapp.WebViewActivity'],
         },
       ],
