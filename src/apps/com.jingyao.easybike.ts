@@ -33,10 +33,9 @@ export default defineGkdApp({
           resetMatch: 'match',
           fastQuery: true,
           forcedTime: 3000,
-          activityIds: [
+          activityIds:
             'com.hellobike.flutter.platform.android.flutterboost.FlutterHostFragmentActivity',
-            //'com.hellobike.atlas.business.portal.PortalActivity',//移至 规则  首页领取奖励
-          ],
+
           anyMatches: [
             'TextView[text^="位置权限已关闭"] <<n FrameLayout + ScrollView > LinearLayout > @Button[text="稍后再说"][id="android:id/button2"][clickable=true][visibleToUser=true] + Button[text="去授权"][id="android:id/button1"][clickable=true][visibleToUser=true]',
             '[vid="alertTitle"][text*="权限"] <<n * +n * [id="android:id/button2"][text="稍后再说"]',
@@ -398,6 +397,35 @@ export default defineGkdApp({
     },
     {
       key: 22,
+      name: '秒杀月卡付款',
+      desc: 'D，251123',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
+          anyMatches: '[vid="paySubmitTv"][text="立即支付¥0.01"]',
+        },
+      ],
+    },
+    {
+      key: 23,
+      name: '秒杀价月卡',
+      desc: 'D，251213，增加价格变化，0.01,0.99,1.99,7天无限次卡',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: [
+            'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
+            'com.alipay.mobile.nebulacore.ui.H5Activity',
+          ],
+          anyMatches:
+            '[text="单车30天不限次卡" || text="单车7天不限次卡"] + [text="秒杀价"] + [text="￥0.01" || text="￥1.99" || text="￥0.99"] +n [text^="仅剩"] + [text="quality,q_80"]',
+        },
+      ],
+    },
+    {
+      key: 24,
       name: '弹窗，付款，SSL authentication failed',
       desc: '260308',
       rules: [
@@ -414,7 +442,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 23,
+      key: 25,
       name: '请打开系统定位开关后用车,X掉',
       desc: '260928，测试日志反馈中经常达到上限',
       rules: [
@@ -428,7 +456,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 24,
+      key: 26,
       name: '领行完领奖励金2',
       desc: '261207，，clickable=true',
       rules: [
@@ -449,7 +477,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 25,
+      key: 27,
       name: '弹窗，签到2',
       desc: '261213，测试降低actionCd',
       rules: [
@@ -469,7 +497,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 26,
+      key: 28,
       name: '弹窗，明日再来2，X掉',
       desc: '261101，排除知道了在上层的情况',
       rules: [
@@ -493,7 +521,7 @@ export default defineGkdApp({
     },
 
     {
-      key: 27,
+      key: 29,
       name: '奖励金页面，上方，今日签到2',
       desc: '261213，与13相比，activityId不同',
       rules: [
@@ -519,7 +547,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 28,
+      key: 30,
       name: '弹窗，知道了2',
       desc: '261213，添加文明出行，排除 签到 和 明日再来，fastQuery=false,clickable=true，',
       rules: [
@@ -544,7 +572,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 29,
+      key: 31,
       name: '骑行完弹窗',
       desc: '260309,添加有无故障弹窗',
       rules: [
@@ -559,8 +587,114 @@ export default defineGkdApp({
         },
       ],
     },
+
     {
-      key: 30,
+      key: 32,
+      name: '一键收碳',
+      desc: '260702',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds:
+            'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
+          anyMatches: [
+            '[text^="骑行领碳积分"] + * > [text="一键收碳"]',
+            'View > View > View > TextView[text="一键收碳"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 33,
+      name: '碳积分，去领取',
+      desc: '260703',
+      rules: [
+        {
+          resetMatch: 'match',
+          actionMaximum: 10,
+          activityIds:
+            'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
+          anyMatches: [
+            'View > View > View > TextView - @View > Image[text="aab668b57491499e89ee4a5b766bcf77_35"]',
+            'Image[text="ea6cf0c3c8f6483c9dbbe484a2ea60e3_icon_green_c"] < View + TextView + View > TextView[text="去领取"]',
+            '@View > [text="碳积分"] + * + [text="去领取"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 34,
+      name: '低碳会员页面，碳积分奖励，',
+      desc: '260509',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds:
+            'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
+          anyMatches: '@View Image[text="aab668b57491499e89ee4a5b766bcf77_35"]',
+        },
+      ],
+    },
+
+    {
+      key: 35,
+      name: '弹窗，这不是哈啰的二维码哦，知道了',
+      desc: '261124',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.hellobike.platform.scan.v2.NewPlatformScanActivity',
+          matches:
+            'TextView[text="这不是哈啰的二维码哦"][vid="title_tv"] <<n LinearLayout + LinearLayout > Button[text="知道了"][vid="confirm_btn"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 36,
+      name: '弹窗，请授权以下权限，稍后再说2',
+      desc: '261124',
+      rules: [
+        {
+          resetMatch: 'match',
+          fastQuery: true,
+          activityIds:
+            'com.hellobike.moped.platform.flutter.activity.OhoRidingBoostActivity',
+          matches:
+            'TextView[text^="位置权限已关闭，开启后以便您准确查找周围车辆、进行车辆开关锁"][id="android:id/message"] <<n FrameLayout + ScrollView > LinearLayout > Button[text="稍后再说"][id="android:id/button2"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 37,
+      name: '拖住滑块，还车',
+      desc: 'D，260916，测试，不建议打开避免误还车',
+      rules: [
+        {
+          resetMatch: 'match',
+          action: 'swipe',
+          swipeArg: {
+            start: {
+              x: 'left+65',
+              y: 'top+height/2',
+            },
+            end: {
+              x: 'right',
+              y: 'top+height/2',
+            },
+            duration: 1000, //滑动时长
+          },
+          activityIds: [
+            'com.hellobike.flutter.platform.android.flutterboost.FlutterHostFragmentActivity',
+            'com.hellobike.moped.platform.flutter.activity.OhoRidingBoostActivity',
+          ],
+          anyMatches:
+            'View > @View[clickable=false][visibleToUser=true] + ImageView +(2,3) View[desc="按住滑块，拖到右边还车"]',
+        },
+      ],
+    },
+    {
+      key: 38,
       name: '骑行任务弹窗，关闭',
       desc: '260505',
       rules: [
@@ -574,7 +708,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 31,
+      key: 39,
       name: '占位31',
       desc: '禁用',
       rules: [
@@ -602,7 +736,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 32,
+      key: 40,
       name: '0.1秒杀7天不限次周卡',
       desc: '260920',
       rules: [
@@ -615,7 +749,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 33,
+      key: 41,
       name: '弹窗，卡情况介绍，X掉',
       desc: '260920',
       rules: [
@@ -623,141 +757,62 @@ export default defineGkdApp({
           resetMatch: 'match',
           action: 'clickCenter',
           activityIds: 'com.hellobike.bundlelibrary.web.WebActivity',
-          matches:
+          anyMatches:
             'View > View[childCount=5] > @TextView[clickable=true][visibleToUser=true] + TextView + TextView[text^="限量" && text$="张"]',
         },
       ],
     },
     {
-      key: 34,
-      name: '秒杀价月卡',
-      desc: 'D，251213，增加价格变化，0.01,0.99,1.99,7天无限次卡',
+      key: 42,
+      name: '弹窗，签到3',
+      desc: '261217',
       rules: [
         {
+          matchDelay: 1000,
+          forcedTime: 3000,
+          actionCd: 2500,
           resetMatch: 'match',
-          activityIds: [
-            'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
-            'com.alipay.mobile.nebulacore.ui.H5Activity',
-          ],
-          anyMatches:
-            '[text="单车30天不限次卡" || text="单车7天不限次卡"] + [text="秒杀价"] + [text="￥0.01" || text="￥1.99" || text="￥0.99"] +n [text^="仅剩"] + [text="quality,q_80"]',
-        },
-      ],
-    },
-    {
-      key: 35,
-      name: '一键收碳',
-      desc: '260702',
-      rules: [
-        {
-          resetMatch: 'match',
-          activityIds:
-            'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
+          activityIds: 'com.hellobike.bundlelibrary.web.WebActivity',
+          excludeMatches: [],
           anyMatches: [
-            '[text^="骑行领碳积分"] + * > [text="一键收碳"]',
-            'View > View > View > TextView[text="一键收碳"]',
+            'View > Image[text="请点击下方按钮，立即签到"] + View > TextView[text="签到"][clickable=true][visibleToUser=true]', //261217，新IDS，签到
+            'View > Image + View > TextView[text="签到"][clickable=true][visibleToUser=true]', //261217，新IDS，签到
           ],
         },
       ],
     },
     {
-      key: 36,
-      name: '碳积分，去领取',
-      desc: '260703',
+      key: 43,
+      name: '弹窗，明日再来3，X掉',
+      desc: '261217',
       rules: [
         {
+          matchDelay: 1000,
+          forcedTime: 3000,
           resetMatch: 'match',
-          actionMaximum: 10,
-          activityIds:
-            'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
-          anyMatches: [
-            'View > View > View > TextView - @View > Image[text="aab668b57491499e89ee4a5b766bcf77_35"]',
-            'Image[text="ea6cf0c3c8f6483c9dbbe484a2ea60e3_icon_green_c"] < View + TextView + View > TextView[text="去领取"]',
-            '@View > [text="碳积分"] + * + [text="去领取"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 37,
-      name: '低碳会员页面，碳积分奖励，',
-      desc: '260509',
-      rules: [
-        {
-          resetMatch: 'match',
-          activityIds:
-            'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
-          anyMatches: '@View Image[text="aab668b57491499e89ee4a5b766bcf77_35"]',
-        },
-      ],
-    },
-    {
-      key: 38,
-      name: '秒杀月卡付款',
-      desc: 'D，251123',
-      rules: [
-        {
-          fastQuery: true,
-          resetMatch: 'match',
-          activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
-          anyMatches: '[vid="paySubmitTv"][text="立即支付¥0.01"]',
-        },
-      ],
-    },
-    {
-      key: 39,
-      name: '弹窗，这不是哈啰的二维码哦，知道了',
-      desc: '261124',
-      rules: [
-        {
-          fastQuery: true,
-          resetMatch: 'match',
-          activityIds: 'com.hellobike.platform.scan.v2.NewPlatformScanActivity',
+          activityIds: 'com.hellobike.bundlelibrary.web.WebActivity',
           matches:
-            'TextView[text="这不是哈啰的二维码哦"][vid="title_tv"] <<n LinearLayout + LinearLayout > Button[text="知道了"][vid="confirm_btn"][clickable=true][visibleToUser=true]',
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] +n TextView[text="明日再来"]',
         },
       ],
     },
     {
-      key: 40,
-      name: '弹窗，请授权以下权限，稍后再说2',
-      desc: '261124',
+      key: 44,
+      name: '弹窗，知道了3',
+      desc: '261217',
       rules: [
         {
+          action: 'clickCenter',
+          forcedTime: 3000,
           resetMatch: 'match',
-          fastQuery: true,
-          activityIds:
-            'com.hellobike.moped.platform.flutter.activity.OhoRidingBoostActivity',
-          matches:
-            'TextView[text^="位置权限已关闭，开启后以便您准确查找周围车辆、进行车辆开关锁"][id="android:id/message"] <<n FrameLayout + ScrollView > LinearLayout > Button[text="稍后再说"][id="android:id/button2"][clickable=true][visibleToUser=true]',
-        },
-      ],
-    },
-    {
-      key: 41,
-      name: '拖住滑块，还车',
-      desc: 'D，260916，测试，不建议打开避免误还车',
-      rules: [
-        {
-          resetMatch: 'match',
-          action: 'swipe',
-          swipeArg: {
-            start: {
-              x: 'left+65',
-              y: 'top+height/2',
-            },
-            end: {
-              x: 'right',
-              y: 'top+height/2',
-            },
-            duration: 1000, //滑动时长
-          },
-          activityIds: [
-            'com.hellobike.flutter.platform.android.flutterboost.FlutterHostFragmentActivity',
-            'com.hellobike.moped.platform.flutter.activity.OhoRidingBoostActivity',
+          activityIds: 'com.hellobike.bundlelibrary.web.WebActivity',
+          excludeMatches: [
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] +n TextView[text="明日再来"]', //261217，排除 明日再来
+            'View > Image + View > TextView[text="签到"][clickable=true][visibleToUser=true]', //261217，新IDS，签到
+            'View > Image[text="请点击下方按钮，立即签到"] + View > TextView[text="签到"][clickable=true][visibleToUser=true]', //261217，排除 签到3
           ],
-          anyMatches:
-            'View > @View[clickable=false][visibleToUser=true] + ImageView +(2,3) View[desc="按住滑块，拖到右边还车"]',
+          matches:
+            'View > TextView[text="任意完成以下订单，回来领奖励金"] +n TextView[text="知道了"][clickable=true][visibleToUser=true]',
         },
       ],
     },

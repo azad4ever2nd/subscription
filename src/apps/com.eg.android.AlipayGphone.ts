@@ -381,7 +381,7 @@ export default defineGkdApp({
     {
       key: 19,
       name: '弹窗，各种弹窗，有名字的按钮',
-      desc: '261107，fastQuery=false，添加 返回会场，邀请你，去抢购，位置权限，不感兴趣，添加到桌面首页，',
+      desc: '261217，fastQuery=false，添加 返回会场，邀请你，去抢购，位置权限，不感兴趣，添加到桌面首页，',
       rules: [
         {
           resetMatch: 'match',
@@ -390,6 +390,7 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           anyMatches: [
+            'Dialog > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >  View > Button[text="导流权益"]', //261217，弹窗，
             'View > View > TextView[text="确定用5000碰金币兑换吗"] +n TextView[text="我再想想"] + TextView[text="确认兑换"][clickable=true][visibleToUser=true]', //弹窗，碰金币兑换，确认兑换
             'View > View > TextView[text="确定用2000碰金币兑换吗"] +n TextView[text="我再想想"] + TextView[text="确认兑换"][clickable=true][visibleToUser=true]',
             'View > View > TextView[text="确定用1680碰金币兑换吗"] +n TextView[text="我再想想"] + TextView[text="确认兑换"][clickable=true][visibleToUser=true]',
