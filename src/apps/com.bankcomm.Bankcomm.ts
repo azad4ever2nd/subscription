@@ -117,7 +117,7 @@ export default defineGkdApp({
     {
       key: 7,
       name: '领券中心,信用卡专享好券，还款红包',
-      desc: '261128，更新布局，',
+      desc: '261217，更新布局，',
       rules: [
         {
           resetMatch: 'match',
@@ -127,6 +127,7 @@ export default defineGkdApp({
           actionMaximum: 3,
           activityIds: 'com.bankcomm.module.biz.webcontainer.BCMHtml5Activity',
           anyMatches: [
+            'View > View > TextView[text="信用卡"] + TextView[text="专享好券"] + View >  View > View > Image[text="立即领取"]', //261217，
             'View > View > TextView[text="信用卡"] + TextView[text="专享好券"] + View >  View > View > Image[text="立即领取"][clickable=true]', //261128，布局有变，[clickable=true][visibleToUser=true]
             'View > View > TextView[text="信用卡"] + TextView[text="专享好券"] +n View >  View > View > Image[text="立即领取"]', //261128，布局有变，[clickable=true][visibleToUser=true]
             //'TextView[text="专享好券"] - TextView[text="信用卡"] < View + View > View > View > Image[text="立即领取"]',

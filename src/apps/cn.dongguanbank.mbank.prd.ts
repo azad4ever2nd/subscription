@@ -133,15 +133,19 @@ export default defineGkdApp({
     {
       key: 9,
       name: '周四秒杀活动，第二步，提交订单',
-      desc: '260910',
+      desc: '261217',
       rules: [
         {
           resetMatch: 'match',
           action: 'clickCenter',
-          actionCd: 0,
+          actionCd: 300,
           order: -1,
-          forcedTime: 2000,
+          forcedTime: 3000,
+          actionMaximum: 1,
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
+          excludeMatches: [
+            'Dialog > TextView[text="去支付？"] + View > Button[text="确认"][clickable=true][visibleToUser=true]',
+          ],
           matches:
             'WebView[text="提交订单"] > View > View > Button[text="提交订单"][clickable=true][visibleToUser=true]',
         },
@@ -150,14 +154,14 @@ export default defineGkdApp({
     {
       key: 10,
       name: '弹窗，周四秒杀活动，第三步，提交订单后 确认',
-      desc: '260910',
+      desc: '261217',
       rules: [
         {
           resetMatch: 'match',
           action: 'clickCenter',
           actionCd: 300,
           order: -2,
-          forcedTime: 2000,
+          forcedTime: 4000,
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
           matches:
             'Dialog > TextView[text="去支付？"] + View > Button[text="确认"][clickable=true][visibleToUser=true]',
@@ -167,14 +171,12 @@ export default defineGkdApp({
     {
       key: 11,
       name: '周四秒杀活动，第四步，兑换',
-      desc: '260910',
+      desc: '261217',
       rules: [
         {
           resetMatch: 'match',
           action: 'clickCenter',
-          actionCd: 300,
-          order: -3,
-          forcedTime: 1000,
+          forcedTime: 5000,
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
           matches:
             'WebView[text="积分商城兑换"] > View > View > View > View > View > Button[text="兑换"][clickable=true][visibleToUser=true]',
