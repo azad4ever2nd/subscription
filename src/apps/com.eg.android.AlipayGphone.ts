@@ -1011,10 +1011,14 @@ export default defineGkdApp({
       rules: [
         {
           resetMatch: 'match',
+          actionCd: 700,
+          forcedTime: 3000,
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverTransActivity$Main',
-          anyMatches:
+          anyMatches: [
+            'Dialog > View > View > @Button[text="关闭"][clickable=true][visibleToUser=true] - View > Button[text="我知道了"]', //261218，弹窗，未中奖，我知道了，关闭
             'Button[clickable=true][text="我知道了"] <n View + Button[clickable=true][visibleToUser=true][text="关闭"]',
+          ],
         },
       ],
     },
