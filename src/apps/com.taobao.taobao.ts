@@ -69,10 +69,12 @@ export default defineGkdApp({
     {
       key: 5,
       name: '签到红包',
-      desc: '261007，添加 立即使用，删除聊天，消息通知，弹窗，领奖',
+      desc: '261219，添加 立即使用，删除聊天，消息通知，弹窗，领奖',
       rules: [
         {
+          resetMatch: 'match',
           anyMatches: [
+            'ListView > View > Image + View + Button[text="领取奖励"][clickable=true][visibleToUser=true]', //261219，领取奖励
             'View > View > Image[text="关闭"][clickable=true][visibleToUser=true]',
             'FrameLayout > FrameLayout > FrameLayout > View[desc="确认删除聊天吗？"] +n View[desc="删除"][clickable=true][visibleToUser=true]',
             'View > View > View > @Image[text="O1CN01eVP9R729P4urD3Wq4_!!6000000008059-2-tps-112-112"][clickable=true][visibleToUser=true] + TextView[text*="消息通知"] +n TextView[text="去开启"]',
@@ -90,7 +92,6 @@ export default defineGkdApp({
             'Dialog >n [text="关闭"]',
             'View > View > @TextView[clickable=true][visibleToUser=true] - View >n TextView[text="立即使用"]',
           ],
-          resetMatch: 'match',
           activityIds: [
             'com.taobao.themis.container.app.TMSActivity',
             'com.taobao.tao.welcome.Welcome',

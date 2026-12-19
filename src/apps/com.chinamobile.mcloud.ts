@@ -169,10 +169,13 @@ export default defineGkdApp({
     {
       key: 7,
       name: '获取验证码',
-      desc: '251205，领奖与获取验证码在同一页面，容易冲突',
+      desc: '261219，领奖与获取验证码在同一页面，容易冲突',
       rules: [
         {
-          matches: ['@[text="获得验证码"] + [text="确认办理"]'],
+          anyMatches: [
+            'View > View[id="smsCode"] > Button[text="获取验证码"][id="send"][clickable=true][visibleToUser=true]', //261219，弹窗，获取验证码
+            '@[text="获得验证码"] + [text="确认办理"]',
+          ],
           actionMaximum: 3,
           resetMatch: 'match',
           activityIds: [
@@ -261,7 +264,7 @@ export default defineGkdApp({
     {
       key: 13,
       name: '弹窗，做任务',
-      desc: '261211，排除转存资源',
+      desc: '261219，排除转存资源',
       rules: [
         {
           resetMatch: 'match',
@@ -276,6 +279,7 @@ export default defineGkdApp({
             'View > View > TextView + TextView[text="去上传"][clickable=true][visibleToUser=true]',
             'View > View > TextView + TextView[text="去体验"][visibleToUser=true]',
             'View > View > TextView[text="返回领奖"][clickable=true][visibleToUser=true]',
+            'WebView[text="智能抠图"] > View > View > TextView[text=""][clickable=true][visibleToUser=true] + @TextView[text=""][clickable=true][visibleToUser=true] + View > TextView[text="已为您优选美图秀秀能力进行处理"]', //261219，智能抠图，完成
             //'View > View > TextView[text="云端图片"][clickable=true][visibleToUser=true] + TextView[text="本地图片"]', //弹窗，AI消除，云端图片
           ],
         },

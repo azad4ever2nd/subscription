@@ -236,7 +236,7 @@ export default defineGkdApp({
 
     {
       key: 13,
-      name: '签到成功',
+      name: '小程序，签到成功',
       desc: '',
       rules: [
         {
@@ -254,7 +254,7 @@ export default defineGkdApp({
     },
     {
       key: 14,
-      name: '抽奖弹窗，谢谢参与，知道了',
+      name: '小程序，抽奖弹窗，谢谢参与，知道了',
       desc: '261031，未中奖，添加招商立减金',
       rules: [
         {
@@ -279,7 +279,7 @@ export default defineGkdApp({
     },
     {
       key: 15,
-      name: '0元购，立即抢购',
+      name: '小程序，0元购，立即抢购',
       desc: '260621',
       rules: [
         {
@@ -299,7 +299,7 @@ export default defineGkdApp({
     },
     {
       key: 16,
-      name: '0元购上限+抢光',
+      name: '小程序，0元购上限+抢光',
       desc: '260621',
       rules: [
         {
@@ -322,7 +322,7 @@ export default defineGkdApp({
     },
     {
       key: 17,
-      name: '0元购上限',
+      name: '小程序，0元购上限',
       desc: '260621',
       rules: [
         {
@@ -342,7 +342,7 @@ export default defineGkdApp({
     },
     {
       key: 18,
-      name: '0元购已抢光',
+      name: '小程序，0元购已抢光',
       desc: '260621',
       rules: [
         {
@@ -362,7 +362,7 @@ export default defineGkdApp({
     },
     {
       key: 19,
-      name: '暂不领取权益',
+      name: '小程序，暂不领取权益',
       desc: 'D,双标卡权益',
       rules: [
         {
@@ -381,7 +381,7 @@ export default defineGkdApp({
     },
     {
       key: 20,
-      name: '弹窗，会员惊喜开学季',
+      name: '小程序，弹窗，会员惊喜开学季',
       desc: '261108，添加 U惠湖北弹窗',
       rules: [
         {
@@ -406,7 +406,7 @@ export default defineGkdApp({
     },
     {
       key: 21,
-      name: '幸运扭蛋机，0次抽奖机会，返回',
+      name: '小程序，幸运扭蛋机，0次抽奖机会，返回',
       desc: '260913',
       rules: [
         {
@@ -429,12 +429,12 @@ export default defineGkdApp({
     },
     {
       key: 22,
-      name: '弹窗，签到，去抽奖',
-      desc: '261211',
+      name: '小程序，弹窗，签到，去抽奖',
+      desc: '261219',
       rules: [
         {
           actionDelay: 500,
-          forcedTime: 3000,
+          forcedTime: 6000,
           resetMatch: 'match',
           activityIds: [
             'com.unionpay.liteapp.app.UPLiteAppActivity0',
