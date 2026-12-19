@@ -7,7 +7,7 @@ export default defineGkdApp({
     {
       key: 1,
       name: '滑块验证',
-      desc: '261118',
+      desc: '261219',
       rules: [
         {
           resetMatch: 'match',
@@ -24,8 +24,10 @@ export default defineGkdApp({
             duration: 1000, //滑动时长
           },
           activityIds: '.security.open.middletier.fc.ui.ContainerActivity',
-          anyMatches:
+          anyMatches: [
+            'TextView[text="亲，请拖动下方滑块完成验证"] + TextView[text="通过验证以确保正常访问"] + View > View > View > View', //261219
             'TextView[text="通过验证以确保正常访问"] + View > View > View > View',
+          ],
         },
       ],
     },

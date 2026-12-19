@@ -130,9 +130,8 @@ export default defineGkdApp({
             '[text="移动云盘云朵中心"] [text="蜜雪冰城"] + [text*="券"] + * + *',
           ],
           resetMatch: 'match',
-          activityIds: [
+          activityIds:
             'com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity',
-          ],
         },
       ],
     },
@@ -145,9 +144,8 @@ export default defineGkdApp({
           matches: ['[text="兑换奖品"] Button[text="1云朵抢"]'],
           actionMaximum: 2,
           resetMatch: 'match',
-          activityIds: [
+          activityIds:
             'com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity',
-          ],
         },
       ],
     },
@@ -160,9 +158,8 @@ export default defineGkdApp({
           matches: ['@[text="获取验证码"] + [text="取消"] + [text="确认兑换"]'],
           actionMaximum: 1,
           resetMatch: 'match',
-          activityIds: [
+          activityIds:
             'com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity',
-          ],
         },
       ],
     },
@@ -178,9 +175,8 @@ export default defineGkdApp({
           ],
           actionMaximum: 3,
           resetMatch: 'match',
-          activityIds: [
+          activityIds:
             'com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity',
-          ],
         },
       ],
     },
@@ -354,6 +350,20 @@ export default defineGkdApp({
     },
     {
       key: 18,
+      name: '返回',
+      desc: '261219',
+      rules: [
+        {
+          action: 'back',
+          resetMatch: 'match',
+          activityIds: '.client.component.web.H5WebViewMainActivity',
+          matches:
+            'WebView[text="智能抠图"][visibleToUser=true] > View > View > TextView[text="已帮您保存到：[文件-AI空间-其他AI工具-智能抠图] 啦"][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 19,
       name: '开启通知',
       desc: '251205',
       rules: [
@@ -368,7 +378,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 19,
+      key: 20,
       name: '弹窗',
       desc: '251118，增加开启通知',
       rules: [
@@ -384,7 +394,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 20,
+      key: 21,
       name: '发现新版本',
       desc: '251208',
       rules: [
@@ -394,14 +404,13 @@ export default defineGkdApp({
           ],
           fastQuery: true,
           resetMatch: 'match',
-          activityIds: [
+          activityIds:
             'com.chinamobile.mcloud.client.ui.setting.UpgradeActivity',
-          ],
         },
       ],
     },
     {
-      key: 21,
+      key: 22,
       name: '服务通知，X掉',
       desc: '260702',
       rules: [
@@ -415,7 +424,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 22,
+      key: 23,
       name: 'AI相机任务，前往查看',
       desc: '261212',
       rules: [
@@ -431,7 +440,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 23,
+      key: 24,
       name: 'AI相机任务，完成并上传',
       desc: '261216',
       rules: [
