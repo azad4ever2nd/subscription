@@ -510,7 +510,7 @@ export default defineGkdApp({
     {
       key: 21,
       name: '弹窗，各种弹窗，X掉2',
-      desc: '261212，fastQuery=false，clickable=true，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
+      desc: '261220，fastQuery=false，clickable=true，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
       rules: [
         {
           resetMatch: 'match',
@@ -530,6 +530,7 @@ export default defineGkdApp({
             'View > View > @TextView[text.length=0][clickable=true][visibleToUser=true] - View > TextView[text="银行卡支付红包"] + View + TextView[text="已发放至「我的奖励」"]',
             'View > View > @TextView[text.length=0][clickable=true][visibleToUser=true] - View > TextView[text="立即翻倍"]',
             'View > View > @TextView[clickable=true][visibleToUser=true] +2 View > TextView[text="完成得金币，可兑换消费红包当钱花"]', //金币暴涨
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] - View > TextView[text="立即攒下"]', //261220，弹窗，体验金领取成功，立即攒下，X掉
             'View > @TextView[text=""][clickable=true][visibleToUser=true] - View > View > View > View > View >   TextView[text^="奖励已发放至"]', //261210，弹窗，余额宝好福利，最高88银行卡支付红包，X掉
             'View > @TextView[clickable=true][visibleToUser=true] - View > View > View > View > View > TextView[text="已发放至「我的奖励」"]', //恭喜获得攒钱节专属福利，这个顺序必须低于上面的 获得财运红包
             'View > @TextView[clickable=true][visibleToUser=true] - View > View > TextView[text="已发放至「我的奖励」"]', //获得财运红包

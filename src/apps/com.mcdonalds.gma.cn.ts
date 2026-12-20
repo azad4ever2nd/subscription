@@ -215,5 +215,33 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 15,
+      name: '弹窗，开心收下，晒一晒，X掉',
+      desc: '261220',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.mcd.user.activity.BadgeStudioActivity',
+          matches:
+            'ViewGroup > TextView[text="开心收下"][visibleToUser=true] + TextView[text="晒一晒"][visibleToUser=true] + ImageView[vid="tv_badge_dialog_close"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 16,
+      name: '弹窗，去装扮，去分享，返回',
+      desc: '261220',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.mcd.user.activity.BadgeDetailActivity',
+          matches:
+            '@ImageView[vid="back_btn"][desc="麦当劳"][clickable=true][visibleToUser=true] < ViewGroup +n TextView[text="去装扮"][clickable=true][visibleToUser=true] + TextView[text="去分享"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

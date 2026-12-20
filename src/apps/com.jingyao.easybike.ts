@@ -100,13 +100,14 @@ export default defineGkdApp({
     {
       key: 6,
       name: '弹窗，位置权限已关闭，稍后再说',
-      desc: '261213，添加 首页领取奖励 ',
+      desc: '261220，添加 首页领取奖励 ',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
           activityIds: 'com.hellobike.atlas.business.portal.PortalActivity',
           anyMatches: [
+            'RelativeLayout > RelativeLayout + ImageView[vid="ivClose"][clickable=true][visibleToUser=true]', //261220，弹窗，领奖成功，X掉
             'TextView[text^="位置权限已关闭"] <<n FrameLayout + ScrollView > LinearLayout > @Button[text="稍后再说"][id="android:id/button2"][clickable=true][visibleToUser=true] + Button[text="去授权"][id="android:id/button1"][clickable=true][visibleToUser=true]',
             '[vid="alertTitle"][text*="权限"] <<n * +n * [id="android:id/button2"][text="稍后再说"]',
             '[text="单车"] - [text^="+"] - ImageView <<n * +n * >2 [text="领取"]',
@@ -116,23 +117,6 @@ export default defineGkdApp({
     },
     {
       key: 7,
-      name: '奖励金入口',
-      desc: 'D，260615',
-      rules: [
-        {
-          fastQuery: true,
-          resetMatch: 'app',
-          actionMaximum: 1,
-          activityIds: 'com.hellobike.atlas.business.portal.PortalActivity',
-          anyMatches: [
-            'ViewGroup > ViewGroup > @ViewGroup[clickable=true] > ViewGroup > TextView[text="奖励金"]',
-            '@ViewGroup[clickable=true] [text="奖励金"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 8,
       name: '哈啰还不知道您在哪里',
       desc: '261026，添加 消息通知，添加 骑行任务弹窗',
       rules: [
@@ -150,7 +134,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 9,
+      key: 8,
       name: '月卡弹窗',
       desc: '260807，添加车主福利弹窗，IDS，哈罗快送跑腿弹窗',
       rules: [
@@ -168,7 +152,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 10,
+      key: 9,
       name: '弹窗，系统定位服务已关闭，取消',
       desc: '260928，添加matchroo测试，添加打开定位服务，,添加IDS,消息通知 com.hellobike.business.hitch.common.home.HLPHHomeActivity',
       rules: [
@@ -188,6 +172,30 @@ export default defineGkdApp({
             'RelativeLayout > @ImageView[clickable=true][visibleToUser=true] + FrameLayout > TextView[text^="允许哈啰出行使用你的定位" || text$="定位服务"]',
             'RelativeLayout > TextView[text="开启消息通知"] + TextView[vid="ivClose"][clickable=true][visibleToUser=true][text.length=1]',
             '[text^="请打开定位服务"] <<n * +n * [text="取消"][clickable=true][visibleToUser=true]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 10,
+      name: '单单返1',
+      desc: '261220',
+      rules: [
+        {
+          resetMatch: 'match',
+          //fastQuery: true,
+          //resetMatch: 'app',
+          //actionMaximum: 1,
+          activityIds: 'com.hellobike.atlas.business.portal.PortalActivity',
+          excludeMatches: [
+            'RelativeLayout > RelativeLayout + ImageView[vid="ivClose"][clickable=true][visibleToUser=true]', //261220，排除 弹窗，领奖成功，X掉
+          ],
+          anyMatches: [
+            'View > @View[text=""][childCount=3][clickable=true][visibleToUser=true] > TextView + TextView[text.length>1] + TextView[text="单单返"]', //261220，单单返，有奖励的有数字，childcount=3
+            //name: '奖励金入口'
+            //desc: 'D，260615',
+            //'ViewGroup > ViewGroup > @ViewGroup[clickable=true] > ViewGroup > TextView[text="奖励金"]',
+            //'@ViewGroup[clickable=true] [text="奖励金"]',
           ],
         },
       ],
@@ -334,7 +342,7 @@ export default defineGkdApp({
     },
     {
       key: 18,
-      name: '单单返',
+      name: '单单返2',
       desc: '260925，改进单单返BUG，数字TextView+单单返，图标Image+单单返，clik无反应就clickCenter',
       rules: [
         {
