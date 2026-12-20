@@ -54,11 +54,15 @@ export default defineGkdApp({
     },
     {
       key: 4,
-      name: '我知道了',
-      desc: '260220',
+      name: '弹窗，我知道了',
+      desc: '261220',
       rules: [
         {
-          matches: ['[text="我知道了"]'],
+          anyMatches: [
+            'Dialog > View > TextView[text="基金模拟体验金"] + TextView[text="点击领取"][clickable=true][visibleToUser=true]', //261220，弹窗，抽奖，点击领取
+            'Dialog > View > TextView[text^="兑换码"] + TextView[text="一键复制"][clickable=true][visibleToUser=true]', //261220，弹窗，抽奖，一键复制
+            '[text="我知道了"]',
+          ],
           resetMatch: 'match',
           activityIds:
             'cn.com.spdb.mobilebank.per.activity.web.stage.StageOutLinkActivity',
@@ -103,8 +107,8 @@ export default defineGkdApp({
         {
           resetMatch: 'match',
           forcedTime: 3000,
-          actionCd: 8000,
-          actionMaximum: 1,
+          actionCd: 5000,
+          actionMaximum: 4,
           excludeMatches: [
             'TextView[text="交易确认"] <<n View + View > View > Button[text="取消"] + Button[text="确定"][clickable=true][visibleToUser=true]', //261210，弹窗，交易确认，确定
             'View > View + View > RadioButton[text="活动奖励发放至银行卡"][checked=true][visibleToUser=true][clickable=true]', //261210，排除 活动奖励发放至银行卡
@@ -126,7 +130,7 @@ export default defineGkdApp({
         {
           resetMatch: 'match',
           forcedTime: 3000,
-          actionMaximum: 1,
+          //actionMaximum: 1,
           activityIds:
             'cn.com.spdb.mobilebank.per.activity.web.stage.StageCommonWebActivity',
           excludeMatches: [
