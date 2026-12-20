@@ -898,7 +898,7 @@ export default defineGkdApp({
     {
       key: 42,
       name: '弹窗，工行相关，X掉2，',
-      desc: '261212，添加 活动未开始，我知道了，红色打卡，宁波，朴朴，动卡空间，内蒙工行，贵阳工行，工行余姚，湘约工行，贵州工行，已参加过',
+      desc: '261220，添加 活动未开始，我知道了，红色打卡，宁波，朴朴，动卡空间，内蒙工行，贵阳工行，工行余姚，湘约工行，贵州工行，已参加过',
       rules: [
         {
           resetMatch: 'match',
@@ -971,6 +971,7 @@ export default defineGkdApp({
             'View > View > @TextView[clickable=true][visibleToUser=true] -n View > TextView[text="谢谢参与"]',
             'Dialog > TextView[text="谢谢参与"] + TextView + @View[clickable=true][visibleToUser=true] > TextView[text.length=1]',
             'View > View > @TextView[clickable=true][visibleToUser=true] - View > TextView[text="立即前往"]', //谢谢参与
+            'View > View > TextView[text="不同意"] + Button[text="同意并继续"][clickable=true][visibleToUser=true]', //261220，弹窗，同意并继续
           ],
         },
       ],

@@ -356,7 +356,7 @@ export default defineGkdApp({
     {
       key: 18,
       name: '弹窗，各种弹窗，关闭弹窗',
-      desc: '261119，fastQuery=false',
+      desc: '261220，fastQuery=false',
       rules: [
         {
           resetMatch: 'match',
@@ -365,6 +365,8 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           anyMatches: [
+            'Dialog[text="恭喜获得大牌爆品"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261220，弹窗，疯狂碰友节抽奖
+            'Dialog[text="去抽更多福利"] > Button[text="关闭"][clickable=true][visibleToUser=true]', ////261220，弹窗，疯狂碰友节抽奖
             'Dialog > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去了解" || text="去开通"]',
             'Dialog > View > View > @Button[clickable=true][visibleToUser=true][text="关闭"] - View >n TextView[text="去抢购"]',
             'Dialog[text="兑换成功！"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View TextView[text^="兑换成功"]', //碰金币兑换成功

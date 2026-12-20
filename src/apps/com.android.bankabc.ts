@@ -385,6 +385,19 @@ export default defineGkdApp({
     },
     {
       key: 26,
+      name: '弹窗，受理详情，继续缴费，返回抽奖页面',
+      desc: '',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
+          matches:
+            'View > View > View[text="继续缴费"] + View[text="返回抽奖页面"][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 27,
       name: '开启消息通知',
       desc: '260726',
       rules: [
