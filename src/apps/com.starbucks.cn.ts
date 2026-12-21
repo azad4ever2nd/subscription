@@ -17,5 +17,18 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 2,
+      name: '弹窗，新版本，暂不升级',
+      desc: '261221',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: '.home.revamp.RevampMainActivity',
+          matches:
+            'ViewGroup Button[text="暂不升级"][vid="negative"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });
