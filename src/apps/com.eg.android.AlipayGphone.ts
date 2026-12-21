@@ -460,7 +460,7 @@ export default defineGkdApp({
     {
       key: 20,
       name: '弹窗，各种弹窗，X掉1',
-      desc: '261212，fastQuery=false，clickable=false，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
+      desc: '261221，fastQuery=false，clickable=false，添加 神券五六天，签到成功，开通碰一下，推送服务，查询账单，返回领奖，到桌面，银行卡抽奖，升级月利宝',
       rules: [
         {
           resetMatch: 'match',
@@ -491,6 +491,7 @@ export default defineGkdApp({
             'View > @TextView[clickable=false][visibleToUser=true] - View > View > View >n TextView[text="已发放至「我的奖励」"]',
             'View > @TextView[clickable=false][visibleToUser=true] - View > TextView[text*="次抽奖机会！"] + TextView[text="天天来天天抽，抽抽必中"]',
             'View >  TextView[text="兑换成其他福利"] + TextView[clickable=false][visibleToUser=true]',
+            'TextView[text="开心收下"] <<n View + View[childCount=1] > Image[childCount=0][text=""][clickable=false][visibleToUser=true]', //261221，弹窗，开心收下，X掉
             'TextView[text="立即攒下"] <n View + TextView[text.length=0][clickable=false][visibleToUser=true]',
             'TextView[text="确认要离开吗？"] < View - View > Image[clickable=false][visibleToUser=true]',
             'TextView[text="学知识领福利"] <n View + TextView[text="兑换成其他福利"] + TextView[clickable=false][visibleToUser=true]',

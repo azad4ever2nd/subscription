@@ -454,5 +454,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 25,
+      name: '手机图片，新建文件夹，确认',
+      desc: '261221',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.mcloud.upload.selector.ui.NDCloudPathActivity',
+          matches:
+            'LinearLayout > LinearLayout[vid="ll_create_new_folder"] + TextView[text="确认"][vid="btn_ok"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

@@ -6,7 +6,7 @@ export default defineGkdApp({
     {
       key: 1,
       name: '立即签到',
-      desc: '261202',
+      desc: '261221',
       rules: [
         {
           resetMatch: 'match',
@@ -14,6 +14,9 @@ export default defineGkdApp({
           //matchDelay: 1000,
           forcedTime: 3000,
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
+          excludeMatches: [
+            'View > TextView[text="还没有补签机会 快去完成任务领取吧"] +3 Button[text="close"][clickable=true][visibleToUser=true]', //261221，排除 兑换补签
+          ],
           anyMatches: [
             'WebView > View > View > @View[clickable=true][visibleToUser=true] > [text="立即签到"][visibleToUser=true]',
             'View > @View[clickable=true][visibleToUser=true] > TextView[text="立即签到"][visibleToUser=true]',
