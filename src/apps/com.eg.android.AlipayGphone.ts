@@ -859,7 +859,7 @@ export default defineGkdApp({
     {
       key: 37,
       name: '小程序，各种弹窗，X掉1',
-      desc: '261219，fastquery=false,clickable=false,添加 排除误点去使用，明天不断签提醒，签到提醒，做任务领幸运星，领取奖励，排除红包卡券误点，闪购，超级吃货卡体验版，闪购签到，闪购小程序，添加到首页，添加 生活缴费',
+      desc: '261221，fastquery=false,clickable=false,添加 排除误点去使用，明天不断签提醒，签到提醒，做任务领幸运星，领取奖励，排除红包卡券误点，闪购，超级吃货卡体验版，闪购签到，闪购小程序，添加到首页，添加 生活缴费',
       rules: [
         {
           resetMatch: 'match',
@@ -873,6 +873,7 @@ export default defineGkdApp({
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$App04',
           ],
           anyMatches: [
+            'View > View > TextView[text="1张"] + TextView[text="券码信息"] + TextView[text$="复制"]', //261221，弹窗，复制券码
             'TextView[text="立即使用"] <<n View + View[childCount=1] > View[childCount=1] > TextView[text=""][clickable=false][visibleToUser=true]', //261219，弹窗，闪购，立即使用，X掉
             'TextView[id="mgj7nt7dyk5e6"] <<n View + View[childCount=1] > View[childCount=1] > TextView[text=""][clickable=false][visibleToUser=true]', //261219，弹窗，闪购，立即使用改成 id了
             'View > View > View + @View[clickable=false][visibleToUser=true] > TextView[text="登录后可抢红包"]', //261118,弹窗，爆红包可使用，X掉

@@ -90,16 +90,14 @@ export default defineGkdApp({
     },
     {
       key: 6,
-      name: '跳转 荆楚潮玩',
-      desc: '261111',
+      name: '已领完，返回',
+      desc: '261221',
       rules: [
         {
-          resetMatch: 'app',
-          actionMaximum: 1,
-          fastQuery: true,
-          activityIds: 'com.mc10086.cmcc.view.tabs.AppTabFragment',
+          activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
+          action: 'back',
           matches:
-            'LinearLayout > ImageView[vid="native_js10_simple_pic"][clickable=true][visibleToUser=true]',
+            'View > View > Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"]',
         },
       ],
     },
@@ -390,6 +388,20 @@ export default defineGkdApp({
             'View > View > TextView + EditText + Button[text="获取验证码"][clickable=true][visibleToUser=true]', //261208，弹窗，获取验证码
             'View > View > TextView[text="温馨提示"] + TextView + View > TextView[text="获取验证码"][clickable=true][visibleToUser=true]',
           ],
+        },
+      ],
+    },
+    {
+      key: 24,
+      name: '弹窗，协议更新，已阅读并同意',
+      desc: '261221',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.cmccit.loginmodule.ac.LoginActivity',
+          matches:
+            'ViewGroup > TextView[vid="content"] + Button[text="取消关闭"] + Button[text="已阅读并同意"][vid="btn_sure"][clickable=true][visibleToUser=true]',
         },
       ],
     },

@@ -80,7 +80,7 @@ export default defineGkdApp({
     {
       key: 3,
       name: '菜单，识别图中的二维码',
-      desc: '261013，添加 勾选人脸验证',
+      desc: '261221，添加 勾选人脸验证',
       rules: [
         {
           fastQuery: true,
@@ -88,6 +88,7 @@ export default defineGkdApp({
           actionDelay: 2000,
           activityIds: 'com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI',
           anyMatches: [
+            'Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"] - Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] <<n FrameLayout + FrameLayout >n Button[vid="actionbar_up_indicator"]', //261221，移动抢话费券，已抢完，X掉
             'View > View > TextView[text="人脸验证"] +n View > View > CheckBox[checked=false][clickable=true][visibleToUser=true]',
             '@LinearLayout[clickable=true][visibleToUser=true] > LinearLayout > LinearLayout > TextView[text="识别图中的二维码"]',
             '[text="识别图中的二维码"]',
@@ -271,13 +272,14 @@ export default defineGkdApp({
     {
       key: 14,
       name: '弹窗，华夏银行立减金领取',
-      desc: '261129，clickable=true，添加 闲鱼链接，右上角三点菜单',
+      desc: '261221，clickable=true，添加 闲鱼链接，右上角三点菜单',
       rules: [
         {
           resetMatch: 'match',
           actionMaximum: 1,
           activityIds: 'com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI',
           anyMatches: [
+            'View > TextView[text="一键登录"] + TextView + View > @TextView[text=""][clickable=true][visibleToUser=true] + TextView[text="查看并同意"]', //261221，弹窗，一键登录，勾选 同意
             'WebView[text="财富相伴，年终有礼"] > View > View + TextView[clickable=true][visibleToUser=true]', //261129，弹窗，光大，年终有礼，X掉
             'View > TextView[clickable=true][visibleToUser=true] + View > Button[text="我知道了"][clickable=true][visibleToUser=true]',
             'WebView[text="中国光大银行"] <<n FrameLayout + FrameLayout >n  ImageView[desc="更多信息"][clickable=true][visibleToUser=true]', //261110，光大银行，右上角三角菜单
