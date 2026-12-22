@@ -90,14 +90,17 @@ export default defineGkdApp({
     },
     {
       key: 6,
-      name: '已领完，返回',
-      desc: '261221',
+      name: '弹窗，浏览器打开',
+      desc: '261222',
       rules: [
         {
+          fastQuery: true,
+          resetMatch: 'match',
           activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
-          action: 'back',
-          matches:
-            'View > View > Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"]',
+          anyMatches: [
+            'Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"] - Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] <<n LinearLayout + RelativeLayout Button[vid="title_close_btn"][desc="关闭"]', //261222，话费券抢完，X掉
+            'RelativeLayout > Button[text="浏览器打开"][vid="dialog_btn2"][clickable=true][visibleToUser=true]',
+          ],
         },
       ],
     },
@@ -318,19 +321,17 @@ export default defineGkdApp({
     },
     {
       key: 19,
-      name: '弹窗，浏览器打开',
-      desc: '261112',
+      name: '占位，已领完，返回',
+      desc: '261221',
       rules: [
         {
-          fastQuery: true,
-          resetMatch: 'match',
           activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
+          action: 'back',
           matches:
-            'RelativeLayout > Button[text="浏览器打开"][vid="dialog_btn2"][clickable=true][visibleToUser=true]',
+            'View > View > Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] + Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"]',
         },
       ],
     },
-
     {
       key: 20,
       name: '弹窗，签到成功，去使用，X掉',
@@ -378,13 +379,14 @@ export default defineGkdApp({
     {
       key: 23,
       name: '弹窗，获取验证码，',
-      desc: '261208',
+      desc: '261222',
       rules: [
         {
           resetMatch: 'match',
-          actionCd: 2000,
+          forceTime: 3000,
           activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
           anyMatches: [
+            'View > View > TextView + EditText + TextView[text="获取验证码"][clickable=true][visibleToUser=true]', //261222，弹窗，获取验证码
             'View > View > TextView + EditText + Button[text="获取验证码"][clickable=true][visibleToUser=true]', //261208，弹窗，获取验证码
             'View > View > TextView[text="温馨提示"] + TextView + View > TextView[text="获取验证码"][clickable=true][visibleToUser=true]',
           ],

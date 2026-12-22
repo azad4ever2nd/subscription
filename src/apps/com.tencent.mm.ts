@@ -88,7 +88,7 @@ export default defineGkdApp({
           actionDelay: 2000,
           activityIds: 'com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI',
           anyMatches: [
-            'Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"] - Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] <<n FrameLayout + FrameLayout >n Button[vid="actionbar_up_indicator"]', //261221，移动抢话费券，已抢完，X掉
+            //'Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"] - Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] <<n FrameLayout + FrameLayout >n Button[vid="actionbar_up_indicator"]', //261221，移动抢话费券，已抢完，X掉
             'View > View > TextView[text="人脸验证"] +n View > View > CheckBox[checked=false][clickable=true][visibleToUser=true]',
             '@LinearLayout[clickable=true][visibleToUser=true] > LinearLayout > LinearLayout > TextView[text="识别图中的二维码"]',
             '[text="识别图中的二维码"]',
@@ -98,6 +98,25 @@ export default defineGkdApp({
     },
     {
       key: 4,
+      name: '话费券已抢完，X掉',
+      desc: '261222',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI',
+          anyMatches: [
+            'Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"] - Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] <<n FrameLayout + FrameLayout >n Button[vid="actionbar_up_indicator"]', //261221，移动抢话费券，已抢完，X掉
+            //name: '需要获取你的地理位置，否，',
+            //desc: 'D，251231，先不启用避免误杀',
+            //[text*="需要获取你的地理位置"] <<n * + * [vid="mm_alert_cancel_btn"][text="否"]
+            //activityIds: 'com.tencent.mm.plugin.webview.stub.WebViewStubTempUI'
+          ],
+        },
+      ],
+    },
+    {
+      key: 5,
       name: '弹窗，建行社保卡活动公告，X掉',
       desc: '261016',
       rules: [
@@ -114,7 +133,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 5,
+      key: 6,
       name: '建行社保卡，勾选同意',
       desc: '261016，添加 非建行社保卡活动',
       rules: [
@@ -131,7 +150,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 6,
+      key: 7,
       name: '建行社保卡，勾选同意后，立即参与',
       desc: '261022',
       rules: [
@@ -148,7 +167,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 7,
+      key: 8,
       name: '弹窗，建行社保卡活动，好的',
       desc: '261016',
       rules: [
@@ -165,7 +184,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 8,
+      key: 9,
       name: '湖北邮政e权益，达标1万元，抽奖',
       desc: '260918',
       rules: [
@@ -181,7 +200,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 9,
+      key: 10,
       name: '湖北邮政e权益，连续达标有豪礼，抽奖',
       desc: '260918，排除一万，绑卡交易满3天，绑卡交易满6天，绑卡交易满9天',
       rules: [
@@ -200,7 +219,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 10,
+      key: 11,
       name: '湖北邮政e权益，开始抽奖',
       desc: '260918',
       rules: [
@@ -219,7 +238,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 11,
+      key: 12,
       name: '湖北邮政e权益，抽奖弹窗，确认',
       desc: '260924，添加 绑定提示',
       rules: [
@@ -238,7 +257,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 12,
+      key: 13,
       name: '湖北邮政e权益，抽奖弹窗，碎片，返回',
       desc: '260831，',
       rules: [
@@ -255,7 +274,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 13,
+      key: 14,
       name: '湖北邮政e权益，抽奖弹窗，立减金，返回',
       desc: '260519，限18号打开，其余时间关闭',
       rules: [
@@ -270,7 +289,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 14,
+      key: 15,
       name: '弹窗，华夏银行立减金领取',
       desc: '261221，clickable=true，添加 闲鱼链接，右上角三点菜单',
       rules: [
@@ -289,7 +308,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 15,
+      key: 16,
       name: '碎片换好礼，25碎片换50立减券',
       desc: '261018',
       rules: [
@@ -304,7 +323,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 16,
+      key: 17,
       name: '碎片换好礼，50碎片换100立减券',
       desc: '261018',
       rules: [
@@ -319,7 +338,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 17,
+      key: 18,
       name: '弹窗，碎片兑换好礼，确定',
       desc: '261119',
       rules: [
@@ -329,20 +348,6 @@ export default defineGkdApp({
           anyMatches: [
             'View > View > TextView[text="取消"] + @TextView[text="确定"][clickable=true][visibleToUser=true] + TextView[text^="请及时兑换" && text$="过期失效"]', //261119，弹窗，碎片兑换好礼，确定
           ],
-        },
-      ],
-    },
-    {
-      key: 18,
-      name: '需要获取你的地理位置，否，',
-      desc: 'D，251231，先不启用避免误杀',
-      rules: [
-        {
-          fastQuery: true,
-          resetMatch: 'match',
-          activityIds: 'com.tencent.mm.plugin.webview.stub.WebViewStubTempUI',
-          matches:
-            '[text*="需要获取你的地理位置"] <<n * + * [vid="mm_alert_cancel_btn"][text="否"]',
         },
       ],
     },
@@ -1360,7 +1365,7 @@ export default defineGkdApp({
             'com.tencent.mm.plugin.appbrand.ui.AppBrandUI04',
             'com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI',
           ],
-          actionCd: 0,
+          actionCd: 200,
           resetMatch: 'match',
           matches: [
             'View > Image[text="1NZmP5zb7wI"] + @View[clickable=true] > Image[text="1LBYVwKptxS"]',
@@ -1376,7 +1381,7 @@ export default defineGkdApp({
       rules: [
         {
           resetMatch: 'match',
-          actionCd: 0,
+          actionCd: 100,
           excludeMatches: [
             'TextView[text*="提现券" || text="提现服务费折扣卡"]',
             'View > TextView[text*="金秋消费券"][visibleToUser=true]',
@@ -1435,6 +1440,7 @@ export default defineGkdApp({
       rules: [
         {
           resetMatch: 'match',
+          actionCd: 500,
           preKeys: [57],
           forcedTime: 3000,
           activityIds: [
@@ -2204,6 +2210,22 @@ export default defineGkdApp({
           activityIds: '.framework.app.UIPageFragmentActivity',
           matches:
             'TextView[text="放弃本次支付？"] <<n LinearLayout + LinearLayout > LinearLayout > @Button[text="放弃支付"][vid="mm_alert_cancel_btn"][visibleToUser=true] + ImageView + Button[text="继续支付"][vid="mm_alert_ok_btn"]',
+        },
+      ],
+    },
+    {
+      key: 90,
+      name: '需要获取你的地理位置，是',
+      desc: 'D，261222，先不启用避免误杀',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.tencent.mm.plugin.webview.stub.WebViewStubTempUI',
+          anyMatches: [
+            '[text*="需要获取你的地理位置"] <<n * + * [vid="mm_alert_ok_btn"][text="是"]', //是
+            '[text*="需要获取你的地理位置"] <<n * + * [vid="mm_alert_cancel_btn"][text="否"]', //否
+          ],
         },
       ],
     },

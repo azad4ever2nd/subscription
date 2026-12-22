@@ -380,5 +380,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 25,
+      name: '弹窗，请开启重要权限，以后再说',
+      desc: '261222',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.jd.lib.mylive.view.activity.VideoLiveRoomActivity',
+          matches:
+            'LinearLayout > TextView[text="请开启重要权限"] +n LinearLayout > @Button[text="以后再说"][clickable=true][visibleToUser=true] + Button[text="去开启"]',
+        },
+      ],
+    },
   ],
 });

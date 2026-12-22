@@ -224,17 +224,18 @@ export default defineGkdApp({
     {
       key: 12,
       name: '领取积分',
-      desc: '261202',
+      desc: '261222',
       rules: [
         {
           resetMatch: 'match',
           preKeys: [11],
           anyMatches: [
+            'View > View[childCount=1] > TextView[text^="领取" && text$="积分"][clickable=true][visibleToUser=true]', //261222，nova7新布局
             'View > View[childCount=1] > TextView[text^="领取" && text$="积分"][clickable=false][visibleToUser=true]', //261202，nova7新布局
             'TextView[text="我的订单"] <<n View  + View >n TextView[text^="领取" && text$="积分"][clickable=false][visibleToUser=true]', //261130，nova7布局
             '[text="赚更多积分"] <<n * -2 [text="每日签到"] <<n * [text^="领取"][text*="积分"]',
             'TextView[text="我的订单"] <<n View + View > View > View > View[index=parent.childCount.minus(1)] > TextView[text^="领取" && text$="积分"][clickable=true][visibleToUser=true]', //261122，nova7，领取积分
-            'View > View > View > View[index=parent.childCount.minus(1)] > TextView[text^="领取" && text$="积分"][clickable=true][visibleToUser=true]', //261123，nova7，领取积分，布局有变
+            //'View > View > View > View[index=parent.childCount.minus(1)] > TextView[text^="领取" && text$="积分"][clickable=true][visibleToUser=true]', //261123，nova7，领取积分，布局有变
             //'[text="我的订单"] <<n * + * >n [text^="领取" && text$="积分"]',
           ],
           activityIds:
@@ -356,7 +357,7 @@ export default defineGkdApp({
     {
       key: 18,
       name: '弹窗，各种弹窗，关闭弹窗',
-      desc: '261220，fastQuery=false',
+      desc: '261222，fastQuery=false',
       rules: [
         {
           resetMatch: 'match',
@@ -365,6 +366,8 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           anyMatches: [
+            'Dialog[text="你有补贴即将过期"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261222，弹窗，将过期，X掉
+            'Dialog[text="抽中1次AI砍价机会"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261222，弹窗，疯狂碰友节抽奖
             'Dialog[text="恭喜获得大牌爆品"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261220，弹窗，疯狂碰友节抽奖
             'Dialog[text="去抽更多福利"] > Button[text="关闭"][clickable=true][visibleToUser=true]', ////261220，弹窗，疯狂碰友节抽奖
             'Dialog > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去了解" || text="去开通"]',
@@ -859,7 +862,7 @@ export default defineGkdApp({
     {
       key: 37,
       name: '小程序，各种弹窗，X掉1',
-      desc: '261221，fastquery=false,clickable=false,添加 排除误点去使用，明天不断签提醒，签到提醒，做任务领幸运星，领取奖励，排除红包卡券误点，闪购，超级吃货卡体验版，闪购签到，闪购小程序，添加到首页，添加 生活缴费',
+      desc: '261222，fastquery=false,clickable=false,添加 排除误点去使用，明天不断签提醒，签到提醒，做任务领幸运星，领取奖励，排除红包卡券误点，闪购，超级吃货卡体验版，闪购签到，闪购小程序，添加到首页，添加 生活缴费',
       rules: [
         {
           resetMatch: 'match',
@@ -880,6 +883,7 @@ export default defineGkdApp({
             'TextView[text="开心收下"] <<n View + View > View > Image[clickable=false][visibleToUser=true]',
             '@Image[clickable=false][visibleToUser=true] < View - View > View > TextView[text="开心收下"]',
             'View > @TextView - View >5 TextView[text="开心收下"]',
+            'TextView[text="去使用"] <<n View + View + View[childCount=1] > View[childCount=1] > TextView[text=""][clickable=false][visibleToUser=true]', //261222，弹窗，闪购，送券和红包，新布局
             'View > View > TextView[text="立即添加"] - TextView[text="取消"] - View > TextView[text=""][clickable=false][visibleToUser=true]', //261216，弹窗，立即添加 到支付宝首页，X掉
             '@TextView[clickable=false][visibleToUser=true] - Image < View + TextView[text="取消"] + TextView[text="立即添加"]',
             '@TextView[clickable=false][visibleToUser=true] <2 View + TextView[text="取消"] + TextView[text="立即添加"]', //这两条有冲突
