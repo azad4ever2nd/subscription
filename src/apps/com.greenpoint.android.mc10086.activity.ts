@@ -383,7 +383,7 @@ export default defineGkdApp({
       rules: [
         {
           resetMatch: 'match',
-          forceTime: 3000,
+          forcedTime: 3000,
           activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
           anyMatches: [
             'View > View > TextView + EditText + TextView[text="获取验证码"][clickable=true][visibleToUser=true]', //261222，弹窗，获取验证码
