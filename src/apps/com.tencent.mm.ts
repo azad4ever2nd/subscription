@@ -1907,13 +1907,14 @@ export default defineGkdApp({
     {
       key: 74,
       name: '粟上皇，立即领取',
-      desc: '261014',
+      desc: '261223',
       rules: [
         {
           resetMatch: 'match',
           actionMaximum: 3,
           actionCd: 5000,
           anyMatches: [
+            'View > View > Image + TextView[text="摇一摇 有优惠"]', //261223，摇一摇
             'View > View > TextView[text*="武汉" && text*="10元无门槛"] + TextView + Button[text="立即领取 "][clickable=true][visibleToUser=true]',
             'View > View > TextView[text*="武汉" && text*="10元无门槛"] + View > View > Button[text="立即领取 "][clickable=true][visibleToUser=true]',
           ],

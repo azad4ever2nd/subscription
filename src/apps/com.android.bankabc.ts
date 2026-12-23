@@ -398,6 +398,35 @@ export default defineGkdApp({
     },
     {
       key: 27,
+      name: '纪念秒币，预约',
+      desc: '261223',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
+          excludeMatches: [
+            'View > View > @Button[text*="确定"][clickable=true][visibleToUser=true] - View > View[text="当前预约火爆，请稍后再试"]', //261223，排除 弹窗
+          ],
+          matches:
+            'View > View > @Button[text="预约"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 28,
+      name: '弹窗，当前预约火爆，请稍后再试，确定',
+      desc: '261223',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
+          matches:
+            'View > View > @Button[text*="确定"][clickable=true][visibleToUser=true] - View > View[text="当前预约火爆，请稍后再试"]', //261223，火爆，确定
+        },
+      ],
+    },
+    {
+      key: 29,
       name: '开启消息通知',
       desc: '260726',
       rules: [

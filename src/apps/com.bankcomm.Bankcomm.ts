@@ -689,7 +689,7 @@ export default defineGkdApp({
     {
       key: 42,
       name: '生活缴费，勾选 我已阅读并同意',
-      desc: '261208，添加 我已阅读并同意协议',
+      desc: '261223，添加 我已阅读并同意协议',
       rules: [
         {
           resetMatch: 'match',
@@ -700,6 +700,7 @@ export default defineGkdApp({
             'Dialog > TextView[text^="本人已阅读并知悉"] + View > Button[text="不同意"] + Button[text="已阅读并知悉"][clickable=true][visibleToUser=true]', //261208，弹窗，本人已阅读并知悉，已阅读并同意
             'Dialog > Button[text="我已阅读并同意协议"][clickable=true][visibleToUser=true]', //261208，弹窗，我已阅读并同意协议
             'WebView[text="缴费信息"] > View > TextView[text="未勾选我已阅读并同意多选框"][clickable=true][visibleToUser=true]', //261109，生活缴费，勾选同意
+            'View > View > @CheckBox[text="我已阅读"][checked=false][visibleToUser=true][clickable=true] + TextView', //261223，勾选同意
           ],
         },
       ],

@@ -49,5 +49,20 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 4,
+      name: '弹窗，当前参与人数较多，请稍后重试。知道了',
+      desc: '261223',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds:
+            'com.huawei.nfc.carrera.ui.bus.opencard.BindBusCardAddActivity',
+          matches:
+            'TextView[text="当前参与人数较多，请稍后重试。"] <<n ScrollView + LinearLayout > Button[text="知道了"][vid="ok"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

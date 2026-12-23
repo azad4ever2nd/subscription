@@ -358,7 +358,7 @@ export default defineGkdApp({
     {
       key: 18,
       name: '弹窗，各种弹窗，关闭弹窗',
-      desc: '261222，fastQuery=false',
+      desc: '261223，fastQuery=false',
       rules: [
         {
           resetMatch: 'match',
@@ -367,6 +367,7 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           anyMatches: [
+            'Dialog[text="支付补贴 今日有效"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261223，弹窗，X掉
             'Dialog[text="你有补贴即将过期"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261222，弹窗，将过期，X掉
             'Dialog[text="抽中1次AI砍价机会"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261222，弹窗，疯狂碰友节抽奖
             'Dialog[text="恭喜获得大牌爆品"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261220，弹窗，疯狂碰友节抽奖
