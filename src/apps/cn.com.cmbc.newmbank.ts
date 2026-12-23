@@ -103,5 +103,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 8,
+      name: '弹窗，阅读全部内容，已阅读并同意',
+      desc: '261223',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: '.activity.WebViewActivity',
+          matches:
+            'LinearLayout > TextView[text="请滑动至页面底部完整阅读全部内容"][vid="btn_tips"] + LinearLayout > TextView[text="不同意"] + TextView[text="已阅读并同意"][vid="btn_agree1"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

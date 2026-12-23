@@ -307,7 +307,7 @@ export default defineGkdApp({
     {
       key: 16,
       name: '弹窗，有排除规则，关闭',
-      desc: '261206，fastQuery=false，clickable=true，需要排除的放在这里，排除信用卡还款，排除活动页面',
+      desc: '261223，fastQuery=false，clickable=true，需要排除的放在这里，排除信用卡还款，排除活动页面',
       rules: [
         {
           resetMatch: 'match',
@@ -319,6 +319,8 @@ export default defineGkdApp({
             'TextView[text="转入金额"][visibleToUser=true]', //排除 输入金额界面，小数字键盘
             'Dialog >n View > Button[text="去完成" || text*="领取" || text="领奖励"]',
             'WebView[text="信用卡还款"][visibleToUser=true]',
+            'FrameLayout > TextView[text="信用卡还款"][visibleToUser=true]', //261223，新布局，排除
+            'TextView[text="信用卡还款"][visibleToUser=true]', //261223，新布局，排除
             'View > View > Button[text="关闭"][clickable=true][visibleToUser=true] + TextView[text="选择转出到账账户"][visibleToUser=true]', //攒着转出到余额宝时
           ],
           anyMatches: [
@@ -386,6 +388,7 @@ export default defineGkdApp({
             'View > @Image[text="关闭弹窗"][clickable=true][visibleToUser=true] + View >n TextView[text="再买一笔"]',
             'View > @Image[text="关闭弹窗"][clickable=false][visibleToUser=true] + View > View > View > Image[text="original?hm_biz=mybank_fund"]',
             'View > View > @Image[text="关闭弹窗"][clickable=true][visibleToUser=true] + View TextView[text="去买入"]',
+            'View > View > TextView[text="恭喜获得任务奖励"] +n ImageButton[desc="关闭"][clickable=true][visibleToUser=true]', //261223，弹窗，疯狂碰友节，X掉
             'Dialog[text="恭喜抽中AI免费体验"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261214，弹窗，恭喜抽中AI免费体验，X掉
             'Dialog[text="恭喜获得隐藏福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text="去完成"]',
             'Dialog[text="恭喜抽中惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="恭喜抽中惊喜福利" || text*="去"]',
@@ -1022,7 +1025,7 @@ export default defineGkdApp({
     {
       key: 43,
       name: '红包雨，我知道了，X掉',
-      desc: '260703',
+      desc: '261223',
       rules: [
         {
           resetMatch: 'match',
@@ -1031,8 +1034,11 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverTransActivity$Main',
           anyMatches: [
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > View  > View  > Button[text="开心收下"]', //261223，弹窗，开心收下，X掉
+            'AlertDialog > View > View > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > Button[text="我知道了"]', //261223，弹窗，未中奖，我知道了，X掉
             'Dialog > View > View > @Button[text="关闭"][clickable=true][visibleToUser=true] - View > Button[text="我知道了"]', //261218，弹窗，未中奖，我知道了，关闭
             'Button[clickable=true][text="我知道了"] <n View + Button[clickable=true][visibleToUser=true][text="关闭"]',
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View >n Button[text="开心收下"]', //261223，弹窗，开心收下，X掉，改通用
           ],
         },
       ],
@@ -1072,6 +1078,7 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverTransActivity$Main',
           anyMatches: [
+            '@Button[desc="狂点" || desc="摇一摇"][clickable=true][visibleToUser=true] < View - View > TextView[text="剩余时间"] + View[text$="s" && text!="0s"] + TextView', //261223，zfb升级后新布局
             '@Button[text="摇一摇" || text="狂点"][clickable=true][visibleToUser=true] < View -n Button[text="关闭摇红包"] + View > TextView[text="剩余时间"] + View[text$="s" && text!="0s"] + TextView', //6步，3款
             'Button[text="关闭摇红包"] +n View > Button[text="摇一摇" || text="狂点"][clickable=true][visibleToUser=true]', //2步，2款
             'Button[text="关闭摇红包"] + View > TextView - View[text$="s" && text!="0s"] - TextView[text="剩余时间"] < View  +n View > Button[text="摇一摇" || text="狂点"][clickable=true][visibleToUser=true]', //8步，4款
