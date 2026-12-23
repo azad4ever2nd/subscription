@@ -199,7 +199,7 @@ export default defineGkdApp({
     {
       key: 11,
       name: '会员签到',
-      desc: '261208',
+      desc: '261223，添加碰友节签到',
       rules: [
         {
           resetMatch: 'match',
@@ -215,6 +215,7 @@ export default defineGkdApp({
             '@View[clickable=true][visibleToUser=true] > TextView[text="每日签到"] + TextView + View >n TextView[text^="今日签到+"]', //261121，会员签到
             //'[text="每日签到"] +2 * [text^="今日签到"]',
             //'@View > [text="每日签到"] +n * >n [text^="今日签到+"]',
+            'View > View > View + @TextView[text="签到"][clickable=true][visibleToUser=true] + TextView[text="领碰金币"]', //261223，疯狂碰友节，签到
           ],
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',

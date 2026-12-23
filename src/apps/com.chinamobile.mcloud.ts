@@ -87,7 +87,7 @@ export default defineGkdApp({
     {
       key: 3,
       name: '领奖完成',
-      desc: '261207，添加 抽奖，弹窗，云朵领取成功',
+      desc: '261223，添加 抽奖，弹窗，云朵领取成功',
       rules: [
         {
           resetMatch: 'match',
@@ -114,6 +114,8 @@ export default defineGkdApp({
             'Dialog > TextView[text="恭喜您答对啦!"] +n TextView[text.length=0][clickable=true][visibleToUser=true]',
             'Dialog > View > View >  TextView[text="哎呀~"] +n Button[text="好的"] + TextView[text.length=0][clickable=true][visibleToUser=true]',
             'Dialog > View > View > TextView[text^="好可惜" || text*="明日可继续抽奖" || text*="云朵中心兑好礼"] + Button[text="前往云朵中心"] + TextView[clickable=true][visibleToUser=true]',
+            'Dialog > View > View > TextView[text="开启自动备份且本月成功备份照片才可以兑换奖品哦~"] + @TextView[text="前往备份"][clickable=true][visibleToUser=true] + Image', //261223，弹窗，本月成功备份照片才可以兑换奖品，前往备份
+            'Dialog > View > View > TextView[text="继续赚AI豆"] + Image[text="wMHmBwYPo98SAAAAABJRU5ErkJggg=="][clickable=true][visibleToUser=true]', //261223，弹窗，继续赚AI豆，X掉
           ],
         },
       ],
@@ -199,33 +201,50 @@ export default defineGkdApp({
     },
     {
       key: 9,
-      name: '新活动12点兑换，第1步，立即兑换',
-      desc: '260720',
+      name: '新活动8/16/20/12点云朵兑换，第1步，立即兑换',
+      desc: '261223',
       rules: [
         {
-          actionCd: 0,
+          actionCd: 500,
           resetMatch: 'match',
           actionMaximum: 1,
           activityIds:
             'com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity',
-          matches:
-            'WebView[text="兑换奖品"] > View > View > View > Button[clickable=true][visibleToUser=true][text="立即兑换"]',
+          excludeMatches: [
+            'Dialog > View > View > TextView[text="取消"] + TextView[text="确认兑换"][visibleToUser=true]', //261223，取消，确认兑换
+            'Dialog >n View > TextView[text="取消"] + TextView[text="确认兑换"][visibleToUser=true]', //261223，改通用
+            'View > View  > TextView[text="安全验证"][visibleToUser=true]', //261223，排除 弹窗，安全验证
+            'View > View  > TextView[text="拖动滑块完成拼图"][visibleToUser=true]', //261223，排除 弹窗，安全验证
+          ],
+          anyMatches: [
+            'WebView[text="兑换奖品"] > View > View > View > Button[text="立即兑换"][clickable=true][visibleToUser=true]', //261223，立即兑换
+            'WebView[text="兑换奖品"] >n View > Button[text="立即兑换"][clickable=true][visibleToUser=true]', //261223，改通用
+          ],
         },
       ],
     },
     {
       key: 10,
-      name: '新活动12点兑换，第2步，确认兑换',
-      desc: '260720',
+      name: '新活动8/16/20/12点云朵兑换，第2步，确认兑换',
+      desc: '261223',
       rules: [
         {
           resetMatch: 'match',
-          actionCd: 0,
+          actionCd: 500,
           order: -10,
+          actionMaximum: 2,
           activityIds:
             'com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity',
-          matches:
-            'Dialog > View > View > TextView[text="取消"] + TextView[text="确认兑换"]',
+          excludeMatches: [
+            //'Dialog > View > View > TextView[text="取消"] + TextView[text="确认兑换"][visibleToUser=true]',//261223，取消，确认兑换
+            //'Dialog >n View > TextView[text="取消"] + TextView[text="确认兑换"][visibleToUser=true]',//261223，改通用
+            'View > View  > TextView[text="安全验证"][visibleToUser=true]', //261223，排除 弹窗，安全验证
+            'View > View  > TextView[text="拖动滑块完成拼图"][visibleToUser=true]', //261223，排除 弹窗，安全验证
+          ],
+          anyMatches: [
+            'Dialog > View > View > TextView[text="取消"] + TextView[text="确认兑换"][visibleToUser=true]', //261223，取消，确认兑换
+            'Dialog >n View > TextView[text="取消"] + TextView[text="确认兑换"][visibleToUser=true]', //261223，改通用
+          ],
         },
       ],
     },
@@ -465,6 +484,25 @@ export default defineGkdApp({
           activityIds: 'com.mcloud.upload.selector.ui.NDCloudPathActivity',
           matches:
             'LinearLayout > LinearLayout[vid="ll_create_new_folder"] + TextView[text="确认"][vid="btn_ok"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 26,
+      name: '弹窗，推荐您开启流量自动备份哦，不允许',
+      desc: '',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: [
+            'com.mcloud.backup.ui.image.BackupImageVideoMainActivity1',
+            'com.mcloud.backup.ui.image.BackupImageVideoMainActivity2',
+            'com.mcloud.backup.ui.image.BackupImageVideoMainActivity3',
+            'com.mcloud.backup.ui.image.BackupImageVideoMainActivity4',
+          ],
+          matches:
+            'LinearLayout > TextView[vid="tv_title"][text="推荐您开启流量自动备份哦"] +n LinearLayout > @TextView[vid="btn_cancel"][text="不允许"][clickable=true][visibleToUser=true] + TextView + TextView[text="允许"][vid="btn_ok"][clickable=true][visibleToUser=true]',
         },
       ],
     },

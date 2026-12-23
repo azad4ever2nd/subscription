@@ -224,6 +224,69 @@ export default defineGkdApp({
     },
     {
       key: 14,
+      name: '纪念秒币兑换，提交预约',
+      desc: '261223',
+      rules: [
+        {
+          resetMatch: 'match',
+          forcedTime: 3000,
+          actionMaximum: 2,
+          activityIds: '.activity.web.stage.StageCommonWebActivity',
+          excludeMatches: [
+            'View > View > Button[text="确认预约"][clickable=true][focusable=true][visibleToUser=true]', //261223，排除 确认预约
+            'View > View[childCount=3] > View[childCount=3] + View[childCount=2] + View > View[childCount=2] > View + View[desc="javascript:;"]', //261223，验证信息
+            'View > View[childCount=3] > View[childCount=3] + View[childCount=2] + View > View[childCount=2]', //261223，验证信息
+            'View > View >n View[desc="javascript:;"]', //261223，验证信息，改通用测试
+            'View > View[text="系统提示 关闭 尚未到预约时间 确定"] > View > View > Button[text="确定"][clickable=true][focusable=true][visibleToUser=true]', //261223，排除 弹窗，未到预约时间，确定
+            'View > View[text*="尚未到预约时间"] >n Button[text="确定"][clickable=true][focusable=true][visibleToUser=true]', //261223，排除 弹窗，未到预约时间，确定，改通用测试
+          ],
+          matches:
+            'View > View > Button[text="提交预约"][clickable=true][focusable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 15,
+      name: '纪念秒币兑换，确认预约',
+      desc: '261223',
+      rules: [
+        {
+          resetMatch: 'match',
+          forcedTime: 3000,
+          //actionMaximum:2,
+          excludeMatches: [
+            //'View > View > Button[text="确认预约"][clickable=true][focusable=true][visibleToUser=true]',//261223，排除 确认预约
+            'View > View[childCount=3] > View[childCount=3] + View[childCount=2] + View > View[childCount=2] > View + View[desc="javascript:;"]', //261223，验证信息
+            'View > View[childCount=3] > View[childCount=3] + View[childCount=2] + View > View[childCount=2]', //261223，验证信息
+            'View > View >n View[desc="javascript:;"]', //261223，验证信息，改通用测试
+            'View > View[text="系统提示 关闭 尚未到预约时间 确定"] > View > View > Button[text="确定"][clickable=true][focusable=true][visibleToUser=true]', //261223，排除 弹窗，未到预约时间，确定
+            'View > View[text*="尚未到预约时间"] >n Button[text="确定"][clickable=true][focusable=true][visibleToUser=true]', //261223，排除 弹窗，未到预约时间，确定，改通用测试
+          ],
+          activityIds: '.activity.web.stage.StageCommonWebActivity',
+          matches:
+            'View > View > Button[text="确认预约"][clickable=true][focusable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 16,
+      name: '弹窗，未到预约时间，确定',
+      desc: '261223',
+      rules: [
+        {
+          resetMatch: 'match',
+          forcedTime: 3000,
+          activityIds: '.activity.web.stage.StageCommonWebActivity',
+          anyMatches: [
+            'View > View[text="系统提示 关闭 尚未到预约时间 确定"] > View > View > Button[text="确定"][clickable=true][focusable=true][visibleToUser=true]', //261223，弹窗，未到预约时间，确定
+            'View > View[text*="尚未到预约时间"] >n Button[text="确定"][clickable=true][focusable=true][visibleToUser=true]', //261223，弹窗，未到预约时间，确定，改通用测试
+          ],
+        },
+      ],
+    },
+
+    {
+      key: 17,
       name: '弹窗，立减金领取成功，确定',
       desc: '261202',
       rules: [
@@ -238,7 +301,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 15,
+      key: 18,
       name: '弹窗，灵活+，X掉',
       desc: '261113',
       rules: [
