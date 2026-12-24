@@ -61,6 +61,42 @@ export default defineGkdApp({
     },
     {
       key: 5,
+      name: '删除旅客',
+      desc: 'D，261224，慎开',
+      rules: [
+        {
+          matches: [
+            'ViewGroup > ViewGroup[childCount=3] > ViewGroup + ViewGroup + @ViewGroup[clickable=true][visibleToUser=true] > TextView[text="删除"]',
+          ],
+          excludeMatches: [
+            'ViewGroup > ViewGroup[childCount=4] > TextView[text="确定要删除该常旅客吗"] + TextView[text="旅客信息删除后将无法恢复"] + ViewGroup + @ViewGroup[clickable=true][visibleToUser=true] > TextView[text="删除旅客"][visibleToUser=true]',
+          ],
+          actionCd: 1200,
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: ['com.meituan.android.mrn.container.MRNBaseActivity'],
+        },
+      ],
+    },
+    {
+      key: 6,
+      name: '弹窗，确定要删除该常旅客吗，删除旅客',
+      desc: 'D，261224，慎开',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          actionCd: 800,
+          anyMatches: [
+            'ViewGroup > ViewGroup[childCount=4] > TextView[text="确定要删除该常旅客吗"] + TextView[text="旅客信息删除后将无法恢复"] + ViewGroup + @ViewGroup[clickable=true][visibleToUser=true] > TextView[text="删除旅客"][visibleToUser=true]', //261224，弹窗，确定要删除该常旅客吗，删除旅客
+            'ViewGroup > ViewGroup[childCount=4] > TextView[text=" 确定要删除此游客信息吗？"] + ViewGroup + ViewGroup + @ViewGroup[clickable=true][visibleToUser=true] > ViewGroup > TextView[text="删除"][visibleToUser=true]', //261224，弹窗，确定要删除此游客信息吗？，删除
+          ],
+          activityIds: ['com.meituan.android.mrn.container.MRNBaseActivity'],
+        },
+      ],
+    },
+    {
+      key: 7,
       name: '定位服务授权，暂不开启',
       desc: 'D，260706，添加IDS',
       rules: [
@@ -81,7 +117,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 6,
+      key: 8,
       name: '美团0.01提交订单',
       desc: '',
       rules: [
@@ -95,7 +131,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 7,
+      key: 9,
       name: '0元购提交',
       desc: 'D,251121',
       rules: [
@@ -108,7 +144,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 8,
+      key: 10,
       name: '0元购立即团购',
       desc: 'D,251121',
       rules: [
@@ -121,7 +157,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 9,
+      key: 11,
       name: '我已阅读并同意',
       desc: '260726',
       rules: [
@@ -138,7 +174,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 10,
+      key: 12,
       name: '分享直播间抽奖',
       desc: 'D，占位，重复12，关闭下方抽奖提示',
       rules: [
@@ -150,7 +186,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 11,
+      key: 13,
       name: '直播间任务，领亲密度，去逛逛',
       desc: '260924，增加 IDS，惊喜券弹窗',
       rules: [
@@ -170,7 +206,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 12,
+      key: 14,
       name: '直接间，幸运抽奖，X掉',
       desc: '260925',
       rules: [
@@ -186,7 +222,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 13,
+      key: 15,
       name: '直播间小屋子领券，金额可自定义',
       desc: '260701',
       rules: [
@@ -208,7 +244,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 14,
+      key: 16,
       name: '直播间右上角待领取',
       desc: '260701',
       rules: [
@@ -230,7 +266,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 15,
+      key: 17,
       name: '美团单车，定位服务未开启，去设置',
       desc: '260606',
       rules: [
@@ -245,7 +281,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 16,
+      key: 18,
       name: '美团骑行需要获取地理位置，去设置',
       desc: '260518',
       rules: [
@@ -259,7 +295,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 17,
+      key: 19,
       name: '定位服务未开启，去设置',
       desc: '260514',
       rules: [
@@ -273,7 +309,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 18,
+      key: 20,
       name: '膨胀奖励，开心收下',
       desc: '260402',
       rules: [
@@ -285,7 +321,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 19,
+      key: 21,
       name: '请到广东过端午',
       desc: '260616',
       rules: [
@@ -301,7 +337,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 20,
+      key: 22,
       name: '免费膨胀1次',
       desc: '260107,增加IDS',
       rules: [
@@ -318,7 +354,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 21,
+      key: 23,
       name: '确定放弃侍款，确认离开',
       desc: '260227',
       rules: [
@@ -332,7 +368,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 22,
+      key: 24,
       name: '占位，弹窗，支付完成，完成',
       desc: '暂时不打开，261129',
       rules: [
@@ -348,7 +384,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 23,
+      key: 25,
       name: '上方提现悬浮窗',
       desc: '',
       rules: [
@@ -360,7 +396,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 24,
+      key: 26,
       name: '上方横幅',
       desc: '251123',
       rules: [
@@ -373,7 +409,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 25,
+      key: 27,
       name: '右下角开启通知提示',
       desc: '260310，0元购：([text="确定兑换该商品？"] +n * [text="确认0元兑换"]) || ',
       rules: [
@@ -387,7 +423,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 26,
+      key: 28,
       name: '0元购提交订单',
       desc: 'D,251118，暂时先不添加，避免下单地址没有选好。',
       rules: [
@@ -403,7 +439,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 27,
+      key: 29,
       name: '钱包笔笔返，领取骑行返利，美团支付',
       desc: '260528',
       rules: [
@@ -417,7 +453,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 28,
+      key: 30,
       name: '美妙三八',
       desc: 'D,260305',
       rules: [
@@ -431,7 +467,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 29,
+      key: 31,
       name: '弹窗，请打开GPS服务，暂不开启',
       desc: '261012',
       rules: [
@@ -446,7 +482,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 30,
+      key: 32,
       name: '发现新版本，暂不升级',
       desc: '261029',
       rules: [
