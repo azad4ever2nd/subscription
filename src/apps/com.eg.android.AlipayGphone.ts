@@ -364,7 +364,7 @@ export default defineGkdApp({
     {
       key: 18,
       name: '弹窗，各种弹窗，关闭弹窗',
-      desc: '261223，fastQuery=false',
+      desc: '261224，fastQuery=false',
       rules: [
         {
           resetMatch: 'match',
@@ -378,6 +378,7 @@ export default defineGkdApp({
             'Dialog[text="抽中1次AI砍价机会"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261222，弹窗，疯狂碰友节抽奖
             'Dialog[text="恭喜获得大牌爆品"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261220，弹窗，疯狂碰友节抽奖
             'Dialog[text="去抽更多福利"] > Button[text="关闭"][clickable=true][visibleToUser=true]', ////261220，弹窗，疯狂碰友节抽奖
+            'Dialog[text="恭喜获得暖冬福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="开心收下"][clickable=true][visibleToUser=true]', //261224，恭喜获得暖冬福利，开心收下
             'Dialog > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去了解" || text="去开通"]',
             'Dialog > View > View > @Button[clickable=true][visibleToUser=true][text="关闭"] - View >n TextView[text="去抢购"]',
             'Dialog[text="兑换成功！"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View TextView[text^="兑换成功"]', //碰金币兑换成功
@@ -399,7 +400,7 @@ export default defineGkdApp({
             //'Dialog[text="恭喜抽中惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="立即去"]',
             //'Dialog[text="恭喜抽中惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去抽奖" || text="去瓜分"][visibleToUser=true]',
             //'Dialog[text="恭喜抽中惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去看看"]',
-            'Dialog[text="恭喜获得惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="恭喜获得惊喜福利" || text*="去"]',
+            'Dialog[text="恭喜获得惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="恭喜获得惊喜福利"][clickable=true][visibleToUser=true]',
             'Dialog[text="恭喜获得惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去领取" || text="去看看"][clickable=true][visibleToUser=true]',
             'Dialog[text="恭喜获得今日食材"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text*="开心收下"]',
             'Dialog[text="恭喜获得合成奖励"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text="开心收下"]',
@@ -1050,7 +1051,7 @@ export default defineGkdApp({
     {
       key: 44,
       name: '神券抽奖，立即领取',
-      desc: '261123，添加 继续领，明日再来，关闭',
+      desc: '261224，添加 继续领，明日再来，关闭',
       rules: [
         {
           resetMatch: 'match',
@@ -1060,6 +1061,7 @@ export default defineGkdApp({
           anyMatches: [
             '@TextView[clickable=false][text="立即领取"] <n View + Button[clickable=true][visibleToUser=true][text="关闭"]',
             'Dialog > View > View > Button[text="关闭"] - View > View > TextView[clickable=false][visibleToUser=true][text="继续领"]',
+            'Dialog > View > View > Button[text="关闭"][clickable=true][visibleToUser=true] - View > Button[text="我知道了"]', //261224，弹窗，未中奖，我知道了，关闭
             'Dialog > View > View > Button[text="关闭"][clickable=true][visibleToUser=true]',
             'TextView[text="去下单"] <n View + Button[clickable=true][visibleToUser=true][text="关闭"]',
             'Dialog > View > View > Button[text="关闭"] - View > View > TextView[text="继续领"]',
@@ -1303,6 +1305,9 @@ export default defineGkdApp({
           fastQuery: true,
           resetMatch: 'match',
           activityIds: 'com.alipay.mobile.security.gesture.ui.GestureActivity_',
+          excludeMatches: [
+            'RelativeLayout > RelativeLayout + TextView[text="请验证指纹"]', //261224，排除 弹窗，请验证指纹
+          ],
           matches:
             '@LinearLayout[id="com.alipay.mobile.gesturebiz:id/pattern_finger_print_layout"][clickable=true][visibleToUser=true] > ImageView + TextView[text="点击进行指纹解锁"][id="com.alipay.mobile.gesturebiz:id/pattern_finger_print_text"]',
         },

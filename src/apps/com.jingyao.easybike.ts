@@ -100,13 +100,14 @@ export default defineGkdApp({
     {
       key: 6,
       name: '弹窗，位置权限已关闭，稍后再说',
-      desc: '261220，添加 首页领取奖励 ',
+      desc: '261224，添加 首页领取奖励 ',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
           activityIds: 'com.hellobike.atlas.business.portal.PortalActivity',
           anyMatches: [
+            'RelativeLayout[vid="viewContainer"] > ImageView[vid="iv_extra_explain"] + ImageView[vid="iv_dismiss"][clickable=true][visibleToUser=true]', //261224，弹窗，哈罗租车
             'RelativeLayout > RelativeLayout + ImageView[vid="ivClose"][clickable=true][visibleToUser=true]', //261220，弹窗，领奖成功，X掉
             'TextView[text^="位置权限已关闭"] <<n FrameLayout + ScrollView > LinearLayout > @Button[text="稍后再说"][id="android:id/button2"][clickable=true][visibleToUser=true] + Button[text="去授权"][id="android:id/button1"][clickable=true][visibleToUser=true]',
             '[vid="alertTitle"][text*="权限"] <<n * +n * [id="android:id/button2"][text="稍后再说"]',
@@ -273,7 +274,7 @@ export default defineGkdApp({
     {
       key: 15,
       name: '弹窗，明日再来1，X掉',
-      desc: '261101，排除知道了在上层的情况',
+      desc: '261224，排除知道了在上层的情况',
       rules: [
         {
           resetMatch: 'match',
@@ -285,6 +286,7 @@ export default defineGkdApp({
             //'TextView[text="我的奖励金"] +n View >n View > TextView[text="知道了"][clickable=false][visibleToUser=true]',
           ],
           anyMatches: [
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] +n TextView[text="明日再来"][visibleToUser=true]', //261224，弹窗，明日再来，新布局
             'TextView[text="我的奖励金"] +n View >n View > @TextView[clickable=true][visibleToUser=true][text.length=0] +n TextView[text="明日再来"][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View >n View > @TextView[clickable=false][visibleToUser=true][text.length=0] +n TextView[text="明日再来"][visibleToUser=true]',
           ],
@@ -327,6 +329,7 @@ export default defineGkdApp({
           forcedTime: 3000,
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
           excludeMatches: [
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] +n TextView[text="明日再来"][visibleToUser=true]', //261224，弹窗，明日再来，新布局
             'View > Image + View > TextView[text="签到"]', //261213，弹窗，签到，新布局
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="签到"][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View >n View > @TextView[visibleToUser=true][text.length=0] +n TextView[text="明日再来"][visibleToUser=true]',
@@ -507,7 +510,7 @@ export default defineGkdApp({
     {
       key: 28,
       name: '弹窗，明日再来2，X掉',
-      desc: '261101，排除知道了在上层的情况',
+      desc: '261224，排除知道了在上层的情况',
       rules: [
         {
           resetMatch: 'match',
@@ -521,6 +524,7 @@ export default defineGkdApp({
             //'TextView[text="我的奖励金"] +n View >n View > TextView[text="知道了"][clickable=false][visibleToUser=true]',
           ],
           anyMatches: [
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] +n TextView[text="明日再来"][visibleToUser=true]', //261224，弹窗，明日再来，新布局
             'TextView[text="我的奖励金"] +n View >n View > @TextView[clickable=true][visibleToUser=true][text.length=0] +n TextView[text="明日再来"][visibleToUser=true]',
             'TextView[text="我的奖励金"] +n View >n View > @TextView[clickable=false][visibleToUser=true][text.length=0] +n TextView[text="明日再来"][visibleToUser=true]',
           ],
@@ -541,6 +545,7 @@ export default defineGkdApp({
           activityIds:
             'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
           excludeMatches: [
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] +n TextView[text="明日再来"][visibleToUser=true]', //261224，弹窗，明日再来，新布局
             'View > TextView[text="任意完成以下订单，回来领奖励金"] +n TextView[text="知道了"][clickable=true][visibleToUser=true]', //261213，弹窗，知道了，新布局
             'View > Image + View > TextView[text="签到"]', //261213，弹窗，签到，新布局
             'TextView[text="我的奖励金"] +n View >n View > TextView[text="签到"][visibleToUser=true]',
@@ -792,15 +797,16 @@ export default defineGkdApp({
     {
       key: 43,
       name: '弹窗，明日再来3，X掉',
-      desc: '261217',
+      desc: '261224',
       rules: [
         {
           matchDelay: 1000,
           forcedTime: 3000,
           resetMatch: 'match',
           activityIds: 'com.hellobike.bundlelibrary.web.WebActivity',
-          matches:
+          anyMatches: [
             'View > View > @TextView[text=""][clickable=true][visibleToUser=true] +n TextView[text="明日再来"]',
+          ],
         },
       ],
     },
@@ -815,7 +821,7 @@ export default defineGkdApp({
           resetMatch: 'match',
           activityIds: 'com.hellobike.bundlelibrary.web.WebActivity',
           excludeMatches: [
-            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] +n TextView[text="明日再来"]', //261217，排除 明日再来
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] +n TextView[text="明日再来"][visibleToUser=true]', //261217，排除 明日再来
             'View > Image + View > TextView[text="签到"][clickable=true][visibleToUser=true]', //261217，新IDS，签到
             'View > Image[text="请点击下方按钮，立即签到"] + View > TextView[text="签到"][clickable=true][visibleToUser=true]', //261217，排除 签到3
           ],

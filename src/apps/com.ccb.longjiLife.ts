@@ -20,14 +20,15 @@ export default defineGkdApp({
     {
       key: 2,
       name: '每日签到，成功了',
-      desc: '261029，添加首页签到成功',
+      desc: '261224，添加首页签到成功',
       rules: [
         {
-          actionCd: 100,
+          actionCd: 500,
           resetMatch: 'match',
           excludeMatches: 'View > View > [text="7天签到礼包"]',
           activityIds: 'com.ccb.longjiLife.MainActivity',
           anyMatches: [
+            'WebView[text="签到有礼"] > View > @TextView[text="确定"][clickable=true] + View[clickable=true][visibleToUser=true] > Image[text="HHQmSr8qjmYAAAAASUVORK5CYII="]', //261224，新布局
             'View > View > TextView[text="签到成功"] +3 TextView[text="确定领取"] + TextView',
             'View > TextView +n TextView[text="知道了"][clickable=false]',
             'View > TextView +n TextView[text="知道了"][clickable=true][visibleToUser=true]',

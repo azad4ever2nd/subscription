@@ -99,14 +99,17 @@ export default defineGkdApp({
     {
       key: 4,
       name: '话费券已抢完，X掉',
-      desc: '261222',
+      desc: '261224',
       rules: [
         {
           fastQuery: true,
           resetMatch: 'match',
+          forcedTime: 3000,
+          action: 'clickCenter',
           activityIds: 'com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI',
           anyMatches: [
-            'Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"] - Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] <<n FrameLayout + FrameLayout >n Button[vid="actionbar_up_indicator"]', //261221，移动抢话费券，已抢完，X掉
+            'Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"] - Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] <<n FrameLayout + FrameLayout >n Button[vid="actionbar_up_indicator"][clickable=true][visibleToUser=true]', //261221，移动抢话费券，已抢完，X掉
+            'Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"] - Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] <<n FrameLayout + FrameLayout >n Button[vid="actionbar_up_indicator"][visibleToUser=true]', //261221，移动抢话费券，已抢完，X掉
             //name: '需要获取你的地理位置，否，',
             //desc: 'D，251231，先不启用避免误杀',
             //[text*="需要获取你的地理位置"] <<n * + * [vid="mm_alert_cancel_btn"][text="否"]
