@@ -506,5 +506,38 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 27,
+      name: '占位27，弹窗，推荐您开启流量自动备份哦，不允许',
+      desc: '',
+      rules: [
+        {
+          //fastQuery: true,
+          resetMatch: 'match',
+          activityIds: [
+            'com.mcloud.backup.ui.image.BackupImageVideoMainActivity1',
+            'com.mcloud.backup.ui.image.BackupImageVideoMainActivity2',
+            'com.mcloud.backup.ui.image.BackupImageVideoMainActivity3',
+            'com.mcloud.backup.ui.image.BackupImageVideoMainActivity4',
+          ],
+          matches:
+            'LinearLayout > TextView[vid="tv_title"][text="推荐您开启流量自动备份哦"] +n LinearLayout > @TextView[vid="btn_cancel"][text="不允许"][clickable=true][visibleToUser=true] + TextView + TextView[text="允许"][vid="btn_ok"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 28,
+      name: '弹窗，更新协议，同意并继续',
+      desc: '261224',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: '.client.ui.logo.ProtocolActivity',
+          matches:
+            'LinearLayout > @Button[text="同意并继续"][vid="btn_confirm"][clickable=true][visibleToUser=true] + TextView[text="不同意，进入游客模式"][vid="btn_disagree"]',
+        },
+      ],
+    },
   ],
 });

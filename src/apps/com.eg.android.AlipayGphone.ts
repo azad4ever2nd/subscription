@@ -307,7 +307,7 @@ export default defineGkdApp({
     {
       key: 16,
       name: '弹窗，有排除规则，关闭',
-      desc: '261223，fastQuery=false，clickable=true，需要排除的放在这里，排除信用卡还款，排除活动页面',
+      desc: '261224，fastQuery=false，clickable=true，需要排除的放在这里，排除信用卡还款，排除活动页面',
       rules: [
         {
           resetMatch: 'match',
@@ -316,6 +316,10 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           excludeMatches: [
+            'View > View > Button[text="去还款"][clickable=true][visibleToUser=true]', //261224，排除 去还款
+            'View > View > TextView[text="立即还"][visibleToUser=true]', //261224，排除 去还款
+            'View > View > TextView[text="分期还"][visibleToUser=true]', //261224，排除 去还款
+            'View > View > Button[text="关闭"] + Button[desc="1"] + Button[desc="2"]', //261224，排除 小数字键盘
             'TextView[text="转入金额"][visibleToUser=true]', //排除 输入金额界面，小数字键盘
             'Dialog >n View > Button[text="去完成" || text*="领取" || text="领奖励"]',
             'WebView[text="信用卡还款"][visibleToUser=true]',
@@ -1287,6 +1291,20 @@ export default defineGkdApp({
           anyMatches: [
             'TextView[text="支付成功"][id="com.alipay.mobile.ucdp:id/summary_title_view"] <<n ScrollView + LinearLayout > TextView[text="完成"][id="com.alipay.mobile.ucdp:id/bottom_button"][clickable=true][visibleToUser=true]', //261112，碰一碰支付，
           ],
+        },
+      ],
+    },
+    {
+      key: 57,
+      name: '弹窗，点击进行指纹解锁',
+      desc: '261224',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.alipay.mobile.security.gesture.ui.GestureActivity_',
+          matches:
+            '@LinearLayout[id="com.alipay.mobile.gesturebiz:id/pattern_finger_print_layout"][clickable=true][visibleToUser=true] > ImageView + TextView[text="点击进行指纹解锁"][id="com.alipay.mobile.gesturebiz:id/pattern_finger_print_text"]',
         },
       ],
     },
