@@ -1030,7 +1030,7 @@ export default defineGkdApp({
     {
       key: 43,
       name: '红包雨，我知道了，X掉',
-      desc: '261223',
+      desc: '261225',
       rules: [
         {
           resetMatch: 'match',
@@ -1039,11 +1039,17 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverTransActivity$Main',
           anyMatches: [
-            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > View  > View  > Button[text="开心收下"]', //261223，弹窗，开心收下，X掉
-            'AlertDialog > View > View > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > Button[text="我知道了"]', //261223，弹窗，未中奖，我知道了，X掉
+            'AlertDialog > View > View > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > Button[text="我知道了"]', //261223，弹窗，未中奖，我知道了，关闭
             'Dialog > View > View > @Button[text="关闭"][clickable=true][visibleToUser=true] - View > Button[text="我知道了"]', //261218，弹窗，未中奖，我知道了，关闭
-            'Button[clickable=true][text="我知道了"] <n View + Button[clickable=true][visibleToUser=true][text="关闭"]',
+            'AlertDialog > View  > View > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="立即领取"] - View > TextView[text="继续领"][clickable=true][visibleToUser=true]', ////261225，弹窗，继续领，开心收下，X掉
+            'AlertDialog > View  > View > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > View > TextView[text="开心收下"][clickable=true][visibleToUser=true]', //261225，弹窗，签到，开心收下，X掉
+            'Dialog > View  > View > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="立即领取"] - View > TextView[text="继续领"][clickable=true][visibleToUser=true]', ////261225，弹窗，继续领，开心收下，X掉，适应老版本
+            'Dialog > View  > View > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > View > TextView[text="开心收下"][clickable=true][visibleToUser=true]', //261225，弹窗，签到，开心收下，X掉，适应老版本
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > View  > View  > Button[text="开心收下"]', //261223，弹窗，开心收下，X掉
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View >n Button[text="开心收下"]', //261223，弹窗，开心收下，X掉，改通用
+            'Dialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View >n Button[text="开心收下"]', //261223，弹窗，开心收下，X掉，改通用，适应老版本
+            //'AlertDialog > View  > View > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > TextView[text="继续领"][clickable=true][visibleToUser=true]',//261225，弹窗，继续领，开心收下，X掉
+            'Button[clickable=true][text="我知道了"] <n View + Button[clickable=true][visibleToUser=true][text="关闭"]',
           ],
         },
       ],

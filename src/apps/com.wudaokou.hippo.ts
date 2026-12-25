@@ -48,6 +48,19 @@ export default defineGkdApp({
     },
     {
       key: 4,
+      name: '支付成功，完成',
+      desc: '261225',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: '.hybrid.webview.HMWebViewActivity',
+          matches:
+            'View > TextView[text="支付成功"] + View > TextView[text="完成"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 5,
       name: '弹窗，是否放弃本次付款？，放弃',
       desc: '261201，fastQuery=true',
       rules: [

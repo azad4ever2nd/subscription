@@ -104,14 +104,17 @@ export default defineGkdApp({
     {
       key: 6,
       name: '弹窗，惊喜降临，X掉',
-      desc: '261009',
+      desc: '261225',
       rules: [
         {
           resetMatch: 'match',
           activityIds: 'com.jd.lib.ttt.page.TTTMultiPageActivity',
           anyMatches: [
+            'Dialog[text="下单限时加赠"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261225，弹窗，下单限时加赠，关闭
             'ViewGroup > TextView[text="开心收下"] + @FrameLayout[clickable=true][visibleToUser=true] > ImageView[desc="关闭"]',
             'FrameLayout > ViewGroup > @FrameLayout[clickable=true][visibleToUser=true] > ImageView[desc="关闭"]', //26115，弹窗，恭喜获得惊喜好券
+            'Dialog[text!=""] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261225，弹窗，关闭
+            'Dialog > Button[text="关闭"][clickable=true][visibleToUser=true]', //261225，弹窗，关闭
           ],
         },
       ],
