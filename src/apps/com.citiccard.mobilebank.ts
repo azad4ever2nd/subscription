@@ -38,11 +38,13 @@ export default defineGkdApp({
     {
       key: 3,
       name: '笔笔返未到时间',
-      desc: '',
+      desc: '261225',
       rules: [
         {
-          matches: ['[text="礼品未到领取时间！"] + [text="我知道了"]'],
           resetMatch: 'match',
+          anyMatches: [
+            'TextView[text="礼品未到领取时间！"] + TextView[text="我知道了"]',
+          ],
           activityIds: ['com.citiccard.mobilebank.web.webpage.CommonWebPage'],
         },
       ],
@@ -103,11 +105,16 @@ export default defineGkdApp({
     {
       key: 7,
       name: '笔笔返额外奖励弹窗',
-      desc: '',
+      desc: '261225',
       rules: [
         {
+          excludeMatches: [
+            'TextView[text="活动细则"] < View +2 @View[clickable=true][visibleToUser=true] >  Image[text="u+10W+quXxu5mKQe9j8msoSIIVyQoAAAAABJRU5ErkJggg=="]', //261225，弹窗，活动细则
+          ],
           matches: [
-            '[text="中信银行信用卡"] [text="u+10W+quXxu5mKQe9j8msoSIIVyQoAAAAABJRU5ErkJggg=="]',
+            'View > View  > TextView[text="本场礼品领取时间已结束！"] + TextView[text="我知道了"][clickable=true][visibleToUser=true]', //261225，弹窗，本场礼品领取时间已结束！，我知道了
+            'TextView[text="去参与笔笔返活动"] <n View + View > Image[text="u+10W+quXxu5mKQe9j8msoSIIVyQoAAAAABJRU5ErkJggg=="][clickable=true][visibleToUser=true]', //261225，弹窗，暂无资格
+            '[text="中信银行信用卡"] [text="u+10W+quXxu5mKQe9j8msoSIIVyQoAAAAABJRU5ErkJggg=="][visibleToUser=true]',
           ],
           resetMatch: 'match',
           activityIds: ['com.citiccard.mobilebank.web.webpage.CommonWebPage'],

@@ -37,16 +37,17 @@ export default defineGkdApp({
     },
     {
       key: 3,
-      name: '今日申购提醒',
-      desc: '260814，关闭',
+      name: '弹窗，今日申购提醒',
+      desc: '261225，关闭',
       rules: [
         {
           fastQuery: true,
           resetMatch: 'match',
           actionDelay: 1000,
           activityIds: 'cn.htsec.SecurityHome',
-          matches:
+          anyMatches: [
             'LinearLayout > @TextView[vid="pushinfodlg_btn1"][text="关闭"][clickable=true][visibleToUser=true] +2 TextView[vid="pushinfodlg_btn2"][text="一键打新"]',
+          ],
         },
       ],
     },
@@ -71,7 +72,7 @@ export default defineGkdApp({
     {
       key: 5,
       name: '弹窗，关于国泰海通君弘APP版本升级的通知，关闭"',
-      desc: '260926，添加 暂停服务公告，打新',
+      desc: '261225，添加 委托提示，暂停服务公告，打新',
       rules: [
         {
           resetMatch: 'match',
@@ -79,6 +80,7 @@ export default defineGkdApp({
           forcedTime: 3000,
           activityIds: 'cn.htsec.SecurityHome',
           anyMatches: [
+            'LinearLayout > TextView[text="委托提示"] +n LinearLayout > TextView + View + TextView[text="确定"][vid="dlg_tv_ok"][clickable=true][visibleToUser=true]', //261225，弹窗，委托提示，确定
             'LinearLayout[vid="pushinfodlg_tvbtnsarea"] >  @TextView[id="com.android.haitong:id/pushinfodlg_btn1"][text="关闭"] + View + TextView[vid="pushinfodlg_btn2"][text="一键打新"]',
             'TextView[text$="告知书"] < LinearLayout +n FrameLayout > LinearLayout > TextView[text="我知道了"][vid="pushinfodlg_btn1"][clickable=true][visibleToUser=true]',
             'LinearLayout > TextView[vid="pushinfodlg_btn1"] +n TextView[vid="pushinfodlg_btn2"][clickable=true][visibleToUser=true][text="关闭"]',
@@ -104,7 +106,7 @@ export default defineGkdApp({
     {
       key: 7,
       name: '预约打新',
-      desc: '251205，',
+      desc: '261225，',
       rules: [
         {
           matches: [

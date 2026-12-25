@@ -22,14 +22,16 @@ export default defineGkdApp({
     {
       key: 2,
       name: '弹窗，居民医保缴费，今日不再提示，X掉',
-      desc: '261113',
+      desc: '261225',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
           activityIds: 'com.cqrcb.mainbundle.page.MainActivity',
-          matches:
+          anyMatches: [
+            'TextView[text="安全风险提示"][vid="tv_title"] < RelativeLayout + LinearLayout > LinearLayout > Button + Button[text="仍要继续"][vid="btn_ok"]', //261225，弹窗，风险提示
             'LinearLayoutCompat > @ImageView[vid="img_close"][clickable=true][visibleToUser=true] - LinearLayoutCompat > TextView[text="今日不再提示"]',
+          ],
         },
       ],
     },
