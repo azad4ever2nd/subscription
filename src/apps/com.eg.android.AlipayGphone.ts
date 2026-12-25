@@ -373,6 +373,29 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           anyMatches: [
+            //关闭
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得惊喜福利"]  + View > View > Button[text="免费兑"]', //261225,弹窗，恭喜获得惊喜福利，免费兑，X掉
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得惊喜福利"] + View > Button[desc="恭喜获得惊喜福利"]', //261225，弹窗，恭喜获得惊喜福利，关闭，新版本
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > TextView[text="恭喜获得大牌爆品"]', //261225，弹窗，恭喜获得大牌爆品，关闭，新版本
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜抽中惊喜福利"] + View > Button[desc="恭喜抽中惊喜福利"]', //261225，恭喜抽中惊喜福利
+            //
+            //开心收下
+            'AlertDialog > View > View > View > TextView[text="恭喜获得今日食材"] + View > Button[text^="开心收下"][clickable=true][visibleToUser=true]', ////261225，弹窗，恭喜获得今日食材，开心收下
+            //
+            //继续抽奖，点我领取
+            'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View >  View > TextView[text="恭喜获得红包福利"] + View > View > Button[text="继续抽奖"] + Button[text="点我领取"][clickable=true][visibleToUser=true]', //261225，弹窗，恭喜获得红包福利，继续抽奖，点我领取
+            'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View >  View > TextView[text="恭喜获得商家专属优惠"] + View > View > Button[text="继续抽奖"] + Button[text="点我领取"][clickable=true][visibleToUser=true]', //261225，弹窗，恭喜获得商家专属优惠，继续抽奖，点我领取
+            'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View >  View > TextView + View > View > Button[text="继续抽奖"] + @Button[text="点我领取"][clickable=true][visibleToUser=true]', //261225，弹窗，恭喜获得，继续抽奖，点我领取，改通用
+            //
+            //继续抽奖，开心收下
+            'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View >  View > TextView[text="恭喜获得红包福利"] + View > View > Button[text="继续抽奖"] + Button[text="开心收下"][clickable=true][visibleToUser=true]', //261225，弹窗，恭喜获得红包福利，继续抽奖，开心收下
+            'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View >  View > TextView[text="恭喜抽中红包福利"] + View > View > Button[text="继续抽奖"] + Button[text="开心收下"][clickable=true][visibleToUser=true]', //261225，弹窗，恭喜抽中红包福利，继续抽奖，开心收下
+            'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View >  View > TextView + View > View > Button[text="继续抽奖"] + @Button[text="开心收下"][clickable=true][visibleToUser=true]', //261225，弹窗，恭喜，继续抽奖，开心收下，开心收下
+            //
+            //@继续抽奖，去完成
+            'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > TextView[text="恭喜获得隐藏福利"] + View > View > @Button[text="继续抽奖"][clickable=true][visibleToUser=true] + Button[text="去完成"]', //261225,弹窗，恭喜获得隐藏福利，继续抽奖，去完成，继续抽奖
+            'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > TextView + View > View > @Button[text="继续抽奖"][clickable=true][visibleToUser=true] + Button[text="去完成"]', //261225,弹窗，恭喜，继续抽奖，去完成，继续抽奖，改通用
+            //老版本的对话框
             'Dialog[text="支付补贴 今日有效"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261223，弹窗，X掉
             'Dialog[text="你有补贴即将过期"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261222，弹窗，将过期，X掉
             'Dialog[text="抽中1次AI砍价机会"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261222，弹窗，疯狂碰友节抽奖
@@ -1274,13 +1297,16 @@ export default defineGkdApp({
     {
       key: 55,
       name: '扣款顺序设置',
-      desc: '261013',
+      desc: '261225，增加IDS',
       rules: [
         {
           actionCd: 15000,
           resetMatch: 'match',
           fastQuery: true,
-          activityIds: 'com.flybird.app.FBAppWindowActivity',
+          activityIds: [
+            'com.flybird.app.FBAppWindowActivity',
+            'com.flybird.app.FBAppWindowRotateActivity',
+          ],
           matches:
             '@FrameLayout[clickable=true][visibleToUser=true] > TextView[text="扣款顺序设置"]',
         },
