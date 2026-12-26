@@ -75,6 +75,7 @@ export default defineGkdApp({
             'View > View[text="确认订单"]',
             'View > View > TextView + TextView[text="收银台"][visibleToUser=true]', //261212，排除 付款界面
             'View > TextView[text="已超限额"]', //261212，排除 已超限额
+            'View > View > View[text="已超过您可抢购或领取的数量"][visibleToUser=true]', //261226，排除 超额
           ],
           anyMatches: [
             'TextView[text^="（跨年大促）"  || text*="专享" || text^="周五5折"] <<n View + View > TextView[text="立即抢购" || text="抢购"]', //261212，抢购
@@ -325,15 +326,32 @@ export default defineGkdApp({
     },
     {
       key: 22,
+      name: '返回',
+      desc: '261226',
+      rules: [
+        {
+          resetMatch: 'match',
+          action: 'back',
+          anyMatches: [
+            'View > TextView[text="已超限额"]', //261212，排除 已超限额
+            'View > View > View[text="已超过您可抢购或领取的数量"][visibleToUser=true]', //弹窗，已超额
+            'View > View > Button[text="已超限额"][visibleToUser=true]', //261226，弹窗，已超限额
+          ],
+          activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
+        },
+      ],
+    },
+    {
+      key: 23,
       name: '打开定位，取消',
       desc: '260125',
       rules: [
         {
+          fastQuery: true,
+          resetMatch: 'match',
           matches: [
             '[vid="content"][text*="定位服务" || text*="位置"] < * +n * [vid="cancel"][text="取消"]',
           ],
-          fastQuery: true,
-          resetMatch: 'match',
           activityIds: [
             'com.mapass.example.activity.SelectNationalCityActivity_',
           ],
@@ -341,7 +359,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 23,
+      key: 24,
       name: '弹窗，人脸识别提示，勾选 我已阅读并同意',
       desc: '261105',
       rules: [
@@ -355,7 +373,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 24,
+      key: 25,
       name: '弹窗，人脸识别提示，勾选 我已阅读并同意后，开始识别',
       desc: '261105',
       rules: [
