@@ -817,7 +817,7 @@ export default defineGkdApp({
       rules: [
         {
           resetMatch: 'match',
-          actionCd: 100,
+          actionCd: 300,
           activityIds: [
             'com.tencent.mm.plugin.appbrand.ui.AppBrandUI0',
             'com.tencent.mm.plugin.appbrand.ui.AppBrandUI1',
@@ -1219,7 +1219,6 @@ export default defineGkdApp({
         },
       ],
     },
-
     {
       key: 51,
       name: '沪上阿姨一分购，勾选 我已阅读并同意',
@@ -1308,7 +1307,7 @@ export default defineGkdApp({
     {
       key: 54,
       name: '弹窗，X掉1',
-      desc: '261202',
+      desc: '261226，添加 红色火箭',
       rules: [
         {
           resetMatch: 'match',
@@ -1330,6 +1329,7 @@ export default defineGkdApp({
             'View > View > View > TextView[text="抢购攻略"][visibleToUser=true]', //排除 深工抢券时外面误点
           ],
           anyMatches: [
+            'View > Image + TextView[text^="本次兑换将消耗"] + TextView[text="取消"] + TextView[text="确定"][visibleToUser=true]', //261226，弹窗，红色火箭，确定
             'Button[text="查看详情"][clickable=true][visibleToUser=true] <<n View  + View > Button[text="关闭"][clickable=true][visibleToUser=true]', //261201，弹窗，工行浇水成功，X掉
             'View > View > View >  Image + TextView[text="今日不再提醒"] + TextView[text="前往领取"] + Image', //光大小程序弹窗
             'View > TextView[text*="恭喜你完成每日登录，获得" && text*="积分。"] - Image - @View[childCount=1][clickable=false][visibleToUser=true] > Image', //深工登陆弹窗，X掉
@@ -1535,12 +1535,18 @@ export default defineGkdApp({
     {
       key: 61,
       name: '瑞幸，一键换购，X掉',
-      desc: '260810',
+      desc: '260810，添加 红色火箭兑换',
       rules: [
         {
           resetMatch: 'match',
-          matches:
+          forcedTime: 3000,
+          excludeMatches: [
+            'View > Image + TextView[text^="本次兑换将消耗"] + TextView[text="取消"] + TextView[text="确定"][visibleToUser=true]', //261226，排除 弹窗，确定
+          ],
+          anyMatches: [
+            '@TextView[text="立即兑换"][visibleToUser=true] < View - View > View > TextView[text$="元红包"] + TextView + TextView[text="积分"]', //261226，红色火箭，立即兑换
             'View > View > View > TextView[text="一键换购"] + View[clickable=false][visibleToUser=true]',
+          ],
           activityIds: [
             'com.tencent.mm.plugin.appbrand.ui.AppBrandUI0',
             'com.tencent.mm.plugin.appbrand.ui.AppBrandUI1',

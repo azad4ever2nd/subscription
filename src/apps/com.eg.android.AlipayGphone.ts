@@ -364,7 +364,7 @@ export default defineGkdApp({
     {
       key: 18,
       name: '弹窗，各种弹窗，关闭弹窗',
-      desc: '261224，fastQuery=false',
+      desc: '261226，fastQuery=false',
       rules: [
         {
           resetMatch: 'match',
@@ -378,6 +378,7 @@ export default defineGkdApp({
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得惊喜福利"] + View > Button[desc="恭喜获得惊喜福利"]', //261225，弹窗，恭喜获得惊喜福利，关闭，新版本
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > TextView[text="恭喜获得大牌爆品"]', //261225，弹窗，恭喜获得大牌爆品，关闭，新版本
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜抽中惊喜福利"] + View > Button[desc="恭喜抽中惊喜福利"]', //261225，恭喜抽中惊喜福利
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得隐藏福利"] + View > Button[desc="恭喜获得隐藏福利"]', //261226，弹窗，恭喜获得隐藏福利，我知道了，X掉
             //
             //开心收下
             'AlertDialog > View > View > View > TextView[text="恭喜获得今日食材"] + View > Button[text^="开心收下"][clickable=true][visibleToUser=true]', ////261225，弹窗，恭喜获得今日食材，开心收下

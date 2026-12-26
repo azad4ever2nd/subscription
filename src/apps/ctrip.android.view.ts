@@ -140,6 +140,19 @@ export default defineGkdApp({
     },
     {
       key: 10,
+      name: '弹窗，谨防诈骗，知道了',
+      desc: '261226',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: '.h5v2.view.H5Container',
+          matches:
+            'Dialog > TextView[text^="谨防诈骗，郑重提醒"] +n View > TextView[text="知道了"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 11,
       name: '发现一波红包，一键领取，X掉',
       desc: '260525',
       rules: [
@@ -151,7 +164,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 11,
+      key: 12,
       name: '弹窗，联名卡，立即领取，X掉',
       desc: '261118',
       rules: [
