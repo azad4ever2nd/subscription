@@ -168,10 +168,11 @@ export default defineGkdApp({
     {
       key: 7,
       name: '获取验证码',
-      desc: '261219，领奖与获取验证码在同一页面，容易冲突',
+      desc: '261226，领奖与获取验证码在同一页面，容易冲突',
       rules: [
         {
           anyMatches: [
+            'View > EditText + Button[text="获取验证码"][clickable=true][visibleToUser=true]', //261226，弹窗，领奖详情，获取验证码
             'View > View[id="smsCode"] > Button[text="获取验证码"][id="send"][clickable=true][visibleToUser=true]', //261219，弹窗，获取验证码
             '@[text="获得验证码"] + [text="确认办理"]',
           ],

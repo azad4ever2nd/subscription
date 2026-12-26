@@ -38,11 +38,12 @@ export default defineGkdApp({
     {
       key: 3,
       name: '笔笔返未到时间',
-      desc: '261225',
+      desc: '261226',
       rules: [
         {
           resetMatch: 'match',
           anyMatches: [
+            'View > View > TextView[text="礼品未到领取时间！"] + TextView[text="我知道了"][clickable=true][visibleToUser=true]', //261226，弹窗，礼品未到领取时间！，我知道了
             'TextView[text="礼品未到领取时间！"] + TextView[text="我知道了"]',
           ],
           activityIds: ['com.citiccard.mobilebank.web.webpage.CommonWebPage'],
