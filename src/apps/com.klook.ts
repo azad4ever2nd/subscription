@@ -6,19 +6,22 @@ export default defineGkdApp({
   groups: [
     {
       key: 1,
-      name: '通知提醒',
-      desc: '260228',
+      name: '弹窗，开启通知，关闭',
+      desc: '261226',
       rules: [
         {
           resetMatch: 'match',
           activityIds: 'com.klooklib.MainActivity',
-          matches: '@[desc="关闭"] +n [desc$="开启通知"]',
+          anyMatches: [
+            'View > @View[desc="关闭"][visibleToUser=true] +n Button[desc="前往“设置”开启通知"]', //261226，弹窗，开启通知，关闭
+            '@[desc="关闭"] +n [desc$="开启通知"]',
+          ],
         },
       ],
     },
     {
       key: 2,
-      name: '广告弹窗',
+      name: '弹窗，广告，X掉',
       desc: '260724',
       rules: [
         {

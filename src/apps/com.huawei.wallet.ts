@@ -64,5 +64,20 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 5,
+      name: '弹窗，是否每次使用华为钱包都自动开启 NFC？，取消',
+      desc: '261226',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.huawei.nfc.NFCEntranceActivity',
+          anyMatches: [
+            'TextView[vid="msg"][text="为方便您使用，是否每次使用华为钱包都自动开启 NFC？"] < LinearLayout < ScrollView + LinearLayout > @Button[text="取消"][vid="cancel"] + View + Button[text="确定"][vid="ok"][visibleToUser=true]',
+          ],
+        },
+      ],
+    },
   ],
 });

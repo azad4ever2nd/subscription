@@ -804,8 +804,8 @@ export default defineGkdApp({
             'com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI',
           ],
           anyMatches: [
-            'TextView[text^="（跨年大促）"  || text*="专享" || text^="周五5折"] <<n View + View > TextView[text="立即抢购" || text="抢购"]', //261212，抢购
-            '[text^="周五5折" || text^="（跨年大促）"] <<n * + * > [text="立即抢购" || text="抢购"]',
+            'TextView[text^="（跨年大促）"  || text*="专享" || text^="周五5折"] <<n View + View > TextView[text="立即抢购" || text="抢购"][visibleToUser=true]', //261212，抢购
+            '[text^="周五5折" || text^="（跨年大促）"] <<n * + * > [text="立即抢购" || text="抢购"][visibleToUser=true]',
           ],
         },
       ],
