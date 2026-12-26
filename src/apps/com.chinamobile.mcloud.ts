@@ -171,13 +171,17 @@ export default defineGkdApp({
       desc: '261226，领奖与获取验证码在同一页面，容易冲突',
       rules: [
         {
+          actionMaximum: 3,
+          resetMatch: 'match',
+          excludeMatches: [
+            'View > View  > TextView[text="安全验证"][visibleToUser=true]', //261226，排除 弹窗，安全验证
+            'View > View  > TextView[text="拖动滑块完成拼图，获取验证码"][visibleToUser=true]', //261226，排除 弹窗，安全验证
+          ],
           anyMatches: [
             'View > EditText + Button[text="获取验证码"][clickable=true][visibleToUser=true]', //261226，弹窗，领奖详情，获取验证码
             'View > View[id="smsCode"] > Button[text="获取验证码"][id="send"][clickable=true][visibleToUser=true]', //261219，弹窗，获取验证码
             '@[text="获得验证码"] + [text="确认办理"]',
           ],
-          actionMaximum: 3,
-          resetMatch: 'match',
           activityIds:
             'com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity',
         },
@@ -356,15 +360,17 @@ export default defineGkdApp({
     },
     {
       key: 17,
-      name: '弹窗，领奖详情，我已了解，X掉',
-      desc: '261127',
+      name: '弹窗，领奖详情，X掉',
+      desc: '261226，添加  去使用，我已了解',
       rules: [
         {
           resetMatch: 'match',
           actionCd: 2000,
           activityIds: '.client.component.web.H5WebViewMainActivity',
-          matches:
+          anyMatches: [
+            'Dialog > View > View > TextView[text="前往使用"] + Image[text="wV0oqIyVxieWzUDyqRYK8nxUu51l2VkUYQD+ApgVJy796bcDAAAAAElFTkSuQmCC"][clickable=true][visibleToUser=true]', //261227，弹窗，领奖详情，去使用，X掉
             'Dialog > View > View > TextView[text="我已了解"][clickable=true][visibleToUser=true] + Image[text="wV0oqIyVxieWzUDyqRYK8nxUu51l2VkUYQD+ApgVJy796bcDAAAAAElFTkSuQmCC"][clickable=true][visibleToUser=true]', //261127，弹窗，领奖详情，我已了解，X掉
+          ],
         },
       ],
     },
