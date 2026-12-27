@@ -364,7 +364,7 @@ export default defineGkdApp({
     {
       key: 18,
       name: '弹窗，各种弹窗，关闭弹窗',
-      desc: '261226，fastQuery=false',
+      desc: '261227，fastQuery=false',
       rules: [
         {
           resetMatch: 'match',
@@ -379,6 +379,7 @@ export default defineGkdApp({
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > TextView[text="恭喜获得大牌爆品"]', //261225，弹窗，恭喜获得大牌爆品，关闭，新版本
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜抽中惊喜福利"] + View > Button[desc="恭喜抽中惊喜福利"]', //261225，恭喜抽中惊喜福利
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得隐藏福利"] + View > Button[desc="恭喜获得隐藏福利"]', //261226，弹窗，恭喜获得隐藏福利，我知道了，X掉
+            'AlertDialog  > View > View > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > View > TextView[text="领取优惠"]', //261227，弹窗，领取优惠，关闭
             //
             //开心收下
             'AlertDialog > View > View > View > TextView[text="恭喜获得今日食材"] + View > Button[text^="开心收下"][clickable=true][visibleToUser=true]', ////261225，弹窗，恭喜获得今日食材，开心收下
@@ -582,6 +583,7 @@ export default defineGkdApp({
             '@TextView[clickable=true][visibleToUser=true] - View > TextView[text="体验金领取成功"] +n TextView[text="立即攒下"]',
             'Image < @View[clickable=true][visibleToUser=true] + TextView + TextView[text="预约单次还"] + TextView[text="预约月月还"]', //261107，弹窗，还款预约，
             'Image < @View[clickable=true][visibleToUser=true] + View > Button[text=" 同意协议并查看"][clickable=true][visibleToUser=true]', //261211，弹窗，分期，X掉
+            '@ImageButton[clickable=true][visibleToUser=true] < View + View > View > View > TextView[text="立即转入"]', ////261227，弹窗，转入余额宝，X掉
             '@Image[text=""][clickable=true][visibleToUser=true] < View + View > View > TextView[text^="转入余额宝"] +n View > TextView[text="立即转入"]', //261109，弹窗，转入余额宝，X掉
             '@View[clickable=true][visibleToUser=true] > View > TextView[text="领好礼机会+1"] + TextView[text="去查看>"]', //261114，神券做任务
             'View > View > TextView[text="余额宝体验金"] + TextView[text="开心收下"][clickable=true][visibleToUser=true]', //261114，余额宝体验金，开心收下
