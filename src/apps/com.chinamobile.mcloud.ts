@@ -312,6 +312,7 @@ export default defineGkdApp({
       rules: [
         {
           resetMatch: 'app',
+          action: 'clickCenter',
           actionCd: 10000,
           //actionMaximum: 1,//261204，取消
           activityIds: '.client.component.web.H5WebViewMainActivity',
@@ -543,6 +544,21 @@ export default defineGkdApp({
           activityIds: '.client.ui.logo.ProtocolActivity',
           matches:
             'LinearLayout > @Button[text="同意并继续"][vid="btn_confirm"][clickable=true][visibleToUser=true] + TextView[text="不同意，进入游客模式"][vid="btn_disagree"]',
+        },
+      ],
+    },
+    {
+      key: 29,
+      name: '弹窗，请选择照片，',
+      desc: '261227',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds:
+            '.client.albumpage.component.albumselect.selectcloud.SelectCloudImageByWebActivity',
+          matches:
+            'ImageView[vid="iv_select"] - ImageView < FrameLayout <<n FrameLayout + FrameLayout > LinearLayout > TextView[text="完成"][vid="singleConfirmText"][clickable=true][visibleToUser=true]',
         },
       ],
     },

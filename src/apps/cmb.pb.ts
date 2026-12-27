@@ -1430,5 +1430,18 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 74,
+      name: '弹窗，确认消耗1葵花籽参与抽奖？，立即抽奖',
+      desc: '261227',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: 'com.pb.tpstore.PBAppletWebViewActivity',
+          matches:
+            'TextView[text="确认消耗1葵花籽参与抽奖？"] <<n View - View >n @View[clickable=true][visibleToUser=true] > TextView[text="立即抽奖"]',
+        },
+      ],
+    },
   ],
 });

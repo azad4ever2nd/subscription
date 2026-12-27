@@ -30,7 +30,7 @@ export default defineGkdApp({
           activityIds: 'com.ccb.framework.ui.widget.webview.CcbWebViewActivity',
           anyMatches: [
             'WebView[text*="建行社保卡" || text*="社保卡福利日"] > View > View > View > CheckBox[clickable=true][checked=false][visibleToUser=true]',
-            'View > View > CheckBox[clickable=true][checked=false][visibleToUser=true]',
+            'View > CheckBox[checked=false][visibleToUser=true][clickable=true]', //261227，通用 勾选
           ],
         },
       ],
@@ -54,13 +54,14 @@ export default defineGkdApp({
     {
       key: 4,
       name: '弹窗，建行社保卡，好的 或 公告',
-      desc: '261016',
+      desc: '261227',
       rules: [
         {
           resetMatch: 'match',
           actionCd: 10,
           activityIds: 'com.ccb.framework.ui.widget.webview.CcbWebViewActivity',
           anyMatches: [
+            'Dialog > TextView[text="温馨提示"] + TextView[text*="推荐享好礼活动"] + View > @Button[text="取消"][clickable=true][visibleToUser=true] + Button[text="好的"][clickable=true][visibleToUser=true]', //弹窗，推荐享好礼活动，取消
             'Dialog > TextView[text="温馨提示"] +n View > Button[text="好的"][clickable=true][visibleToUser=true]',
             'View > View > TextView[text="尊敬的客户："] +n TextView[text.length=0][clickable=true][visibleToUser=true]',
             'WebView[text*="建行社保卡" || text*="社保卡福利日"] > View >n @Image[visibleToUser=true][clickable=true][text="NWJ6tc6mwaKQfgbADXAJPIxaVNUQJguwpoNgAy0x2ew8SgXab+AzNTubJfuAmp7HtQL5K8AARxBdk+5zMOgAAAAASUVORK5CYII="] - View >n TextView[text*="建行社保福利日" || text^="尊敬的客户"]',

@@ -153,6 +153,32 @@ export default defineGkdApp({
     },
     {
       key: 11,
+      name: '勾选同意',
+      desc: '261227',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: '.h5v2.view.H5Container',
+          matches:
+            'View > CheckBox[checked=false][visibleToUser=true][clickable=true]',
+        },
+      ],
+    },
+    {
+      key: 12,
+      name: '占位12',
+      desc: '261227',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: '.h5v2.view.H5Container',
+          matches:
+            'View > CheckBox[checked=false][visibleToUser=true][clickable=true]',
+        },
+      ],
+    },
+    {
+      key: 13,
       name: '发现一波红包，一键领取，X掉',
       desc: '260525',
       rules: [
@@ -164,7 +190,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 12,
+      key: 14,
       name: '弹窗，联名卡，立即领取，X掉',
       desc: '261118',
       rules: [

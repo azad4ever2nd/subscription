@@ -152,6 +152,19 @@ export default defineGkdApp({
     },
     {
       key: 10,
+      name: '弹窗，没有中奖励，确定',
+      desc: '261227',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: 'com.boc.android.foundation.h5.WebViewContainerActivity',
+          matches:
+            'View[childCount=4] > TextView[text.length=1] + TextView[text="很遗憾，本次没有中奖，"] + TextView[text="下次好运啦！"] + TextView[text="确定"][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 11,
       name: '弹窗，免责声明，我知道了',
       desc: '261127',
       rules: [
@@ -166,7 +179,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 11,
+      key: 12,
       name: '弹窗，是否放弃本次付款？放弃',
       desc: '261205',
       rules: [

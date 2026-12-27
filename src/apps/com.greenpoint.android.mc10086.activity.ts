@@ -96,6 +96,7 @@ export default defineGkdApp({
         {
           fastQuery: true,
           resetMatch: 'match',
+          forcedTime: 3000,
           activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
           anyMatches: [
             'Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"] - Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] <<n LinearLayout + RelativeLayout Button[vid="title_close_btn"][desc="关闭"]', //261222，话费券抢完，X掉
