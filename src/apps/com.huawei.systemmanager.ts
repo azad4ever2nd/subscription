@@ -39,5 +39,44 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 3,
+      name: '弹窗，被禁止使用移动网络。是否解除此限制？是否解除此限制？ 勾选 不再提示',
+      desc: '慎开，261227',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          matches:
+            'RelativeLayout > CheckBox[text="不再提示"][checked=false][visibleToUser=true][clickable=true]',
+        },
+      ],
+    },
+    {
+      key: 4,
+      name: '弹窗，被禁止使用移动网络。是否解除此限制？是否解除此限制？ 勾选 不再提示 后，解除',
+      desc: '慎开，261227',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          matches:
+            'CheckBox[text="不再提示"][checked=true][visibleToUser=true][clickable=true] < RelativeLayout - TextView[text*="被禁止使用移动网络。是否解除此限制？"] <<n FrameLayout + LinearLayout > LinearLayout > Button[text="取消"][id="android:id/button2"][visibleToUser=true] + Button[text="解除"][id="android:id/button1"][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 5,
+      name: '弹窗，被禁止使用移动网络。是否解除此限制？是否解除此限制？ 不勾选，直接 解除',
+      desc: '慎开，261227',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          matches:
+            'CheckBox[text="不再提示"][checked=false][visibleToUser=true][clickable=true] < RelativeLayout - TextView[text*="被禁止使用移动网络。是否解除此限制？"] <<n FrameLayout + LinearLayout > LinearLayout > Button[text="取消"][id="android:id/button2"][visibleToUser=true] + Button[text="解除"][id="android:id/button1"][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

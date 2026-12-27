@@ -373,21 +373,29 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           anyMatches: [
+            //zfb新版本：
             //关闭
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得惊喜福利"]  + View > View > Button[text="免费兑"]', //261225,弹窗，恭喜获得惊喜福利，免费兑，X掉
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得惊喜福利"] + View > Button[desc="恭喜获得惊喜福利"]', //261225，弹窗，恭喜获得惊喜福利，关闭，新版本
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > TextView[text="恭喜获得大牌爆品"]', //261225，弹窗，恭喜获得大牌爆品，关闭，新版本
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜抽中惊喜福利"] + View > Button[desc="恭喜抽中惊喜福利"]', //261225，恭喜抽中惊喜福利
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得隐藏福利"] + View > Button[desc="恭喜获得隐藏福利"]', //261226，弹窗，恭喜获得隐藏福利，我知道了，X掉
-            'AlertDialog  > View > View > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > View > TextView[text="领取优惠"]', //261227，弹窗，领取优惠，关闭
+            //
+            //领取优惠
+            'AlertDialog  > View > View > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > View > TextView[text="领取优惠"]', //261227，弹窗，领取优惠，关闭
             //
             //开心收下
-            'AlertDialog > View > View > View > TextView[text="恭喜获得今日食材"] + View > Button[text^="开心收下"][clickable=true][visibleToUser=true]', ////261225，弹窗，恭喜获得今日食材，开心收下
+            'AlertDialog > View > View > View > TextView[text="恭喜获得今日食材"] + View > Button[text*="开心收下"][clickable=true][visibleToUser=true]', ////261225，弹窗，恭喜获得今日食材，开心收下
             //
             //继续抽奖，点我领取
             'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View >  View > TextView[text="恭喜获得红包福利"] + View > View > Button[text="继续抽奖"] + Button[text="点我领取"][clickable=true][visibleToUser=true]', //261225，弹窗，恭喜获得红包福利，继续抽奖，点我领取
             'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View >  View > TextView[text="恭喜获得商家专属优惠"] + View > View > Button[text="继续抽奖"] + Button[text="点我领取"][clickable=true][visibleToUser=true]', //261225，弹窗，恭喜获得商家专属优惠，继续抽奖，点我领取
             'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View >  View > TextView + View > View > Button[text="继续抽奖"] + @Button[text="点我领取"][clickable=true][visibleToUser=true]', //261225，弹窗，恭喜获得，继续抽奖，点我领取，改通用
+            //注意转换
+            //'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View >  View > TextView[text="恭喜获得商家专属优惠"] + View > View > Button[text="继续抽奖"] + Button[text="点我领取"][clickable=true][visibleToUser=true]'
+            //Dialog[text="恭喜获得商家专属优惠"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >  View > TextView[text="恭喜获得商家专属优惠"] + View > View > Button[text="放弃领取"] + Button[text="点我领取"][clickable=true][visibleToUser=true]'
+            //AlertDialog 换成 Dialog，加上text=
+            //[desc=] 换成 [text=]
             //
             //继续抽奖，开心收下
             'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View >  View > TextView[text="恭喜获得红包福利"] + View > View > Button[text="继续抽奖"] + Button[text="开心收下"][clickable=true][visibleToUser=true]', //261225，弹窗，恭喜获得红包福利，继续抽奖，开心收下
@@ -397,17 +405,60 @@ export default defineGkdApp({
             //@继续抽奖，去完成
             'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > TextView[text="恭喜获得隐藏福利"] + View > View > @Button[text="继续抽奖"][clickable=true][visibleToUser=true] + Button[text="去完成"]', //261225,弹窗，恭喜获得隐藏福利，继续抽奖，去完成，继续抽奖
             'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > TextView + View > View > @Button[text="继续抽奖"][clickable=true][visibleToUser=true] + Button[text="去完成"]', //261225,弹窗，恭喜，继续抽奖，去完成，继续抽奖，改通用
+            //----------------------------------------------------------------------------------
             //老版本的对话框
+            //zfb新版本：
+            //关闭
+            'Dialog[text="恭喜获得隐藏福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text="恭喜获得隐藏福利"]', //261227，弹窗，恭喜获得隐藏福利
+            'Dialog[text="恭喜获得隐藏福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text="去完成"]',
+            'Dialog[text="恭喜免费升级扫码点单"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去了解"]',
+            'Dialog[text="恭喜免费升级手机点单"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text="去了解"]',
+            'Dialog[text="恭喜抽中惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="恭喜抽中惊喜福利"]',
+            'Dialog[text="恭喜抽中惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="立即去"]',
+            'Dialog[text="恭喜抽中惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去抽奖" || text="去瓜分"]',
+            'Dialog[text="恭喜抽中惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去看看"]',
+            'Dialog[text="恭喜获得惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去领取"]',
+            'Dialog[text="恭喜获得遇财神支付红包"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去领取"][clickable=true][visibleToUser=true]',
+            'Dialog > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去了解" || text="去开通"]',
+            'Dialog > View > View > @Button[clickable=true][visibleToUser=true][text="关闭"] - View >n TextView[text="去抢购"]',
+            'Dialog[text="兑换成功！"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View TextView[text^="兑换成功"]', //碰金币兑换成功
+            'Dialog > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >  View > Button[text="导流权益"]', //261217，弹窗，
+            //
+            //开心收下
+            'Dialog[text="恭喜获得暖冬福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="开心收下"][clickable=true][visibleToUser=true]', //261224，恭喜获得暖冬福利，开心收下
+            'Dialog[text="恭喜获得今日食材"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text*="开心收下"]',
+            'Dialog[text="恭喜获得合成奖励"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text="开心收下"]',
+            //
+            //点我领取
+            'Dialog[text="恭喜获得遇财神支付红包"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="点我领取"][clickable=true][visibleToUser=true]',
+            //
+            //放弃领取，点我领取
+            'Dialog[text="恭喜获得商家专属优惠"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >  View > TextView[text="恭喜获得商家专属优惠"] + View > View > Button[text="放弃领取"] + Button[text="点我领取"][clickable=true][visibleToUser=true]', //261227，弹窗，恭喜获得商家专属优惠，放弃领取，点我领取
+            'Dialog[text="恭喜获得红包福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="放弃领取"] + Button[text="点我领取"][clickable=true][visibleToUser=true]',
+            'Dialog[text="恭喜获得优惠福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="放弃领取"] + Button[text="点我领取"][clickable=true][visibleToUser=true]',
+            //
+            //继续抽奖，点我领取
+            'Dialog[text="恭喜获得红包福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + Button[text="点我领取"][clickable=true][visibleToUser=true]',
+            'Dialog[text="恭喜抽中红包福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + Button[text="点我领取"][clickable=true][visibleToUser=true]',
+            'Dialog[text="恭喜获得优惠福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + @Button[text="点我领取"][clickable=true][visibleToUser=true]',
+            'Dialog[text="恭喜获得遇财神支付红包"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + Button[text="点我领取"][clickable=true][visibleToUser=true]',
+            //
+            //继续抽奖，开心收下
+            'Dialog[text="恭喜抽中红包福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + Button[text="开心收下"][clickable=true][visibleToUser=true]', //261227，弹窗，恭喜获得隐藏在，继续抽奖，开心收下，
+            //
+            //@继续抽奖，去完成
+            'Dialog[text="恭喜获得隐藏福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > @Button[text="继续抽奖"][clickable=true][visibleToUser=true] + Button[text="去完成"]',
+            'Dialog[text="恭喜获得隐藏福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > @Button[text="继续抽奖"][clickable=true][visibleToUser=true] + Button[text="去领取"]',
+            'Dialog[text="恭喜获得遇财神支付红包"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + Button[text="去领取"][clickable=true][visibleToUser=true]',
+
+            //关闭，一个按钮
             'Dialog[text="支付补贴 今日有效"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261223，弹窗，X掉
             'Dialog[text="你有补贴即将过期"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261222，弹窗，将过期，X掉
             'Dialog[text="抽中1次AI砍价机会"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261222，弹窗，疯狂碰友节抽奖
             'Dialog[text="恭喜获得大牌爆品"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261220，弹窗，疯狂碰友节抽奖
             'Dialog[text="去抽更多福利"] > Button[text="关闭"][clickable=true][visibleToUser=true]', ////261220，弹窗，疯狂碰友节抽奖
-            'Dialog[text="恭喜获得暖冬福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="开心收下"][clickable=true][visibleToUser=true]', //261224，恭喜获得暖冬福利，开心收下
-            'Dialog > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去了解" || text="去开通"]',
-            'Dialog > View > View > @Button[clickable=true][visibleToUser=true][text="关闭"] - View >n TextView[text="去抢购"]',
-            'Dialog[text="兑换成功！"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View TextView[text^="兑换成功"]', //碰金币兑换成功
-            'Dialog > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >  View > Button[text="导流权益"]', //261217，弹窗，
+            'Dialog[text="恭喜抽中AI免费体验"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261214，弹窗，恭喜抽中AI免费体验，X掉
+            'Dialog[text="恭喜获得惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true]',
             'Dialog[text="任务领取奖励"] > Button[text="关闭奖励弹窗"][clickable=true][visibleToUser=true]', //261219，弹窗，恭喜获得金币，
             'View > View > @Image[text="关闭弹窗"][clickable=false][visibleToUser=true] + Image[text.length=0]',
             'View > View > @Image[text="关闭弹窗"][clickable=true][visibleToUser=true] + Image[clickable=true][visibleToUser=true]',
@@ -419,18 +470,6 @@ export default defineGkdApp({
             'View > @Image[text="关闭弹窗"][clickable=false][visibleToUser=true] + View > View > View > Image[text="original?hm_biz=mybank_fund"]',
             'View > View > @Image[text="关闭弹窗"][clickable=true][visibleToUser=true] + View TextView[text="去买入"]',
             'View > View > TextView[text="恭喜获得任务奖励"] +n ImageButton[desc="关闭"][clickable=true][visibleToUser=true]', //261223，弹窗，疯狂碰友节，X掉
-            'Dialog[text="恭喜抽中AI免费体验"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261214，弹窗，恭喜抽中AI免费体验，X掉
-            'Dialog[text="恭喜获得隐藏福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text="去完成"]',
-            'Dialog[text="恭喜抽中惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="恭喜抽中惊喜福利" || text*="去"]',
-            //'Dialog[text="恭喜抽中惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="立即去"]',
-            //'Dialog[text="恭喜抽中惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去抽奖" || text="去瓜分"][visibleToUser=true]',
-            //'Dialog[text="恭喜抽中惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去看看"]',
-            'Dialog[text="恭喜获得惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="恭喜获得惊喜福利"][clickable=true][visibleToUser=true]',
-            'Dialog[text="恭喜获得惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去领取" || text="去看看"][clickable=true][visibleToUser=true]',
-            'Dialog[text="恭喜获得今日食材"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text*="开心收下"]',
-            'Dialog[text="恭喜获得合成奖励"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text="开心收下"]',
-            'Dialog[text="恭喜免费升级扫码点单"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去了解"]',
-            'Dialog[text="恭喜免费升级手机点单"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text="去了解"]',
           ],
         },
       ],
@@ -438,7 +477,7 @@ export default defineGkdApp({
     {
       key: 19,
       name: '弹窗，各种弹窗，有名字的按钮',
-      desc: '261217，fastQuery=false，添加 返回会场，邀请你，去抢购，位置权限，不感兴趣，添加到桌面首页，',
+      desc: '261227，fastQuery=false，添加 返回会场，邀请你，去抢购，位置权限，不感兴趣，添加到桌面首页，',
       rules: [
         {
           resetMatch: 'match',
@@ -470,19 +509,20 @@ export default defineGkdApp({
             'View > View >  @TextView[text="开心收下"][clickable=false][visibleToUser=true] + TextView[text="可在「卡包」查看"]', //261104，支付有礼，TextView[text="团购红包"] + View + TextView[text="无门槛"] + TextView[text="开心收下"]
             '@View[clickable=false][visibleToUser=true] > View > TextView[text*="任务完成"] + TextView[text*="返回领奖"]',
             'View > View > TextView +(3,5) @Button[text="继续退出"][clickable=true][visibleToUser=true] + Button[text="去设置"][clickable=true][visibleToUser=true]',
-            'Dialog > View > View > TextView[text="从余额宝-攒着转出"] +(5,7) TextView[text="确认转出"][clickable=true][visibleToUser=true]', //攒着转出到余额宝
-            'Dialog > View > View > View > TextView[text="恭喜获得碰金币"] +(4,7) TextView[text*="开心收下"][clickable=true][visibleToUser=true]', //碰金币
-            'Dialog > View > View > View > TextView[text="恭喜获得任务奖励"] +n TextView[text*="开心收下"][clickable=true][visibleToUser=true]',
-            'Dialog > View > View > View > TextView[text="恭喜获得今日食材"] +n TextView[text*="开心收下"][clickable=true][visibleToUser=true]',
-            'Dialog[text="恭喜获得遇财神支付红包"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去领取" || text="点我领取"][clickable=true][visibleToUser=true]',
-            'Dialog[text="恭喜获得隐藏福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > @Button[text="继续抽奖"][clickable=true][visibleToUser=true] + Button[text="去完成" || text="去领取"]',
-            'Dialog[text="恭喜获得优惠福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + @Button[text="点我领取"][clickable=true][visibleToUser=true]',
-            'Dialog[text="恭喜获得优惠福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="放弃领取"] + Button[text="点我领取"][clickable=true][visibleToUser=true]',
-            'Dialog[text="恭喜获得红包福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + Button[text="点我领取"][clickable=true][visibleToUser=true]',
-            'Dialog[text="恭喜获得红包福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="放弃领取"] + Button[text="点我领取"][clickable=true][visibleToUser=true]',
-            'Dialog[text="恭喜抽中红包福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + Button[text="点我领取"][clickable=true][visibleToUser=true]',
-            'Dialog[text="恭喜获得遇财神支付红包"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + Button[text="去领取" || text="点我领取"][clickable=true][visibleToUser=true]',
-            'Dialog[text="恭喜获得惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true]',
+            //'Dialog > View > View > TextView[text="从余额宝-攒着转出"] +(5,7) TextView[text="确认转出"][clickable=true][visibleToUser=true]', //攒着转出到余额宝
+            //'Dialog > View > View > View > TextView[text="恭喜获得碰金币"] +(4,7) TextView[text*="开心收下"][clickable=true][visibleToUser=true]', //碰金币
+            //'Dialog > View > View > View > TextView[text="恭喜获得任务奖励"] +n TextView[text*="开心收下"][clickable=true][visibleToUser=true]',
+            //'Dialog > View > View > View > TextView[text="恭喜获得今日食材"] +n TextView[text*="开心收下"][clickable=true][visibleToUser=true]',
+            //'Dialog[text="恭喜获得遇财神支付红包"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text="去领取" || text="点我领取"][clickable=true][visibleToUser=true]',
+            //'Dialog[text="恭喜获得隐藏福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > @Button[text="继续抽奖"][clickable=true][visibleToUser=true] + Button[text="去完成" || text="去领取"]',
+            //'Dialog[text="恭喜获得优惠福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + @Button[text="点我领取"][clickable=true][visibleToUser=true]',
+            //'Dialog[text="恭喜获得优惠福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="放弃领取"] + Button[text="点我领取"][clickable=true][visibleToUser=true]',
+            //'Dialog[text="恭喜获得红包福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + Button[text="点我领取"][clickable=true][visibleToUser=true]',
+            //'Dialog[text="恭喜获得红包福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="放弃领取"] + Button[text="点我领取"][clickable=true][visibleToUser=true]',
+            //'Dialog[text="恭喜抽中红包福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + Button[text="点我领取"][clickable=true][visibleToUser=true]',
+            //'Dialog[text="恭喜抽中红包福利"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + Button[text="开心收下"][clickable=true][visibleToUser=true]',//261227，弹窗，恭喜获得隐藏在，继续抽奖，开心收下，
+            //'Dialog[text="恭喜获得遇财神支付红包"] > Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > Button[text="继续抽奖"] + Button[text="去领取" || text="点我领取"][clickable=true][visibleToUser=true]',
+            //'Dialog[text="恭喜获得惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true]',
             'Dialog > View > View >n View[childCount=1] > Image[text="fmt"][clickable=false][visibleToUser=true]', //双11天降消费券
             '@Button[clickable=true][text="开心收下"] <<n View  + Button[clickable=true][visibleToUser=true][text="关闭"]',
             'View > TextView[text*="恭喜获得"] + View > View > Button[text="开心收下"][clickable=true][visibleToUser=true]',
