@@ -374,12 +374,6 @@ export default defineGkdApp({
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           anyMatches: [
             //zfb新版本：
-            //关闭
-            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得惊喜福利"]  + View > View > Button[text="免费兑"]', //261225,弹窗，恭喜获得惊喜福利，免费兑，X掉
-            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得惊喜福利"] + View > Button[desc="恭喜获得惊喜福利"]', //261225，弹窗，恭喜获得惊喜福利，关闭，新版本
-            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > TextView[text="恭喜获得大牌爆品"]', //261225，弹窗，恭喜获得大牌爆品，关闭，新版本
-            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜抽中惊喜福利"] + View > Button[desc="恭喜抽中惊喜福利"]', //261225，恭喜抽中惊喜福利
-            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得隐藏福利"] + View > Button[desc="恭喜获得隐藏福利"]', //261226，弹窗，恭喜获得隐藏福利，我知道了，X掉
             //
             //领取优惠
             'AlertDialog  > View > View > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > View > TextView[text="领取优惠"]', //261227，弹窗，领取优惠，关闭
@@ -405,6 +399,16 @@ export default defineGkdApp({
             //@继续抽奖，去完成
             'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > TextView[text="恭喜获得隐藏福利"] + View > View > @Button[text="继续抽奖"][clickable=true][visibleToUser=true] + Button[text="去完成"]', //261225,弹窗，恭喜获得隐藏福利，继续抽奖，去完成，继续抽奖
             'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > TextView + View > View > @Button[text="继续抽奖"][clickable=true][visibleToUser=true] + Button[text="去完成"]', //261225,弹窗，恭喜，继续抽奖，去完成，继续抽奖，改通用
+            //下滑
+            'AlertDialog > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > Button[text="下滑浏览页面"][clickable=true][visibleToUser=true]', //261228，弹窗，，下滑浏览页面
+            //关闭
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得惊喜福利"]  + View > View > Button[text="免费兑"]', //261225,弹窗，恭喜获得惊喜福利，免费兑，X掉
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得惊喜福利"] + View > Button[desc="恭喜获得惊喜福利"]', //261225，弹窗，恭喜获得惊喜福利，关闭，新版本
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > TextView[text="恭喜获得大牌爆品"]', //261225，弹窗，恭喜获得大牌爆品，关闭，新版本
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜抽中惊喜福利"] + View > Button[desc="恭喜抽中惊喜福利"]', //261225，恭喜抽中惊喜福利
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得隐藏福利"] + View > Button[desc="恭喜获得隐藏福利"]', //261226，弹窗，恭喜获得隐藏福利，我知道了，X掉
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="去抽更多福利"] + View > Button[desc="去抽更多福利"]', //261228，弹窗，去抽更多福利，X掉
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > Button[desc="导流权益"]', //261228，弹窗，X掉
             //----------------------------------------------------------------------------------
             //老版本的对话框
             //zfb新版本：
@@ -632,6 +636,7 @@ export default defineGkdApp({
             'View > View > @Image[text=""][clickable=true][visibleToUser=true] + Button[text="开通享收益升级"][clickable=true][visibleToUser=true]', //261121，弹窗，闲钱收益升级机会，X掉
             'View > View > @TextView[clickable=true][visibleToUser=true] + View + View > View > TextView[text="已发放至「我的奖励」"] + TextView', //261129，弹窗，攒钱节福利，X掉
             'View > View > @TextView[text=""][clickable=true][visibleToUser=true] - View >n TextView[text="立即完成"]', //261212，弹窗，恭喜获得，立即完成，X掉
+            'View > View > @Button[desc="关闭弹窗"][clickable=true][visibleToUser=true] - View > Image[desc="学小知识领红包"]', //261228，弹窗，学知识领红包，开心收下，X掉
           ],
         },
       ],
@@ -791,23 +796,35 @@ export default defineGkdApp({
             'TextView[text^="逛一逛"] +(2,3) View > Button[text="去完成"]', //逛一逛遂骰子次数，去完成
             //'View > View > TextView[text="还款成功"] +(10,13) View > Button[text="完成"][clickable=true][visibleToUser=true]', //261111，还款成功后
             //'View > View > TextView[text="还款成功"] +n View > Button[text="完成"][clickable=true][visibleToUser=true]',
+            '@Button[text="点我领取"][clickable=true] <n View <n View + Button[clickable=true][visibleToUser=true][text="关闭"]',
+            '@Button[text="点我领取"][clickable=true] <n View <n View <n View + Button[clickable=true][visibleToUser=true][text="关闭"]',
           ],
         },
       ],
     },
     {
       key: 31,
-      name: '点我领取',
-      desc: '260702',
+      name: '下滑浏览页面，继续浏览',
+      desc: '261228',
       rules: [
         {
           resetMatch: 'match',
-          actionCd: 0,
+          action: 'swipe',
+          swipeArg: {
+            start: {
+              x: 538,
+              y: 2025,
+            },
+            end: {
+              x: 538,
+              y: 1000,
+            },
+            duration: 800, //滑动时长
+          },
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           anyMatches: [
-            '@Button[text="点我领取"][clickable=true] <n View <n View + Button[clickable=true][visibleToUser=true][text="关闭"]',
-            '@Button[text="点我领取"][clickable=true] <n View <n View <n View + Button[clickable=true][visibleToUser=true][text="关闭"]',
+            'View > TextView[text^="继续浏览" && text$="s 可得食材"]',
           ],
         },
       ],
@@ -952,7 +969,9 @@ export default defineGkdApp({
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$App04',
           ],
           anyMatches: [
-            'View > View > TextView[text="1张"] + TextView[text="券码信息"] + TextView[text$="复制"]', //261221，弹窗，复制券码
+            'View  > View > @TextView[text=""][clickable=false] +  Image + TextView[text="取消"] + TextView[text="立即添加"]', //261228，弹窗，添加到首页，X掉
+            '@TextView[visibleToUser=true] <n View + TextView[text="取消"] + TextView[text="立即添加"]', //261228，弹窗，添加到首页，X掉
+            //'View > View > TextView[text="1张"] + TextView[text="券码信息"] + TextView[text$="复制"]', //261221，弹窗，复制券码
             'TextView[text="立即使用"] <<n View + View[childCount=1] > View[childCount=1] > TextView[text=""][clickable=false][visibleToUser=true]', //261219，弹窗，闪购，立即使用，X掉
             'TextView[id="mgj7nt7dyk5e6"] <<n View + View[childCount=1] > View[childCount=1] > TextView[text=""][clickable=false][visibleToUser=true]', //261219，弹窗，闪购，立即使用改成 id了
             'View > View > View + @View[clickable=false][visibleToUser=true] > TextView[text="登录后可抢红包"]', //261118,弹窗，爆红包可使用，X掉
@@ -1105,6 +1124,7 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverTransActivity$Main',
           anyMatches: [
+            'AlertDialog > View > View > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="提醒我"]', //261228，弹窗，提醒我，X掉
             'AlertDialog > View > View > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > Button[text="我知道了"]', //261223，弹窗，未中奖，我知道了，关闭
             'Dialog > View > View > @Button[text="关闭"][clickable=true][visibleToUser=true] - View > Button[text="我知道了"]', //261218，弹窗，未中奖，我知道了，关闭
             'AlertDialog > View  > View > Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="立即领取"] - View > TextView[text="继续领"][clickable=true][visibleToUser=true]', ////261225，弹窗，继续领，开心收下，X掉

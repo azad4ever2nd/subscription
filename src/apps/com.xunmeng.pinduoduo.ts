@@ -303,13 +303,16 @@ export default defineGkdApp({
     {
       key: 16,
       name: '弹窗，X掉4',
-      desc: '261213，fastQuery=false，clickable=true',
+      desc: '261228，fastQuery=false，clickable=true',
       rules: [
         {
           resetMatch: 'match',
           action: 'clickCenter',
           activityIds: 'com.xunmeng.pinduoduo.activity.NewPageActivity',
           actionCd: 800, //261120，降低冷却时间测试
+          excludeMatches: [
+            'View > TextView[text="保存图片 去微信邀请好友"]', //排除
+          ],
           anyMatches: [
             //'View > View > @Image[text="800x9999%3E"][clickable=true][visibleToUser=true] - View > TextView[text="去享补贴"]',//261213，弹窗，去享补贴，X掉
             'View > View[childCount=7] > View  + Image[clickable=false] + Image[clickable=false] + @Image[text="webp"][clickable=true][visibleToUser=true] + Image[text="webp"][clickable=true] + Image[clickable=false] + View > TextView[text="后过期"]', //261129,弹窗，点亮半价券领取，开民收下

@@ -240,6 +240,7 @@ export default defineGkdApp({
           forcedTime: 3000,
           activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
           anyMatches: [
+            'View > @View[clickable=true][visibleToUser=true] > Image[text="dialog-delete"]', //261228，弹窗，年末热兑，X掉
             'View > View[childCount=2] > @TextView[text=""][clickable=true][visibleToUser=true] - View[childCount=3] > Image[text="7b5ccc8b0da64da0bc8b886937e2b969"]', //261211，弹窗，恭喜您获得奖励，X掉
             '[text^="您有" && text$="次刮卡机会"] <<n View + View > TextView[clickable=true][visibleToUser=true] - View > TextView[text=""][clickable=true][visibleToUser=true]',
             'View[id="Yr27cX0-SIYI5zV-8k2S"] > View > View > @TextView[text.length=0][clickable=true][visibleToUser=true] - View > TextView[text.length=0][clickable=true][visibleToUser=true]',

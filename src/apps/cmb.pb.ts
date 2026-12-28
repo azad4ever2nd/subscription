@@ -548,7 +548,7 @@ export default defineGkdApp({
           activityIds:
             'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
           anyMatches: [
-            'View > View[clickable=false > TextView[text="登录后参与"][clickable=false][visibleToUser=true]', //261202，
+            'View > View[clickable=false] > TextView[text="登录后参与"][clickable=false][visibleToUser=true]', //261202，
             'WebView > View > View > View > View > TextView[clickable=false][visibleToUser=true][text="我要抽奖"]',
             'View > View > TextView[text^="我要" && text$="抽奖"][clickable=false][visibleToUser=true]',
           ],
