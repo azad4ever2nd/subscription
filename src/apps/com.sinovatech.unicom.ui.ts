@@ -162,5 +162,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 12,
+      name: '弹窗，限时抢话费券，抢',
+      desc: '261228',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds:
+            'com.sinovatech.unicom.basic.ui.activity.WebDetailActivity',
+          matches:
+            'View > TextView[text="50元话费券"] + View > View > Image[text="开始" || text="抢"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

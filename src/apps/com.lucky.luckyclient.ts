@@ -6,6 +6,20 @@ export default defineGkdApp({
   groups: [
     {
       key: 1,
+      name: '弹窗，协议，同意',
+      desc: '261228',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.lucky.luckincoffee.splash.SplashActivity',
+          matches:
+            'LinearLayout > TextView[vid="tv_launch_tip_content"] +n LinearLayout > TextView[vid="tv_splash_launch_dis_agree"][text.length=7] + TextView[vid="tv_launch_tip_btn"][text="同意"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 2,
       name: '立即更新',
       desc: '',
       rules: [
@@ -18,7 +32,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 2,
+      key: 3,
       name: '弹窗，获取地理位置权限，拒绝 或 同意',
       desc: '261129',
       rules: [
