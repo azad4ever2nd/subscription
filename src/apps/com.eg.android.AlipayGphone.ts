@@ -7,7 +7,7 @@ export default defineGkdApp({
     {
       key: 1,
       name: '首页弹窗',
-      desc: '261031，添加 更新，添加 消息标为已读',
+      desc: '261229，添加 更新，添加 消息标为已读',
       rules: [
         {
           anyMatches: [
@@ -15,6 +15,7 @@ export default defineGkdApp({
             'View > View > TextView[text="删除该聊天"] + View + @View[clickable=true][visibleToUser=true] > TextView[text="刪除"] + Button',
             'View > TextView[text="将所有消息标为已读？"] + @View[clickable=true][visibleToUser=true] > TextView[text="取消"] + Button',
             'View > View > TextView[text="标为已读"] + TextView[text="置顶"] + TextView[text="删除该聊天"][clickable=false][visibleToUser=true]',
+            'View[childCount=2] > @TextView[text=""][clickable=true][visibleToUser=true] - View > View > View >  Button[desc="立即使用"]', //261229，弹窗，天降福利，立即使用，X掉
             //'[desc="推荐广告"] + * > [desc="关闭"]',
           ],
           resetMatch: 'match',
@@ -955,7 +956,7 @@ export default defineGkdApp({
     {
       key: 37,
       name: '小程序，各种弹窗，X掉1',
-      desc: '261222，fastquery=false,clickable=false,添加 排除误点去使用，明天不断签提醒，签到提醒，做任务领幸运星，领取奖励，排除红包卡券误点，闪购，超级吃货卡体验版，闪购签到，闪购小程序，添加到首页，添加 生活缴费',
+      desc: '261229，fastquery=false,clickable=false,添加 排除误点去使用，明天不断签提醒，签到提醒，做任务领幸运星，领取奖励，排除红包卡券误点，闪购，超级吃货卡体验版，闪购签到，闪购小程序，添加到首页，添加 生活缴费',
       rules: [
         {
           resetMatch: 'match',
@@ -1000,6 +1001,7 @@ export default defineGkdApp({
             //'TextView[text="去使用"] < View < View + TextView[id="p-2021006118622831-ors_36"][clickable=false][visibleToUser=true]',
             'Image[id="meb24ise8obdb"] < View[id^="meb23wkfgkptj"] < View + View > View > Image[clickable=false][visibleToUser=true]',
             'TextView[text="回免单首页看看"][clickable=false][visibleToUser=true] < View + TextView[clickable=false][visibleToUser=true]',
+            'View > @TextView[text=""][clickable=false][visibleToUser=true] - View > View > TextView[text="立即抽免单"][clickable=false][visibleToUser=true]', //261229，弹窗，立即抽免单，X掉
             'TextView[text="立即抽免单"][clickable=false][visibleToUser=true] < View < View + TextView[text.length=0][clickable=false][visibleToUser=true]',
             'View > View > @TextView[clickable=false][visibleToUser=true] -  View > View > TextView[text="提醒我不断签"]',
             'View > View > @TextView[clickable=false][visibleToUser=true] - View >n  TextView[text="回免单首页看看"]',
@@ -1405,6 +1407,21 @@ export default defineGkdApp({
           ],
           matches:
             '@LinearLayout[id="com.alipay.mobile.gesturebiz:id/pattern_finger_print_layout"][clickable=true][visibleToUser=true] > ImageView + TextView[text="点击进行指纹解锁"][id="com.alipay.mobile.gesturebiz:id/pattern_finger_print_text"]',
+        },
+      ],
+    },
+    {
+      key: 58,
+      name: '弹窗，开启重要消息通知，X掉',
+      desc: '261229',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds:
+            'com.alipay.android.phone.msgboxapp.ui.activity.MBoxPortraitTabPageActivity',
+          matches:
+            'TextView[text.length=1] < @FrameLayout[clickable=true][visibleToUser=true] + LinearLayout > Button[text="去开启"][id="com.alipay.android.phone.messageboxapp:id/button"]',
         },
       ],
     },

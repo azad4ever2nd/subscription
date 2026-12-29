@@ -484,14 +484,16 @@ export default defineGkdApp({
     {
       key: 32,
       name: '发现新版本，暂不升级',
-      desc: '261029',
+      desc: '261229',
       rules: [
         {
           resetMatch: 'match',
           fastQuery: true,
           activityIds: 'com.meituan.android.upgrade.UpgradeDialogActivity',
-          matches:
-            'RelativeLayout > TextView[text="发现美团App新版本" || text*="新版本"] + * + @Button[text="暂不升级"][vid="btn_cancel"][clickable=true][visibleToUser=true] + Button[text="去应用商店升级"]',
+          anyMatches: [
+            'RelativeLayout > TextView[text="新版本抢先体验" || text*="新版本"] +n @Button[text="暂不升级"][vid="btn_cancel"][clickable=true][visibleToUser=true] + Button[text="立即升级"]',
+            'RelativeLayout > TextView[text="发现美团App新版本" || text*="新版本"] +n @Button[text="暂不升级"][vid="btn_cancel"][clickable=true][visibleToUser=true]',
+          ],
         },
       ],
     },

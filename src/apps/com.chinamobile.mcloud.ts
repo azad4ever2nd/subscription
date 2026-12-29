@@ -453,7 +453,7 @@ export default defineGkdApp({
     {
       key: 23,
       name: 'AI相机任务，前往查看',
-      desc: '261212',
+      desc: '261229',
       rules: [
         {
           fastQuery: true,
@@ -462,6 +462,7 @@ export default defineGkdApp({
           anyMatches: [
             'ViewGroup[vid="aiCameraTipLayout"] > FrameLayout[vid="cvRepeat"] + TextView[text="完成"][vid="tvComplete"][clickable=true][visibleToUser=true]', //261216，
             'ViewGroup > LinearLayout > TextView[text="图片正在上传"] + TextView[text="前往查看"][vid="tv_to_upload_manager"][clickable=true][visibleToUser=true]',
+            'LinearLayout > @ImageView[vid="ivRightIcon"] + TextView[text="相册导入"][vid="tvRightText"][clickable=true][visibleToUser=true]', //261229，相册导入
           ],
         },
       ],
