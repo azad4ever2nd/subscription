@@ -7,7 +7,7 @@ export default defineGkdApp({
     {
       key: 1,
       name: '骑车抽免单弹窗，',
-      desc: '261001，添加  管制公告',
+      desc: '261229，添加  管制公告',
       rules: [
         {
           fastQuery: true,
@@ -17,6 +17,7 @@ export default defineGkdApp({
           activityIds:
             'com.hellobike.flutter.platform.android.flutterboost.FlutterHostFragmentActivity',
           anyMatches: [
+            'View > View[desc="单车禁停区提醒"] +n View[desc="不接受"] + View[desc="接受"][clickable=true][visibleToUser=true]', //261229，弹窗，单车禁停区提醒，接受
             'LinearLayout > FrameLayout[vid="creativeContainer"] + ImageView[vid="actionDialogClose"][clickable=true][visibleToUser=true]',
             'View > View[desc*="管制公告"] +n View[desc="不接受"] + View[desc="接受"][clickable=true][visibleToUser=true]',
             'View > View[desc*="管制公告"] +n View[desc="我知道了"][clickable=true][visibleToUser=true]',
@@ -54,23 +55,29 @@ export default defineGkdApp({
           anyMatches:
             'View > View[desc^="请打开定位服务"] +2 View[desc="取消"][clickable=true]',
           resetMatch: 'match',
-          actionCd: 0,
+          actionCd: 500,
         },
       ],
     },
     {
       key: 4,
       name: '确认开锁',
-      desc: '261011',
+      desc: '261229',
       rules: [
         {
           resetMatch: 'match',
           matchDelay: 1000,
           forcedTime: 3000,
           action: 'clickCenter',
+          excludeMatches: [
+            'View > View[desc="单车禁停区提醒"] +n View[desc="不接受"] + View[desc="接受"][clickable=true][visibleToUser=true]', //261229，弹窗，单车禁停区提醒，接受
+            'View > View[desc*="管制公告"] +n View[desc="不接受"] + View[desc="接受"][clickable=true][visibleToUser=true]',
+            'View > View[desc*="管制公告"] +n View[desc="我知道了"][clickable=true][visibleToUser=true]',
+          ],
           activityIds:
             'com.hellobike.flutter.platform.android.flutterboost.FlutterHostFragmentActivity',
           anyMatches: [
+            'View > View[desc="确认开锁"][clickable=true][visibleToUser=true]', //261229，确认开锁，新布局
             'View > View > ImageView[desc="确认开锁"][clickable=true][visibleToUser=true]',
             '[desc="骑行卡" || desc="主题卡"] <n * +n [desc="确认开锁"]',
           ],
