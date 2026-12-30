@@ -101,6 +101,20 @@ export default defineGkdApp({
     },
     {
       key: 7,
+      name: '弹窗，去发布，X掉',
+      desc: '261230',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: '.index.v2.IndexActivityV2',
+          matches:
+            'LinearLayout[vid="dialog"] > @ImageView[vid="close"][visibleToUser=true] +n TextView[text="去发布"][vid="buttonText"]',
+        },
+      ],
+    },
+    {
+      key: 8,
       name: '删除全部搜索历史，确认',
       desc: '260213，',
       rules: [

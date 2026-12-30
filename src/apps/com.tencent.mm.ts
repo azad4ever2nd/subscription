@@ -908,8 +908,8 @@ export default defineGkdApp({
     },
     {
       key: 42,
-      name: '弹窗，工行相关，X掉2，',
-      desc: '261220，添加 活动未开始，我知道了，红色打卡，宁波，朴朴，动卡空间，内蒙工行，贵阳工行，工行余姚，湘约工行，贵州工行，已参加过',
+      name: '弹窗，工行建行相关，X掉2，',
+      desc: '261230，添加 活动未开始，我知道了，红色打卡，宁波，朴朴，动卡空间，内蒙工行，贵阳工行，工行余姚，湘约工行，贵州工行，已参加过',
       rules: [
         {
           resetMatch: 'match',
@@ -983,6 +983,8 @@ export default defineGkdApp({
             'Dialog > TextView[text="谢谢参与"] + TextView + @View[clickable=true][visibleToUser=true] > TextView[text.length=1]',
             'View > View > @TextView[clickable=true][visibleToUser=true] - View > TextView[text="立即前往"]', //谢谢参与
             'View > View > TextView[text="不同意"] + Button[text="同意并继续"][clickable=true][visibleToUser=true]', //261220，弹窗，同意并继续
+            'WebView[text="建融家园 惠消费"] View > TextView[text="恭喜您"] + TextView[text^="恭喜您成功领取"] + View + View > Image[visibleToUser=true]', //261230，弹窗，成功领取，X掉
+            'WebView[text="建融家园 惠消费"] >n View > TextView + TextView + TextView + Button[text="拒绝"] + Button[text="同意"][visibleToUser=true]', //261230，弹窗，温馨提示，同意
           ],
         },
       ],
@@ -1413,7 +1415,7 @@ export default defineGkdApp({
     {
       key: 57,
       name: '粤工会，同意协议',
-      desc: '260810',
+      desc: '261230，添加 建行选择立减金种类',
       rules: [
         {
           resetMatch: 'match',
@@ -1432,8 +1434,10 @@ export default defineGkdApp({
             'com.tencent.mm.plugin.appbrand.ui.AppBrandUI04',
             'com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI',
           ],
-          matches:
+          anyMatches: [
+            'View > TextView[text="选择微信立减金种类"] +n TextView[text="微信立减金"] + @View[clickable=true][visibleToUser=true] > TextView[text="借记卡专享"]', //261230，弹窗，选择 立减金种类，借记卡专享，限1次
             'WebView > View > View > @View[clickable=false][visibleToUser=true] + TextView[text="已阅读并同意"]',
+          ],
         },
       ],
     },
@@ -1658,7 +1662,7 @@ export default defineGkdApp({
     {
       key: 65,
       name: '月月刷未开始，最小化',
-      desc: '261101，添加 获得立减金，立即参与，',
+      desc: '261230，添加 获得立减金，立即参与，',
       rules: [
         {
           resetMatch: 'match',
@@ -1677,6 +1681,7 @@ export default defineGkdApp({
           ],
           anyMatches: [
             'TextView[text="该活动尚未开始"] + TextView[text="敬请期待"] <<n FrameLayout + ViewGroup >n ImageButton[desc="关闭"][clickable=true][visibleToUser=true]',
+            'TextView[text="红包发放中"][visibleToUser=true] <<n FrameLayout + ViewGroup >n ImageButton[desc="关闭"][visibleToUser=true]', //261230，红包发放中，最小化
             'TextView[text^="刷" && text$="卡"] <n View + View > TextView[text="立即参与领奖励"][clickable=false][visibleToUser=true]',
             'TextView[text^="获得" && text*="元" && text$="立减金"] <<n View +3 View > Image[clickable=false][visibleToUser=true]',
           ],

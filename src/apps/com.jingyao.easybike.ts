@@ -437,8 +437,10 @@ export default defineGkdApp({
             'com.hellobike.moped.platform.offline.web.OhoRealmWebActivity',
             'com.alipay.mobile.nebulacore.ui.H5Activity',
           ],
-          anyMatches:
+          anyMatches: [
+            'View > View > TextView[text="单车7天不限次卡"] + TextView[text="秒杀价"] + TextView[text!="￥0.1"] +n TextView[text^="仅剩"] + Image[text="quality,q_80"][visibleToUser=true]', //261230，秒杀
             '[text="单车30天不限次卡" || text="单车7天不限次卡"] + [text="秒杀价"] + [text="￥0.01" || text="￥1.99" || text="￥0.99"] +n [text^="仅剩"] + [text="quality,q_80"]',
+          ],
         },
       ],
     },
@@ -835,6 +837,22 @@ export default defineGkdApp({
           ],
           matches:
             'View > TextView[text="任意完成以下订单，回来领奖励金"] +n TextView[text="知道了"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 45,
+      name: '秒杀 7天不限次卡',
+      desc: '261230',
+      rules: [
+        {
+          action: 'clickCenter',
+          forcedTime: 3000,
+          resetMatch: 'match',
+          actionCd: 300,
+          activityIds: 'com.hellobike.bundlelibrary.web.WebActivity', //原有的ids: 'com.alipay.mobile.nebulacore.ui.H5Activity',
+          matches:
+            'View > View > TextView[text="单车7天不限次卡"] + TextView[text="秒杀价"] + TextView[text!="￥0.1"] +n TextView[text^="仅剩"] + Image[text="quality,q_80"][visibleToUser=true]',
         },
       ],
     },
