@@ -244,7 +244,7 @@ export default defineGkdApp({
         {
           forcedTime: 3000,
           actionCd: 2000, //延长，考虑到任务时间
-          matchDelay: 500, //减小，原800
+          matchDelay: 1000, //261230，800 > 500 > 1000
           resetMatch: 'match',
           action: 'clickCenter',
           excludeMatches: [
@@ -522,7 +522,7 @@ export default defineGkdApp({
       rules: [
         {
           resetMatch: 'match',
-          matchDelay: 1000,
+          matchDelay: 2000, //261230,1000
           forcedTime: 3000,
           actionCd: 6000,
           action: 'clickCenter',
