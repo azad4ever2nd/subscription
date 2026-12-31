@@ -32,5 +32,33 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 3,
+      name: '弹窗，修改密码，暂不修改，不要再提醒我',
+      desc: '261231',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.cib.fintech.activity.MainActivity',
+          matches:
+            'LinearLayout > TextView[text="立即修改"] + TextView[text="暂不修改"] + TextView[text="不要再提醒我"][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 4,
+      name: '弹窗，您已选择不再提醒，确定',
+      desc: '261231',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          activityIds: 'com.cib.fintech.activity.MainActivity',
+          matches:
+            'LinearLayout > LinearLayout > TextView[text="确定"][clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

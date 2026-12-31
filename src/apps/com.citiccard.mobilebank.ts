@@ -133,7 +133,7 @@ export default defineGkdApp({
     {
       key: 9,
       name: '弹窗，笔笔返额外奖励弹窗',
-      desc: '261225',
+      desc: '261231',
       rules: [
         {
           excludeMatches: [
@@ -143,6 +143,7 @@ export default defineGkdApp({
             'View > View  > TextView[text="本场礼品领取时间已结束！"] + TextView[text="我知道了"][clickable=true][visibleToUser=true]', //261225，弹窗，本场礼品领取时间已结束！，我知道了
             'TextView[text="去参与笔笔返活动"] <n View + View > Image[text="u+10W+quXxu5mKQe9j8msoSIIVyQoAAAAABJRU5ErkJggg=="][clickable=true][visibleToUser=true]', //261225，弹窗，暂无资格
             '[text="中信银行信用卡"] [text="u+10W+quXxu5mKQe9j8msoSIIVyQoAAAAABJRU5ErkJggg=="][visibleToUser=true]',
+            'View > TextView[text="恭喜您获得奖励金"] +n TextView[text="查看奖品"] + Image[text="u+10W+quXxu5mKQe9j8msoSIIVyQoAAAAABJRU5ErkJggg=="][clickable=true][visibleToUser=true]', //261231，弹窗，恭喜您获得奖励金，X掉
           ],
           resetMatch: 'match',
           activityIds: ['com.citiccard.mobilebank.web.webpage.CommonWebPage'],

@@ -365,7 +365,7 @@ export default defineGkdApp({
     {
       key: 18,
       name: '弹窗，各种弹窗，关闭弹窗',
-      desc: '261227，fastQuery=false',
+      desc: '261231，fastQuery=false',
       rules: [
         {
           resetMatch: 'match',
@@ -410,6 +410,7 @@ export default defineGkdApp({
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="恭喜获得隐藏福利"] + View > Button[desc="恭喜获得隐藏福利"]', //261226，弹窗，恭喜获得隐藏福利，我知道了，X掉
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="去抽更多福利"] + View > Button[desc="去抽更多福利"]', //261228，弹窗，去抽更多福利，X掉
             'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > View > Button[desc="导流权益"]', //261228，弹窗，X掉
+            'AlertDialog > @Button[desc="关闭"][clickable=true][visibleToUser=true] - View > TextView[text="抽中1次AI砍价机会"]', //261231，弹窗，抽中1次AI砍价机会，X掉
             //----------------------------------------------------------------------------------
             //老版本的对话框
             //zfb新版本：
@@ -465,6 +466,7 @@ export default defineGkdApp({
             'Dialog[text="恭喜抽中AI免费体验"] > Button[text="关闭"][clickable=true][visibleToUser=true]', //261214，弹窗，恭喜抽中AI免费体验，X掉
             'Dialog[text="恭喜获得惊喜福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true]',
             'Dialog[text="任务领取奖励"] > Button[text="关闭奖励弹窗"][clickable=true][visibleToUser=true]', //261219，弹窗，恭喜获得金币，
+            'Dialog[text="恭喜获得红包福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > View > View[childCount=1] > Button[text="继续赚红包"]', //261231，弹窗，恭喜获得红包福利，继续赚红包，X掉
             'View > View > @Image[text="关闭弹窗"][clickable=false][visibleToUser=true] + Image[text.length=0]',
             'View > View > @Image[text="关闭弹窗"][clickable=true][visibleToUser=true] + Image[clickable=true][visibleToUser=true]',
             'View > View > @Image[text="关闭弹窗"][clickable=true][visibleToUser=true] + View >n TextView[text="立即更换"]', //261119，弹窗，立即更换，X掉
@@ -475,6 +477,7 @@ export default defineGkdApp({
             'View > @Image[text="关闭弹窗"][clickable=false][visibleToUser=true] + View > View > View > Image[text="original?hm_biz=mybank_fund"]',
             'View > View > @Image[text="关闭弹窗"][clickable=true][visibleToUser=true] + View TextView[text="去买入"]',
             'View > View > TextView[text="恭喜获得任务奖励"] +n ImageButton[desc="关闭"][clickable=true][visibleToUser=true]', //261223，弹窗，疯狂碰友节，X掉
+            'View[childCount=2] > @TextView[text=""][clickable=true][visibleToUser=true] - View > View > View >  Button[text="立即使用"]', //261231，弹窗，天降福利，立即使用，X掉，旧版
           ],
         },
       ],
@@ -806,7 +809,7 @@ export default defineGkdApp({
     {
       key: 31,
       name: '下滑浏览页面，继续浏览',
-      desc: '261228',
+      desc: '261231',
       rules: [
         {
           resetMatch: 'match',
@@ -825,7 +828,9 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           anyMatches: [
+            'View > TextView[text^="下滑浏览" && text$="s 可得食材"]', //261231
             'View > TextView[text^="继续浏览" && text$="s 可得食材"]',
+            'View > TextView[text*="浏览" && text$="s 可得食材"]', //261231，改通用
           ],
         },
       ],
@@ -924,7 +929,7 @@ export default defineGkdApp({
     {
       key: 36,
       name: '小程序，各种弹窗，有名字的按钮',
-      desc: '261130，fastquery=false,clickable=false,添加 排除误点去使用，明天不断签提醒，签到提醒，做任务领幸运星，领取奖励，排除红包卡券误点，闪购，超级吃货卡体验版，闪购签到，闪购小程序，添加到首页，添加 生活缴费',
+      desc: '261231，fastquery=false,clickable=false,添加 排除误点去使用，明天不断签提醒，签到提醒，做任务领幸运星，领取奖励，排除红包卡券误点，闪购，超级吃货卡体验版，闪购签到，闪购小程序，添加到首页，添加 生活缴费',
       rules: [
         {
           resetMatch: 'match',
@@ -949,6 +954,7 @@ export default defineGkdApp({
             '@TextView[text="领今日份领幸运星"][clickable=false][visibleToUser=true] < View + View > Image + TextView[text^="+"][text.length>=3]', //K40，布局有变
             'View > TextView[text="领幸运星兑免单"] + @TextView[clickable=false][visibleToUser=true] +  View >n Button[text="重新获取定位"][clickable=true][visibleToUser=true]',
             'WebView > View > TextView[text="重新加载"][clickable=false][visibleToUser=true]', //261130，重新加载
+            '@View[clickable=false][visibleToUser=true] > View > View > TextView[text="继续领幸运星"] << View + View > TextView[text^="+"][text.length>=3]', //261231，布局有变，领幸运星
           ],
         },
       ],
@@ -979,6 +985,7 @@ export default defineGkdApp({
             'TextView[text="开心收下"] <<n View + View > View > Image[clickable=false][visibleToUser=true]',
             '@Image[clickable=false][visibleToUser=true] < View - View > View > TextView[text="开心收下"]',
             'View > @TextView - View >5 TextView[text="开心收下"]',
+            'TextView[text="去使用"] <<n View + View[childCount=1] > View[childCount=1] > TextView[text=""][clickable=false][visibleToUser=true]', //261231，弹窗，去使用，X掉
             'TextView[text="去使用"] <<n View + View + View[childCount=1] > View[childCount=1] > TextView[text=""][clickable=false][visibleToUser=true]', //261222，弹窗，闪购，送券和红包，新布局
             'View > View > TextView[text="立即添加"] - TextView[text="取消"] - View > TextView[text=""][clickable=false][visibleToUser=true]', //261216，弹窗，立即添加 到支付宝首页，X掉
             '@TextView[clickable=false][visibleToUser=true] - Image < View + TextView[text="取消"] + TextView[text="立即添加"]',

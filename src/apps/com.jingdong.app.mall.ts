@@ -168,11 +168,12 @@ export default defineGkdApp({
     },
     {
       key: 10,
-      name: '定位提示',
-      desc: '260831，添加 金条额度更新',
+      name: '弹窗，定位，取消',
+      desc: '261231，添加 金条额度更新，我记住了',
       rules: [
         {
           anyMatches: [
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] - View > View > TextView[text="我记住了"]', //261231，弹窗，我记住了，X掉
             'View > View > View > @View[clickable=true][visibleToUser=true] > Image[text="关闭"]',
             '[vid="bv"][text*="定位"] +n * > [vid="br"][text="取消"]',
           ],
@@ -293,10 +294,15 @@ export default defineGkdApp({
     {
       key: 18,
       name: '京东秒送1分够',
-      desc: '251218',
+      desc: '251218，添加外卖整点10-10，秒杀自提一分购',
       rules: [
         {
-          matches: ['[text="0153148071ca2233"] <<n * + * > [text="¥0.01"]'],
+          actionCd: 200,
+          anyMatches: [
+            '[text="0153148071ca2233"] <<n * + * > [text="¥0.01"]',
+            '@[desc="01532130f01b7d30"] > [text="01532130f01b7d30"]', //261231，外卖整点抢10-10
+            '@Image <<n * + * > [text="到手价"] + [text="¥0.01"]', //秒杀自提一分购
+          ],
           resetMatch: 'match',
           activityIds: ['com.jd.lib.babel.view.activity.BabelActivity'],
         },
@@ -304,14 +310,15 @@ export default defineGkdApp({
     },
     {
       key: 19,
-      name: '外卖整点抢10-10',
-      desc: '260425，可提前测出ID',
+      name: '弹窗，恭喜解锁资格，我知道了',
+      desc: '261231',
       rules: [
         {
           resetMatch: 'match',
-          actionCd: 100,
           activityIds: 'com.jd.lib.babel.view.activity.BabelActivity',
-          matches: '@[desc="01532130f01b7d30"] > [text="01532130f01b7d30"]',
+          anyMatches: [
+            'View > View > TextView[text="从【首页】点击【试用领取】专享"] + TextView[text="我知道了"][clickable=true][visibleToUser=true]', //261231，恭喜解锁资格，我知道了
+          ],
         },
       ],
     },
