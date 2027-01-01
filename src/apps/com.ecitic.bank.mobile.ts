@@ -255,7 +255,7 @@ export default defineGkdApp({
         {
           resetMatch: 'match',
           actionCd: 19000,
-          forceTime: 3000,
+          forcedTime: 3000,
           activityIds: 'com.citic.jk.activity.H5ContainerAty',
           matches:
             'TextView[text^="+" && text$="分"] - TextView < View + TextView[text="去观看" || text="去阅读" || text="去了解" || text="去浏览"][visibleToUser=true]',
