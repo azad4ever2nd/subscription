@@ -247,5 +247,47 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 16,
+      name: '财富，做任务',
+      desc: '270101',
+      rules: [
+        {
+          resetMatch: 'match',
+          actionCd: 19000,
+          forceTime: 3000,
+          activityIds: 'com.citic.jk.activity.H5ContainerAty',
+          matches:
+            'TextView[text^="+" && text$="分"] - TextView < View + TextView[text="去观看" || text="去阅读" || text="去了解" || text="去浏览"][visibleToUser=true]',
+        },
+      ],
+    },
+    {
+      key: 17,
+      name: '弹窗，已完成，返回',
+      desc: '270101',
+      rules: [
+        {
+          resetMatch: 'match',
+          actionCd: 2000,
+          activityIds: 'com.citic.jk.activity.H5ContainerAty',
+          matches:
+            'View > @View[clickable=true][visibleToUser=true] > TextView[text="已完成"] + TextView[text="返回"]',
+        },
+      ],
+    },
+    {
+      key: 18,
+      name: '弹窗，谢谢参与，我知道了',
+      desc: '270101',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: 'com.citic.jk.activity.H5ContainerAty',
+          matches:
+            'Image[text="popupBgN"] < View + View > @View[clickable=true][visibleToUser=true] > Image[text="zdlBtn"]',
+        },
+      ],
+    },
   ],
 });

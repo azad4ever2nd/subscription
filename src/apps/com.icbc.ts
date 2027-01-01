@@ -149,7 +149,7 @@ export default defineGkdApp({
     {
       key: 9,
       name: '各种中奖',
-      desc: '261207，添加 勾选，添加未中奖，数字藏品中奖',
+      desc: '270101，添加 勾选，添加未中奖，数字藏品中奖',
       rules: [
         {
           resetMatch: 'match',
@@ -158,11 +158,14 @@ export default defineGkdApp({
           anyMatches: [
             'View > View > TextView[text="奖励派送中，稍后送达～"] + TextView[text="开心收下按钮点击两次关闭弹框"][clickable=true][visibleToUser=true]',
             'View > View > @Button[clickable=true][text="关闭"] + TextView[text="恭喜获得"]',
+            'View > @Button[text="关闭"][visibleToUser=true] - View > Button[text="去许愿"]', //270101，弹窗，助力成功，去许愿，X掉
+            'TextView[text="差一点就中奖了"] < View + View > Image[text="关闭"][clickable=true][clickable=true]', //270101，差一点就中奖了，X掉
             'TextView[text^="不要灰心" || text="差一点就中奖了"] <n View + View > Image[text="关闭按钮"][clickable=false]',
             'Dialog > TextView[text*="日前领取" || text$="过期未领将失效"] + Button[text="立即领取"]',
             'Dialog[id="giftModel"] > TextView[text="去兑好物"] + TextView[text="开心收下"][clickable=true][visibleToUser=true] + TextView[text=""]', //261207，弹窗，中奖，去兑好物，开心收下
             'Dialog[id="cardGiftModel"] > Image[text="开心收下"][clickable=true][visibleToUser=true]', //261107，北京好物，数字卡片
-            'Dialog[id="giftModel"] > View > View > TextView[text="恭喜您中奖啦！"] + Image[text="关闭"][clickable=true][visibleToUser=true]', ////261207，弹窗，中奖，去兑好物，开心收下，X掉
+            'Dialog[id="giftModel"] > View > View > TextView[text="恭喜中奖啦"] + Image[text="关闭"][clickable=true][visibleToUser=true]', //270101，弹窗，恭喜中奖啦，X掉
+            'Dialog[id="giftModel"] > View > View > TextView[text="恭喜您中奖啦！"] + Image[text="关闭"][clickable=true][visibleToUser=true]', //261207，弹窗，中奖，去兑好物，开心收下，X掉
             'Dialog > View > Button[text="完成"]',
             '[text="微信立减金" || text="支付宝红包"] + [text="立即领取"] + [text="关闭"]',
             'Dialog > View > View > TextView[text="很遗憾，未中奖"] + Image[text="关闭"][clickable=true][visibleToUser=true]',
@@ -236,14 +239,14 @@ export default defineGkdApp({
     {
       key: 14,
       name: '浇水',
-      desc: '261201，每月要变更id',
+      desc: '270101，每月要变更id',
       rules: [
         {
           actionMaximum: 1,
           resetMatch: 'app',
           action: 'clickCenter',
           matches:
-            'View > Image[text="37ee4dd940574825aa1a2dd143d660230904750490"][clickable=true][visibleToUser=true]',
+            'View > Image[text="96107ccb175a4d8c874d5a319b2ee4903018575440"][clickable=true][visibleToUser=true]',
           activityIds: 'com.icbc.activity.web.ICBCWebView',
         },
       ],

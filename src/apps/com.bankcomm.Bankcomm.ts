@@ -366,11 +366,12 @@ export default defineGkdApp({
     },
     {
       key: 21,
-      name: '能量签到完成',
-      desc: '261016，多行规则改用anyMatches测试，添加每周在线互动',
+      name: '碳星任务，去完成，',
+      desc: '270101，多行规则改用anyMatches测试，添加每周在线互动',
       rules: [
         {
           anyMatches: [
+            'TextView[text="线上查社保"] +3 TextView[text="去完成"][visibleToUser=true]', //270101，线上查社保，去完成
             'TextView[text^="浏览" || text^="访问" || text^="查看"] +2 TextView[text="去完成"][visibleToUser=true]',
             'TextView[text^="浏览" || text^="访问" || text^="查看"][text*="超过" && text$="秒"] +2 TextView[text="去完成"][visibleToUser=true]',
             'TextView[text^="浏览" || text^="访问" || text^="查看"] <n View +2 TextView[text="去完成"][visibleToUser=true]',

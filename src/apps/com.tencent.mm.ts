@@ -81,7 +81,7 @@ export default defineGkdApp({
     {
       key: 3,
       name: '菜单，识别图中的二维码',
-      desc: '261221，添加 勾选人脸验证',
+      desc: '270101，添加 打开链接，勾选人脸验证',
       rules: [
         {
           fastQuery: true,
@@ -89,6 +89,7 @@ export default defineGkdApp({
           actionDelay: 2000,
           activityIds: 'com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI',
           anyMatches: [
+            'View > @TextView[text="打开链接"][visibleToUser=true] +  TextView[text="复制链接"] +  TextView[text="生成二维码"]', //270101，弹窗，打开链接，
             //'Image[text="mgrupload.d920b658d45a452b91a451b6f770ca1920260715"] - Image[text="b7d049161c54463e9b531bc4f5a8606d20261116"] <<n FrameLayout + FrameLayout >n Button[vid="actionbar_up_indicator"]', //261221，移动抢话费券，已抢完，X掉
             'View > View > TextView[text="人脸验证"] +n View > View > CheckBox[checked=false][clickable=true][visibleToUser=true]',
             '@LinearLayout[clickable=true][visibleToUser=true] > LinearLayout > LinearLayout > TextView[text="识别图中的二维码"]',
@@ -1020,7 +1021,7 @@ export default defineGkdApp({
     {
       key: 44,
       name: '工行浇水',
-      desc: '261201，延时要考虑弹窗',
+      desc: '270101，延时要考虑弹窗',
       rules: [
         {
           activityIds: [
@@ -1040,7 +1041,7 @@ export default defineGkdApp({
           resetMatch: 'match',
           forcedTime: 3000,
           anyMatches: [
-            'View > View > View > Image[text="37ee4dd940574825aa1a2dd143d660230904750490"][clickable=true][visibleToUser=true]',
+            'View > View > View > Image[text="96107ccb175a4d8c874d5a319b2ee4903018575440"][clickable=true][visibleToUser=true]',
             'TextView[text="奖励派送中，稍后送达～"] <n View + View > Image[clickable=true][visibleToUser=true]',
             'TextView[text^="前往手机银行APP再浇一次"] <n  View + View > Image[clickable=true][visibleToUser=true]',
             'TextView[text^="解锁奖励" && text$="豆"] <n  View + View > Image[clickable=true][visibleToUser=true]',

@@ -86,16 +86,20 @@ export default defineGkdApp({
     },
     {
       key: 6,
-      name: '免责提示，知道了',
-      desc: '260218',
+      name: '弹窗，免责提示，知道了',
+      desc: '270101，添加 ids',
       rules: [
         {
-          matches: [
-            '[vid="tv_title"][text="免责提示"] +n [vid="tv_sure"][text="知道了"]',
-          ],
           fastQuery: true,
           resetMatch: 'match',
-          activityIds: ['com.android.bankabc.MainActivity'],
+          matches: [
+            'ViewGroup > TextView[vid="tv_title"][text="免责提示"] +n TextView[vid="tv_sure"][text="知道了"][visibleToUser=true][clickable=true]', //270101，弹窗，免责提示，知道了
+            '[vid="tv_title"][text="免责提示"] +n [vid="tv_sure"][text="知道了"]',
+          ],
+          activityIds: [
+            'com.android.bankabc.MainActivity',
+            'com.alipay.mobile.nebulacore.ui.H5Activity',
+          ],
         },
       ],
     },

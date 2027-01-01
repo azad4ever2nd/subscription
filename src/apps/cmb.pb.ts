@@ -152,7 +152,7 @@ export default defineGkdApp({
     {
       key: 8,
       name: '抽奖领任务页面，加自选 任务，有数量限制的任务',
-      desc: '261228，clickable=true，clickNode，添加 开通定投',
+      desc: '270101，clickable=true，clickNode，添加 开通定投',
       rules: [
         {
           action: 'clickNode', //261104，局部无障碍
@@ -167,6 +167,7 @@ export default defineGkdApp({
             'TextView[text="2／2"][visibleToUser=true]', //261214，限2个
           ],
           anyMatches: [
+            'TextView[text="0／1"] <n View  +n Button[text="去添加"][clickable=true][visibleToUser=true]', //270101，
             'TextView[text="0／1"] <n View + View > Button[text="加自选"][clickable=true][visibleToUser=true]',
             'TextView[text="0／1"] <n View +n Button[text="加自选"][clickable=true][visibleToUser=true]',
             'TextView[text="0／2"] <n View +n Button[text="加自选"][clickable=true][visibleToUser=true]', //261214，限2个

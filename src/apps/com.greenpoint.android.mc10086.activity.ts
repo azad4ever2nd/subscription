@@ -119,8 +119,8 @@ export default defineGkdApp({
     },
     {
       key: 8,
-      name: '获取验证码',
-      desc: '',
+      name: '占位8，获取验证码',
+      desc: 'D，',
       rules: [
         {
           actionMaximum: 1,
@@ -381,13 +381,14 @@ export default defineGkdApp({
     {
       key: 23,
       name: '弹窗，获取验证码，',
-      desc: '261222',
+      desc: '270101',
       rules: [
         {
           resetMatch: 'match',
           forcedTime: 3000,
           activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
           anyMatches: [
+            'View > TextView + EditText + TextView[text="获取验证码"][clickable=true][visibleToUser=true]', //270101，弹窗，获取验证码
             'View > View > TextView + EditText + TextView[text="获取验证码"][clickable=true][visibleToUser=true]', //261222，弹窗，获取验证码
             'View > View > TextView + EditText + Button[text="获取验证码"][clickable=true][visibleToUser=true]', //261208，弹窗，获取验证码
             'View > View > TextView[text="温馨提示"] + TextView + View > TextView[text="获取验证码"][clickable=true][visibleToUser=true]',

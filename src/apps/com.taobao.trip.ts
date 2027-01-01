@@ -34,6 +34,9 @@ export default defineGkdApp({
           resetMatch: 'match',
           action: 'clickCenter',
           activityIds: 'fliggyx.android.unicorn.ActWebviewActivity',
+          excludeMatches: [
+            'View > TextView[text="我知道了"][clickable=true][visibleToUser=true]', //270101，排除 弹窗
+          ],
           anyMatches: [
             '@View[clickable=false][visibleToUser=true] > TextView + TextView[text="连签"] +n TextView[text="里程"]',
             'View > View > View > View > @TextView[clickable=true][visibleToUser=true] + TextView[text*="连签"]',
@@ -90,8 +93,8 @@ export default defineGkdApp({
     },
     {
       key: 6,
-      name: '弹窗',
-      desc: '261023',
+      name: '弹窗，广告，X掉',
+      desc: '270101，',
       rules: [
         {
           resetMatch: 'match',
@@ -100,6 +103,7 @@ export default defineGkdApp({
             'com.taobao.trip.home.HomeActivity',
           ],
           anyMatches: [
+            'View > TextView[text="我知道了"][clickable=true][visibleToUser=true]', //270101，弹窗，我知道了
             'View > View > Image[text="O1CN01TD5wn71Ptmtb9GAxE_!!6000000001899-2-tps-60-60"][visibleToUser=true]',
             '[text^="O1CN01TD5wn71Ptmtb9GAxE_!!6000000001899-2-tps-60-60"]',
             '[text^="O1CN01EmIdr51vV7c1P87T9_!!6000000006177-2-tps-750-178"]',

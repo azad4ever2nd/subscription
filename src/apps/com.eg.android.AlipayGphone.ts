@@ -355,8 +355,9 @@ export default defineGkdApp({
           ],
           anyMatches: [
             'View > View > Button[text="去领取"][clickable=true][visibleToUser=true]', //排除主要针对数币活动
-            '@View[clickable=true][visibleToUser=true] >n TextView[text="任务完成"] + TextView[text="返回会场" || text="返回领奖>"]',
             '@View[clickable=true][visibleToUser=true] > View > TextView[text="任务完成"] + TextView[text="返回会场" || text="返回领奖>"]', //'@View > View > TextView[text="任务完成"] + TextView[text="返回会场"]',
+            '@View[clickable=false][visibleToUser=true] > View > TextView[text="任务完成"] + TextView[text="返回会场" || text="返回领奖>"]',
+            '@View[clickable=true][visibleToUser=true] >n TextView[text="任务完成"] + TextView[text="返回会场" || text="返回领奖>"]',
             'View > Button[text="关闭"] +n View > View > View Button[clickable=true][visibleToUser=true][text="去领取" || text="去浏览"]',
           ],
         },
@@ -509,7 +510,7 @@ export default defineGkdApp({
             'View > View > TextView[text*="到支付宝首页"] +n TextView[text="取消"][clickable=false][visibleToUser=true]',
             'View > View > TextView[text*="添加到首页"] +n TextView[text="取消"][clickable=false][visibleToUser=true]',
             'View > TextView[text="立即添加"] - @TextView[text="取消"][clickable=false][visibleToUser=false] - View > Image + TextView',
-            '@View[clickable=false][visibleToUser=true] > View > TextView[text="任务完成"] + TextView[text="返回会场" || text="返回领奖>"]',
+            //'@View[clickable=false][visibleToUser=true] > View > TextView[text="任务完成"] + TextView[text="返回会场" || text="返回领奖>"]',
             'View > @Button[text="关闭"][clickable=true][visibleToUser=true] + TextView[text^="该信用卡支持查询账单"]',
             'View > View > @Button[text="关闭"][clickable=true][visibleToUser=true] +n Button[text="去添加银行卡"]',
             'View > View > Button[text="领奖励"][clickable=true][visibleToUser=true]',

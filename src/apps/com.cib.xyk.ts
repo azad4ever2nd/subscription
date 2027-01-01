@@ -60,5 +60,18 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 5,
+      name: '弹窗，66积分消费返现，X掉',
+      desc: '270101',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: 'com.cib.fintech.activity.MainActivity',
+          matches:
+            'RelativeLayout[vid="mobile_widget_id_middle_dialog"] > RelativeLayout + ImageView[clickable=true][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

@@ -56,26 +56,25 @@ export default defineGkdApp({
     },
     {
       key: 4,
-      name: '签到',
-      desc: '251207,添加弹窗',
+      name: '弹窗，温馨提示，我知道了',
+      desc: '270101',
       rules: [
         {
-          anyMatches: ['[text="点击签到"]', '[id="lottery_close"]'],
+          fastQuery: true,
           resetMatch: 'match',
-          activityIds: ['com.newland.app.webcore.CustomPageFlowActivity'],
+          activityIds: 'com.newland.app.webcore.CustomPageFlowActivity',
+          matches:
+            'TextView[text="温馨提示"][vid="title"] <<n ScrollView +n LinearLayout > TextView[text="知道了"][visibleToUser=true]',
         },
       ],
     },
     {
       key: 5,
-      name: '理财节，返回',
-      desc: 'D，260108，添加红包雨',
+      name: '签到',
+      desc: '251207,添加弹窗',
       rules: [
         {
-          anyMatches: [
-            '[id="pop-my-prize"] > *[index=parent.childCount.minus(1)]',
-            'WebView [text^="恭喜您答对" && text$="题"] + TextView',
-          ],
+          anyMatches: ['[text="点击签到"]', '[id="lottery_close"]'],
           resetMatch: 'match',
           activityIds: ['com.newland.app.webcore.CustomPageFlowActivity'],
         },
@@ -117,6 +116,21 @@ export default defineGkdApp({
           activityIds: 'com.newland.app.webcore.CustomPageFlowActivity',
           matches:
             'View > @TextView[text="去浏览"][clickable=true][visibleToUser=true] - View > TextView[text="0/1"]',
+        },
+      ],
+    },
+    {
+      key: 9,
+      name: '理财节，返回',
+      desc: 'D，260108，添加红包雨',
+      rules: [
+        {
+          anyMatches: [
+            '[id="pop-my-prize"] > *[index=parent.childCount.minus(1)]',
+            'WebView [text^="恭喜您答对" && text$="题"] + TextView',
+          ],
+          resetMatch: 'match',
+          activityIds: ['com.newland.app.webcore.CustomPageFlowActivity'],
         },
       ],
     },
