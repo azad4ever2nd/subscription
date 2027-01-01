@@ -68,7 +68,7 @@ export default defineGkdApp({
       rules: [
         {
           //actionMaximum: 8,
-          actionCd: 10,
+          actionCd: 100,
           resetMatch: 'match',
           activityIds: 'com.alipay.mobile.nebulacore.ui.H5Activity',
           excludeMatches: [
@@ -76,6 +76,7 @@ export default defineGkdApp({
             'View > View > TextView + TextView[text="收银台"][visibleToUser=true]', //261212，排除 付款界面
             'View > TextView[text="已超限额"]', //261212，排除 已超限额
             'View > View > View[text="已超过您可抢购或领取的数量"][visibleToUser=true]', //261226，排除 超额
+            'View  > View[text="5折"]  +n View > Button[text="已售罄"]', //270101，弹窗，已售罄
           ],
           anyMatches: [
             'TextView[text^="（跨年大促）"  || text*="专享" || text^="周五5折"] <<n View + View > TextView[text="立即抢购" || text="抢购"]', //261212，抢购
@@ -91,12 +92,12 @@ export default defineGkdApp({
       desc: '[text="可购1次"] + @Button +2 [text^="已抢"]',
       rules: [
         {
+          actionCd: 200,
+          actionMaximum: 3,
+          resetMatch: 'match',
           matches: [
             '[text="可购1次"] + @Button <<3 * - * >4 [text*="买一赠一"]',
           ],
-          actionCd: 0,
-          actionMaximum: 3,
-          resetMatch: 'match',
           activityIds: ['com.alipay.mobile.nebulacore.ui.H5Activity'],
         },
       ],
@@ -110,7 +111,7 @@ export default defineGkdApp({
           matches: [
             '[text="【食力狂欢】1元抵12.12元代金券" || text*="屈臣氏"] <<n * +n @* > [text="立即抢购"]',
           ],
-          actionCd: 0,
+          actionCd: 200,
           actionMaximum: 5,
           resetMatch: 'match',
           activityIds: ['com.alipay.mobile.nebulacore.ui.H5Activity'],
@@ -120,9 +121,16 @@ export default defineGkdApp({
     {
       key: 8,
       name: '屈臣氏提交',
-      desc: '',
+      desc: '270101',
       rules: [
         {
+          excludeMatches: [
+            'View > View[text="确认订单"]',
+            'View > View > TextView + TextView[text="收银台"][visibleToUser=true]', //261212，排除 付款界面
+            'View > TextView[text="已超限额"]', //261212，排除 已超限额
+            'View > View > View[text="已超过您可抢购或领取的数量"][visibleToUser=true]', //261226，排除 超额
+            'View  > View[text="5折"]  +n View > Button[text="已售罄"]', //270101，弹窗，已售罄
+          ],
           matches: ['[text="确认订单"] +3 [text="提交"]'],
           resetMatch: 'match',
           activityIds: ['com.alipay.mobile.nebulacore.ui.H5Activity'],
@@ -327,12 +335,13 @@ export default defineGkdApp({
     {
       key: 22,
       name: '返回',
-      desc: '261226',
+      desc: '270101',
       rules: [
         {
           resetMatch: 'match',
           action: 'back',
           anyMatches: [
+            'View  > View[text="5折"]  +n View > Button[text="已售罄"]', //270101，弹窗已售罄
             'View > TextView[text="已超限额"]', //261212，排除 已超限额
             'View > View > View[text="已超过您可抢购或领取的数量"][visibleToUser=true]', //弹窗，已超额
             'View > View > Button[text="已超限额"][visibleToUser=true]', //261226，弹窗，已超限额
