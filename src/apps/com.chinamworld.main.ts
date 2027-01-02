@@ -102,7 +102,7 @@ export default defineGkdApp({
     {
       key: 7,
       name: '签到成功',
-      desc: '261230,签到改版,冲突领取立减金，先暂时屏蔽一个',
+      desc: '270102,签到改版,冲突领取立减金，先暂时屏蔽一个',
       rules: [
         {
           actionCd: 100,
@@ -113,6 +113,7 @@ export default defineGkdApp({
             'View > TextView[text="系统公告"] +n View > TextView[text="我已知晓"][visibleToUser=true]', //261230，弹窗，系统公告，我已知晓
             'View > View + TextView[text="拒绝"] + @TextView[text="同意"][clickable=true][visibleToUser=true] + Image[text="关闭 按钮"]', //261230，弹窗，温馨提示，同意
             'View > TextView[text="请选择立减金种类"] +n @View[clickable=true][visibleToUser=true] > TextView[text="储蓄卡专享"]', //261230，弹窗，选择立减金各类
+            'View > TextView[text^="尊敬的客户"] + TextView[text="知道了"] + Image[text="关闭 按钮"][visibleToUser=true]', //270102，弹窗，知道了，X掉
             '[text="立即使用"] -n [text="获得 1 龙积分" || text$="龙积分"] <<n * + * > [text="JkaCmWVQ500S2oPJIJv3pK4lAM8omfwAibAgp2L0QtsAAAAASUVORK5CYII="]',
             '@[text="确定"] -3 * > [text="AU8HaNGNFfbEAAAAAElFTkSuQmCC"]',
             '@[text="关闭 按钮"] +n [text="立即使用"]',
