@@ -454,6 +454,19 @@ export default defineGkdApp({
     },
     {
       key: 30,
+      name: '弹窗，美团借钱，X掉',
+      desc: '270102',
+      rules: [
+        {
+          resetMatch: 'match',
+          activityIds: 'com.sankuai.eh.framework.EHContainerActivity',
+          matches:
+            'View > View > @TextView[text=""][clickable=true][visibleToUser=true] +n View > TextView[text="点击申请"]',
+        },
+      ],
+    },
+    {
+      key: 31,
       name: '美妙三八',
       desc: 'D,260305',
       rules: [
@@ -467,7 +480,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 31,
+      key: 32,
       name: '弹窗，请打开GPS服务，暂不开启',
       desc: '261012',
       rules: [
@@ -482,7 +495,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 32,
+      key: 33,
       name: '发现新版本，暂不升级',
       desc: '261229',
       rules: [

@@ -308,7 +308,7 @@ export default defineGkdApp({
     {
       key: 16,
       name: '弹窗，有排除规则，关闭',
-      desc: '261224，fastQuery=false，clickable=true，需要排除的放在这里，排除信用卡还款，排除活动页面',
+      desc: '270102，fastQuery=false，clickable=true，需要排除的放在这里，排除信用卡还款，排除活动页面',
       rules: [
         {
           resetMatch: 'match',
@@ -317,6 +317,7 @@ export default defineGkdApp({
           activityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
           excludeMatches: [
+            'View > TextView[text="立即转入"]', //270102，排除 余额宝，立即转入
             'View > View > Button[text="去还款"][clickable=true][visibleToUser=true]', //261224，排除 去还款
             'View > View > TextView[text="立即还"][visibleToUser=true]', //261224，排除 去还款
             'View > View > TextView[text="分期还"][visibleToUser=true]', //261224，排除 去还款
@@ -366,7 +367,7 @@ export default defineGkdApp({
     {
       key: 18,
       name: '弹窗，各种弹窗，关闭弹窗',
-      desc: '261231，fastQuery=false',
+      desc: '270102，fastQuery=false',
       rules: [
         {
           resetMatch: 'match',
@@ -470,6 +471,7 @@ export default defineGkdApp({
             'Dialog[text="恭喜获得红包福利"] > @Button[text="关闭"][clickable=true][visibleToUser=true] - View >n View[childCount=2] > View > View[childCount=1] > Button[text="继续赚红包"]', //261231，弹窗，恭喜获得红包福利，继续赚红包，X掉
             'View > View > @Image[text="关闭弹窗"][clickable=false][visibleToUser=true] + Image[text.length=0]',
             'View > View > @Image[text="关闭弹窗"][clickable=true][visibleToUser=true] + Image[clickable=true][visibleToUser=true]',
+            'View > View > @Button[desc="关闭"][clickable=true][visibleToUser=true] + View > View > TextView[text="立即更换"]', //270102，弹窗，立即更换，X掉
             'View > View > @Image[text="关闭弹窗"][clickable=true][visibleToUser=true] + View >n TextView[text="立即更换"]', //261119，弹窗，立即更换，X掉
             //'View > @Image[text="关闭弹窗"] + View > View > TextView[text="立即更换"]',
             'View > @Image[text="关闭弹窗"][clickable=false][visibleToUser=true] + View > Button',

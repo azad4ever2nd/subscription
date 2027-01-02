@@ -314,5 +314,21 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 19,
+      name: '弹窗，点击验证指纹',
+      desc: '270102',
+      rules: [
+        {
+          fastQuery: true,
+          resetMatch: 'match',
+          actionMaximum: 2,
+          actionCd: 3000,
+          activityIds: '.activity.MainActivity',
+          matches:
+            'LinearLayout > RelativeLayout > Button[text="点击验证指纹"][vid="btn_loginway_finger"][visibleToUser=true]',
+        },
+      ],
+    },
   ],
 });

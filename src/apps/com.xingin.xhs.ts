@@ -70,8 +70,8 @@ export default defineGkdApp({
     },
     {
       key: 5,
-      name: '关注推送弹窗',
-      desc: '261119',
+      name: '弹窗，关注推送',
+      desc: '270102',
       rules: [
         {
           fastQuery: true,
@@ -102,14 +102,16 @@ export default defineGkdApp({
     {
       key: 7,
       name: '弹窗，去发布，X掉',
-      desc: '261230',
+      desc: '270102',
       rules: [
         {
           fastQuery: true,
           resetMatch: 'match',
           activityIds: '.index.v2.IndexActivityV2',
-          matches:
+          anyMatches: [
+            'LinearLayout > @ImageView[vid="close"][visibleToUser=true] + TextView[vid="title"]', //270102，弹窗，查看我的年度诗篇，X掉
             'LinearLayout[vid="dialog"] > @ImageView[vid="close"][visibleToUser=true] +n TextView[text="去发布"][vid="buttonText"]',
+          ],
         },
       ],
     },

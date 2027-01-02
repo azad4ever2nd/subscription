@@ -86,13 +86,14 @@ export default defineGkdApp({
     {
       key: 5,
       name: '黑五秒杀鸡蛋，误点弹窗，X掉',
-      desc: '260912',
+      desc: '270102',
       rules: [
         {
           resetMatch: 'match',
           forcedTime: 3000,
           activityIds: 'com.jd.lib.ttt.page.TTTMultiPageActivity',
           anyMatches: [
+            'View > View > TextView[text="15枚鲜蛋"] +n TextView[text="我再想想"] + TextView[text="就这个"][visibleToUser=true]', //270102，弹窗，就这个
             'TextView[text="提醒我抢购"] < View + TextView[text^="设置提醒后"] + Image[clickable=true][visibleToUser=true]',
             'TextView - @TextView[clickable=true][visibleToUser=true] - View > TextView[text="黑五价"] -n View > View + TextView[text="1/8"]',
             '@TextView - View > [text="¥"] + [text="4.90"] + [text="黑五价"]',
